@@ -15,6 +15,12 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Wpis startu przy logowaniu wracał na kopię z Xcode
+- **Problem:** po podmianie kopii w Aplikacjach wpis `launch at login` znów wskazywał na `DerivedData/.../Debug/Tempo.app`, choć wcześniej był poprawny. Między sprawdzeniami uruchamiałem testy, które startują kopię Debug jako host, a okno ustawień w teście pytało system o stan wpisu. Wpis w systemie jest wspólny dla wszystkich kopii o tym samym identyfikatorze, więc kopia Debug mogła go przepisać. To hipoteza, potwierdzi ją dopiero kontrola po poprawce.
+- **Poprawka:** `LoginItem` rusza wpisem tylko z kopii w `/Applications`. Kopia z Xcode czyta zapisaną wartość i ignoruje przełączanie. Trzy nowe testy (60 testów zielonych).
+- **Do zrobienia:** po podmianie kopii wyłączyć i włączyć `launch at login` w kopii z Aplikacji, potem sprawdzić `sfltool dumpbtm`, a na końcu uruchomić testy i sprawdzić jeszcze raz, czy wpis został na `/Applications`.
+- **Lekcja:** przed restartem Maca zawsze sprawdzać `sfltool dumpbtm`, bo wpis zmienia się cicho. Dopisane do README.
+
 ### 2026-10-28 Tytuł zadania resetuje się po wyłączeniu aplikacji
 - **Zmiana na prośbę:** tytuł zadania jest czyszczony przy `quit` (`AppActions.quit`) i przy każdym starcie (`TempoApp.init`). Start łapie też zamknięcia inne niż przez menu (restart Maca, zabicie procesu). Wcześniej tytuł zostawał do ręcznego wyczyszczenia.
 - **Działa / sprawdzone:** 57 testów zielonych (dwa nowe sprawdzają zerowanie na osobnym zestawie ustawień).

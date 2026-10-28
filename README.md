@@ -27,7 +27,7 @@ ditto "$(ls -d ~/Library/Developer/Xcode/DerivedData/Tempo-*/Build/Products/Rele
 ```
 
 5. Uruchom Tempo z Findera (Aplikacje), nie ze Spotlight. Spotlight bywa, że otwiera starą kopię z folderu DerivedData. Zatwierdź zgodę na powiadomienia.
-6. W `...` potem `settings...` zaznacz `launch at login` i zatwierdź zgodę w Ustawieniach systemowych. Rób to w kopii z Aplikacji, bo rejestruje się aplikacja, która akurat działa.
+6. W `...` potem `settings...` zaznacz `launch at login` i zatwierdź zgodę w Ustawieniach systemowych. Przełącznik działa tylko w kopii z folderu Aplikacje (kopia z Xcode go nie rusza, żeby nie przepisać wpisu w systemie). Żeby sprawdzić, na którą kopię wskazuje wpis, wpisz w terminalu `sfltool dumpbtm | grep -B2 -A8 Tempo` i poszukaj linii `URL:`.
 
 Po każdej zmianie kodu trzeba zbudować Release i skopiować aplikację od nowa (kroki 3 i 4), po zamknięciu działającej kopii (`...` potem `quit`).
 
