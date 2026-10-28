@@ -36,6 +36,10 @@ Uruchamiaj z głównego folderu Tempo/, bez cd.
 - Po każdym etapie: 3-4 zdania, co powstało i dlaczego tak
 - Po każdym etapie: dokładnie co kliknąć i co zobaczę po Cmd+R w Xcode
 - Git robisz Ty: po każdym działającym etapie commit z krótkim opisem po polsku, potem push na prywatne repo. Tylko po moim "ok" po sprawdzeniu w Xcode. Bez force push i bez zmiany historii
+- Testów UI nie rób przez `window.sendEvent` na oknach paska menu: blokuje wątek i zawiesza testy. Zdarzenia myszy przepuszczaj przez `NSApp.sendEvent` albo wywołuj metodę kontrolera
+- Wynik testów sprawdzaj osobnym poleceniem przed commitem. Nie łącz `grep` z `&&` przy commicie, bo `grep` zwraca sukces także na tekst "TEST FAILED"
+- Zanim poprosisz mnie o sprawdzenie w Xcode, upewnij się przez `ps`, że działa jedna kopia Tempo (Xcode, Spotlight i Aplikacje potrafią uruchomić trzy). Instalację rób z Findera, nie ze Spotlight
+- Zmiany wyglądu porównuj wymiarami (px lub pt) ze zrzutem wzorca, zanim je pokażesz. Nie zgaduj proporcji
 - Odpowiadaj po polsku, bez emotek, prostym językiem. Uczę się
 
 ## Nie rób
