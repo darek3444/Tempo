@@ -45,10 +45,10 @@ Wersja 1 jest gotowa, gdy:
 **Sprawdzenie:** po uruchomieniu w pasku menu jest napis, w Docku nic nie ma.
 
 ### Etap 2: silnik timera
-- [ ] Model timera liczony od godziny zakończenia, nie od tykającego licznika
-- [ ] Stany: idle, running, paused, finished
-- [ ] Akcje: start(minuty), pause, resume, cancel, restart
-- [ ] Testy jednostkowe: pauza i wznowienie dają poprawny pozostały czas, czas liczy się poprawnie po "przeskoku" zegara
+- [x] Model timera liczony od godziny zakończenia, nie od tykającego licznika
+- [x] Stany: idle, running, paused, finished
+- [x] Akcje: start(minuty), pause, resume, cancel, restart
+- [x] Testy jednostkowe: pauza i wznowienie dają poprawny pozostały czas, czas liczy się poprawnie po "przeskoku" zegara
 
 **Sprawdzenie:** wszystkie testy przechodzą.
 

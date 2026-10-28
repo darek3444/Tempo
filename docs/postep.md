@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Etap 2: silnik timera
+- **Zrobione:** `Engine/TimerState.swift` i `Engine/TimerEngine.swift` (tylko Foundation i Observation). Odliczanie liczone z `endDate`, zegar wstrzykiwany (`now`), akcje start, pause, resume, cancel, restart, `remaining(at:)` i `refresh()`. 11 testów w `TimerEngineTests.swift`.
+- **Działa / sprawdzone:** `xcodebuild test -only-testing:TempoTests` przechodzi (12 testów razem z szablonowym), potwierdzone w 3 kolejnych przebiegach.
+- **Problemy:** jeden przebieg zgłosił "Testing failed" bez błędu kompilacji i nie powtórzył się w kolejnych trzech. Przyczyny nie ustaliłem, do obserwowania.
+- **Nowe pomysły (przenieść do "NIE robimy teraz"):** brak.
+- **Następny krok:** etap 3, odliczanie w pasku menu (wywoływanie `refresh()` co sekundę).
+
 ### 2026-10-28 Etap 1: projekt i pasek menu
 - **Zrobione:** `TempoApp` używa `MenuBarExtra` (styl `.window`) z napisem `tempo`. `ContentView` to pusty panel 320 pt, tło `#2A2A2C` 85%, margines 16 pt. `LSUIElement = YES` dodane w ustawieniach buildu (Debug i Release). Repo prywatne na GitHubie.
 - **Działa / sprawdzone:** `xcodebuild build` przechodzi. Do sprawdzenia w Xcode (Cmd+R): napis w pasku menu, brak ikony w Docku, pusty panel po kliknięciu.
