@@ -117,9 +117,9 @@ Wersja 1 jest gotowa, gdy:
 
 ### Etap 11: wdrożenie
 - [x] Zbudowanie wersji Release
-- [ ] Skopiowanie Tempo.app do folderu Aplikacje
+- [x] Skopiowanie Tempo.app do folderu Aplikacje
 - [ ] Włączenie startu przy logowaniu
-- [ ] Tag `v1.0` w repo
+- [x] Tag `v1.0` w repo
 - [ ] Dzień normalnego używania i zapisanie błędów w postep.md
 
 **Sprawdzenie:** po restarcie Maca Tempo startuje samo i przechodzi wszystkie punkty z definicji ukończenia.

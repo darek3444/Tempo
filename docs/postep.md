@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Etap 11: instalacja
+- **Zrobione:** build Release (przechodzi), kopia do `/Applications/Tempo.app` (`ditto`), sprawdzony podpis (`codesign --verify --deep --strict`), `LSUIElement = true`, bundle `com.dariuszstrzepek.Tempo`. Tag `v1.0` na commicie z tym wpisem.
+- **Czeka na Ciebie:** zatrzymać kopię z Xcode (Stop), uruchomić Tempo z Aplikacji, zaznaczyć `launch at login` w ustawieniach (system może poprosić o zgodę w Ustawieniach systemowych, Ogólne, Elementy logowania), zrestartować Maca i sprawdzić definicję ukończenia, potem dzień normalnego używania i zapis błędów tutaj.
+- **Uwaga:** wersja Release jest zbudowana ze stanu repo w momencie tagu. Po każdej kolejnej zmianie kodu trzeba zbudować Release i skopiować aplikację ponownie.
+- **Problemy:** brak znanych.
+- **Następny krok:** dzień używania, potem prompt zamknięcia wersji 1 (README, podsumowanie, lista do wersji na iPhone'a).
+
 ### 2026-10-28 Siódma runda: błysk przy prawym kliknięciu
 - **Zmiana na prośbę:** systemowe `highlight(true)` na przycisku paska nie pokazywało nic przy prawym kliknięciu, więc błysk to teraz własna półprzezroczysta warstwa (`flashLayer`, zaokrąglenie 6 pt, `labelColor` 25%), która po 0,12 s gaśnie.
 - **Działa / sprawdzone:** test sprawdza, że warstwa po prawym kliknięciu świeci, a po pół sekundy jest przezroczysta. Testy przechodzą w kolejnych przebiegach. Jeden wcześniejszy przebieg zgłosił błąd w teście otwierania panelu (panel chowa się po utracie fokusu, przy używanym Macu zdarza się losowo), więc test sprawdza teraz widoczność od razu po otwarciu.
