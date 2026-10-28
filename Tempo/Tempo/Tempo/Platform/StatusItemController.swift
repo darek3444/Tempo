@@ -23,6 +23,7 @@ final class StatusItemController: NSObject {
     private var clickMonitor: Any?
     private var observers: [NSObjectProtocol] = []
     private var timer: Timer?
+    private let contrastBorder = CALayer()
 
     var isPanelVisible: Bool { panel.isVisible }
 
@@ -52,7 +53,15 @@ final class StatusItemController: NSObject {
         let glass = NSGlassEffectView()
         glass.cornerRadius = 14
         glass.contentView = hostingView
-        panel.contentView = glass
+        glass.autoresizingMask = [.width, .height]
+        // Okno jest prostokątne, więc zaokrąglenie obcinamy też na zewnątrz szkła (bez szarych rogów).
+        let container = NSView()
+        container.wantsLayer = true
+        container.layer?.cornerRadius = 14
+        container.layer?.masksToBounds = true
+        glass.frame = container.bounds
+        container.addSubview(glass)
+        panel.contentView = container
 
         statusItem.button?.target = self
         statusItem.button?.action = #selector(toggle)
@@ -123,9 +132,14 @@ final class StatusItemController: NSObject {
         let font = NSFont.monospacedDigitSystemFont(ofSize: size, weight: .medium)
         statusItem.button?.attributedTitle = NSAttributedString(string: text, attributes: [.font: font])
 
-        statusItem.button?.wantsLayer = true
-        statusItem.button?.layer?.cornerRadius = 8
-        statusItem.button?.layer?.borderWidth = defaults.bool(forKey: "increaseContrast") ? 1 : 0
-        statusItem.button?.layer?.borderColor = NSColor.labelColor.withAlphaComponent(0.8).cgColor
+        if let button = statusItem.button {
+            button.wantsLayer = true
+            if contrastBorder.superlayer == nil { button.layer?.addSublayer(contrastBorder) }
+            contrastBorder.frame = button.bounds.insetBy(dx: 2, dy: 3)
+            contrastBorder.cornerRadius = 7
+            contrastBorder.borderWidth = 1.5
+            contrastBorder.borderColor = NSColor.labelColor.withAlphaComponent(0.85).cgColor
+            contrastBorder.isHidden = !defaults.bool(forKey: "increaseContrast")
+        }
     }
 }

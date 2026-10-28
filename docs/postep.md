@@ -15,6 +15,12 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Trzecia runda poprawek
+- **Zmiany na prośbę:** pływające okienko wróciło do pełnej czerni (wzór z Onigiri), 176x76 pt, licznik 42 pt, z krzyżykiem w lewym górnym rogu, który chowa okienko (ustawia `showFloatingWindow = false`, przywraca je menu `...`). Krzyżyk jest osobnym `NSButton` nad powierzchnią przeciągania, bo kliknięcie w widoku z `mouseDownCanMoveWindow` zaczęłoby przeciąganie zamiast akcji. Okienko nadal da się przesuwać. Szare rogi panelu: zawartość jest teraz w kontenerze z zaokrągleniem i obcięciem (`masksToBounds`). Obwódka increase contrast: grubsza (1,5 pt) i mniejsza (osobna warstwa z marginesem 2 x 3 pt).
+- **Działa / sprawdzone:** testy przechodzą, w tym kliknięcie krzyżyka, które wyłącza okienko, i konfiguracja przeciągania. Zrzut prawdziwego okienka obejrzany.
+- **Problemy:** szare rogi i obwódkę da się ocenić tylko oczami w Xcode, szkło nie renderuje się w zrzutach z testów.
+- **Następny krok:** Twoje oględziny, potem etap 11 (instalacja).
+
 ### 2026-10-28 Druga runda poprawek po oglądaniu
 - **Zmiany na prośbę:** usunięta czarna ramka wokół panelu i okienka (to był cień okna, `hasShadow = false`). W pasku menu zamiast `tempo` zawsze jest czas (ostatnio ustawiony na timerze, `0:00` w stoperze). Obwódka increase contrast grubsza (1 pt) i bardziej zaokrąglona (8 pt). Menu `...` ma własne wiersze (`Platform/OptionsMenu.swift`): bez pustej przestrzeni na górze (to był nagłówek pustego `Picker`) i z białym podświetleniem po najechaniu, bo systemowe menu podświetla kolorem akcentu. Panel stopera jest niższy (bez miejsca na suwak), a panel sam zmienia wysokość przy przełączeniu trybu, górna krawędź zostaje.
 - **Działa / sprawdzone:** testy przechodzą (budowa menu, wysokość panelu stopera mniejsza niż timera, tytuł w pasku). Wygląd menu i brak ramki do obejrzenia w Xcode.

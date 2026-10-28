@@ -6,13 +6,14 @@
 import AppKit
 import SwiftUI
 
-/// Okienko nie ma żadnych kontrolek, więc cała jego powierzchnia może służyć do przeciągania.
+/// Okienko ma tylko licznik i tytuł, więc cała jego powierzchnia służy do przeciągania.
+/// Krzyżyk jest osobnym przyciskiem AppKit nad nią, żeby dostawał kliknięcia.
 final class DraggableHostingView<Content: View>: NSHostingView<Content> {
     override var mouseDownCanMoveWindow: Bool { true }
 }
 
 @MainActor
-final class FloatingWindowController {
+final class FloatingWindowController: NSObject {
     private let panel: NSPanel
     private let defaults = UserDefaults.standard
     private var observers: [NSObjectProtocol] = []
@@ -25,6 +26,8 @@ final class FloatingWindowController {
             backing: .buffered,
             defer: false
         )
+        super.init()
+
         panel.level = .floating
         panel.isFloatingPanel = true
         panel.hidesOnDeactivate = false
@@ -33,13 +36,30 @@ final class FloatingWindowController {
         panel.backgroundColor = .clear
         panel.hasShadow = false
         panel.appearance = NSAppearance(named: .darkAqua)
-
-        let glass = NSGlassEffectView()
-        glass.cornerRadius = 18
-        glass.tintColor = NSColor.black.withAlphaComponent(0.3)
-        glass.contentView = DraggableHostingView(rootView: FloatingView(engine: engine))
-        panel.contentView = glass
         panel.isMovableByWindowBackground = true
+
+        let container = NSView(frame: NSRect(origin: .zero, size: size))
+        container.wantsLayer = true
+        container.layer?.backgroundColor = NSColor.black.cgColor
+        container.layer?.cornerRadius = 22
+        container.layer?.masksToBounds = true
+
+        let hosting = DraggableHostingView(rootView: FloatingView(engine: engine))
+        hosting.frame = container.bounds
+        hosting.autoresizingMask = [.width, .height]
+        container.addSubview(hosting)
+
+        let symbol = NSImage(systemSymbolName: "xmark", accessibilityDescription: "close")
+        let close = NSButton(image: symbol ?? NSImage(), target: self, action: #selector(closeWindow))
+        close.isBordered = false
+        close.imagePosition = .imageOnly
+        close.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 9, weight: .bold)
+        close.contentTintColor = NSColor.white.withAlphaComponent(0.6)
+        close.frame = NSRect(x: 10, y: size.height - 26, width: 16, height: 16)
+        close.autoresizingMask = [.minYMargin]
+        container.addSubview(close)
+
+        panel.contentView = container
         panel.setFrameOrigin(initialOrigin(for: size))
 
         observers.append(NotificationCenter.default.addObserver(
@@ -53,6 +73,10 @@ final class FloatingWindowController {
             MainActor.assumeIsolated { self?.syncVisibility() }
         })
         syncVisibility()
+    }
+
+    @objc private func closeWindow() {
+        defaults.set(false, forKey: "showFloatingWindow")
     }
 
     private func syncVisibility() {

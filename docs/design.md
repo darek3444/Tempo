@@ -2,14 +2,14 @@
 
 Nie ma osobnego systemu stylów. Kierunek: minimalizm w stylu Onigiri. Ciemne, półprzezroczyste panele, duże cienkie cyfry, mało tekstu, wszystkie etykiety małymi literami.
 
-Tylko tryb ciemny. Wszystkie okna (panel, ustawienia, pływające okienko) są szklane, w stylu systemu Apple, lekko przezroczyste. Okna można przeciągać za tło.
+Tylko tryb ciemny. Panel i ustawienia są szklane, w stylu systemu Apple, lekko przezroczyste. Pływające okienko jest czarne. Wszystkie okna można przeciągać za tło.
 
 ## Kolory
 
 | Rola | HEX | Uwagi |
 |---|---|---|
 | Tło panelu, ustawień i okienka | szkło (`NSGlassEffectView`, styl Apple) | lekko przezroczyste, bez własnego koloru tła |
-| Odcień okienka | czerń 30% na szkle | żeby biały licznik był czytelny na jasnym tle |
+| Tło pływającego okienka | `#000000` | pełna czerń, bez szkła (wzór: okienko Onigiri) |
 | Tło pól i przycisków | `#3A3A3C` | pola w ustawieniach, presety |
 | Tekst główny | `#FFFFFF` | licznik, przyciski |
 | Tekst drugorzędny | `#FFFFFF` 60% | etykiety, tytuł zadania |
@@ -27,7 +27,7 @@ Wszystkie cyfry z równą szerokością (monospaced digits), żeby licznik nie s
 | Element | Rozmiar | Grubość |
 |---|---|---|
 | Licznik w panelu | 44 pt | light |
-| Licznik w pływającym okienku | 32 pt | light |
+| Licznik w pływającym okienku | 42 pt | light |
 | Tytuł zadania w okienku | 13 pt | regular, 60% |
 | Przyciski i presety w panelu | 15 pt | regular |
 | Etykiety w ustawieniach | 13 pt | regular |
@@ -38,7 +38,7 @@ Wszystkie cyfry z równą szerokością (monospaced digits), żeby licznik nie s
 
 - Skala odstępów: 4, 8, 12, 16, 24 pt
 - Wewnętrzny margines panelu: 14 pt
-- Szerokość panelu: 270 pt, okno ustawień 300 pt, pływające okienko 150 x 62 pt
+- Szerokość panelu: 270 pt, okno ustawień 300 pt, pływające okienko 176 x 76 pt
 - Zaokrąglenie panelu: 14 pt
 - Zaokrąglenie pływającego okienka: 18 pt
 - Zaokrąglenie pól i przycisków: 8 pt
@@ -52,7 +52,7 @@ Bez zewnętrznych bibliotek. Tylko natywne elementy SwiftUI, plus kilka własnyc
 - **Menu `...`**: w prawym górnym rogu panelu, chowa rzadsze opcje (przełącznik timer/stoper, pokaż okienko, ustawienia, quit).
 - **Pola z strzałkami** (Stepper) w ustawieniach.
 - **Checkboxy i radio** w ustawieniach: natywne, ciemne.
-- **Pływające okienko**: szklany, ciemno podbarwiony zaokrąglony prostokąt, nad licznikiem tytuł zadania w jednym wierszu (obcięty kropkami, gdy za długi).
+- **Pływające okienko**: czarny zaokrąglony prostokąt z małym krzyżykiem w lewym górnym rogu (chowa okienko, przywraca je menu `...`), nad licznikiem tytuł zadania w jednym wierszu (obcięty kropkami, gdy za długi).
 
 ## Teksty w interfejsie
 

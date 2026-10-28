@@ -6,7 +6,7 @@
 import SwiftUI
 
 struct FloatingView: View {
-    static let size = CGSize(width: 150, height: 62)
+    static let size = CGSize(width: 176, height: 76)
 
     let engine: TimerEngine
 
@@ -23,10 +23,10 @@ struct FloatingView: View {
                         .truncationMode(.tail)
                 }
                 Text(engine.display(at: context.date))
-                    .font(.system(size: 32, weight: .light).monospacedDigit())
+                    .font(.system(size: 42, weight: .light).monospacedDigit())
                     .foregroundStyle(.white)
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, 14)
             .frame(width: Self.size.width, height: Self.size.height)
         }
     }
