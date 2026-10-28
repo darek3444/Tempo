@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Koniec sesji: prezentacja i podsumowanie dnia
+- **Zrobione dziś:** wszystkie etapy 1 do 11, w tym stoper zamiast pomodoro, własny element paska z panelem (`NSStatusItem`), szklane okna, pływające okienko z krzyżykiem po najechaniu, prawy klik jako przełącznik start/pauza/wznowienie, własne menu `...`, ikona w stylu Kaizen, instalacja w `/Applications/Tempo.app`, README, podsumowanie i lista do iPhone'a. Na koniec prezentacja produktu (12 slajdów, prywatny artefakt https://claude.ai/artifact/D2mNEw6asWC497NqxkgRjW) ze sprawdzonym układem. Tagi `v1.0` i `v1.0.1`.
+- **Działa / sprawdzone:** 55 testów jednostkowych zielonych (uruchomione na koniec), build Release przechodzi, zainstalowana kopia zgodna z kodem.
+- **Nie działa / niepotwierdzone:** cztery punkty definicji ukończenia czekają na Twój test (start po zalogowaniu, pozycja okienka po restarcie i widoczność nad pełnym ekranem, powiadomienie systemowe, prawdziwe uśpienie Maca), a w etapie 11 `launch at login` i dzień używania. Plik `Tempo prezentacja produktu.pdf` leży w folderze nieśledzony.
+- **Nowe pomysły (przenieść do "NIE robimy teraz"):** brak.
+- **Następny krok:** restart Maca i test czterech punktów, dzień normalnego używania z zapisem błędów tutaj, potem planowanie wersji na iPhone'a (`docs/iphone-lista.md`) i przeniesienie wniosków z `docs/podsumowanie.md` do systemu stylów i promptów.
+
 ### 2026-10-28 Zamknięcie wersji 1
 - **Zrobione:** sprawdzona definicja ukończenia z `plan.md` (6 punktów potwierdzonych, 4 czekają: start po zalogowaniu, pozycja okienka po restarcie i widoczność nad pełnym ekranem, powiadomienie systemowe, prawdziwe uśpienie Maca). Napisane `README.md` (użycie, instalacja od nowa, ustawienia domyślne, testy, ikona), `docs/podsumowanie.md` (co działało, co było trudne, co do systemu stylów, co poprawić w promptach) i `docs/iphone-lista.md` (co przejąć, co napisać od nowa, nowe rzeczy na iPhone'a, kolejność prac).
 - **Działa / sprawdzone:** 55 testów jednostkowych zielonych, build Release przechodzi, zainstalowana kopia w Aplikacjach zgodna z buildem.

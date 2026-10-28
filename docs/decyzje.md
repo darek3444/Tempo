@@ -26,6 +26,8 @@
 ### Zmiana: własny element paska zamiast MenuBarExtra (2026-10-28)
 `MenuBarExtra` nie ma API do programowego otwarcia panelu, a plan wymaga, żeby panel sam się otwierał na koniec odliczania (etap 8). Próby kliknięcia przycisku paska przez zdarzenia myszy nie działały, a jedna zawiesiła test. Dlatego `StatusItemController` tworzy `NSStatusItem` z napisem (cyfry o równej szerokości) i `NSPanel` pod nim, z tłem `NSVisualEffectView` i zaokrągleniem 16 pt. Przy okazji napis w pasku nie skacze.
 
+**Zmiana (2026-10-28): stoper zamiast pomodoro.** Po pierwszym oglądaniu w Xcode tryb pomodoro okazał się niepotrzebny, więc go usunęliśmy, a w jego miejsce wszedł stoper (liczy w górę bez końca).
+
 ## Model danych
 
 Bazy danych nie ma. Są dwa rodzaje danych.
@@ -65,7 +67,7 @@ Brak zewnętrznych danych. Wszystko lokalnie na Macu.
 ## Hosting i instalacja
 - Brak hostingu, nie ma czego wrzucać do sieci.
 - Instalacja: wersja Release skopiowana do folderu Aplikacje.
-- Podpis: "Sign to Run Locally" w Xcode. Płatne konto deweloperskie Apple nie jest potrzebne, bo aplikacja działa tylko na moim Macu.
+- Podpis: automatyczny kontem osobistym (Personal Team) w Xcode, tak jest ustawiony projekt (wcześniej opisane błędnie jako "Sign to Run Locally"). Płatne konto deweloperskie Apple nie jest potrzebne, bo aplikacja działa tylko na moim Macu.
 
 ## Repozytorium
 Prywatne repo na GitHubie. W repo nie ma żadnych prywatnych danych, ale projekt jest tylko dla mnie.
