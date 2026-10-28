@@ -1,0 +1,126 @@
+# Plan: Tempo
+
+## Zakres MVP (wersja 1)
+1. **Pasek menu i pływające okienko.** Licznik w pasku menu, kliknięcie otwiera panel. Osobno pływające czarne okienko z dużym licznikiem i tytułem zadania nad nim, zawsze na wierzchu.
+2. **Zwykły timer.** Suwak, wpisanie liczby minut, 3 presety, przyciski start / pause / resume / cancel / restart.
+3. **Tryb pomodoro.** 25 min pracy, 5 min przerwy, 15 min długiej przerwy po 4 cyklach. Przejścia automatyczne, widoczny numer cyklu.
+4. **Tytuł zadania.** Wpisywany w panelu, widoczny nad licznikiem w panelu i w pływającym okienku.
+5. **Koniec odliczania i ustawienia.** Dźwięk, systemowe powiadomienie, panel sam się otwiera. Okno ustawień: presety, długości pomodoro, głośność, autowyciszenie, wygląd ikony w pasku, pływające okienko wł./wył., start przy logowaniu.
+
+## NIE robimy teraz
+- wersja na iPhone'a (następny etap po v1)
+- synchronizacja między urządzeniami
+- lista zadań, historia, statystyki
+- kilka timerów naraz
+- tryb jasny
+- własne dźwięki alarmu (w v1 dźwięk systemowy)
+- globalne skróty klawiszowe
+- zachowanie trwającego odliczania po zamknięciu aplikacji
+- własna ikona aplikacji (w v1 prosty placeholder)
+
+Każdy nowy pomysł w trakcie budowy ląduje tutaj, a nie w planie.
+
+## Definicja ukończenia v1
+Wersja 1 jest gotowa, gdy:
+- aplikacja jest zainstalowana w folderze Aplikacje i startuje sama po zalogowaniu,
+- nie ma ikony w Docku, jest tylko w pasku menu,
+- zwykły timer odlicza z presetu, z suwaka i z wpisanej liczby minut,
+- tryb pomodoro przechodzi pełny cykl: 4 x praca, przerwy, długa przerwa,
+- tytuł zadania widać w panelu i w pływającym okienku,
+- pływające okienko jest nad wszystkimi oknami, da się je przesunąć i pamięta pozycję,
+- na koniec odliczania jest dźwięk, powiadomienie i panel sam się otwiera,
+- ustawienia zostają po restarcie aplikacji,
+- odliczanie pokazuje poprawny czas po uśpieniu i wybudzeniu Maca.
+
+**Termin:** niedziela, 1 listopada 2026.
+
+## Etapy
+
+### Etap 1: projekt i pasek menu
+- [ ] Nowy projekt macOS w Xcode (SwiftUI, nazwa Tempo)
+- [ ] Prywatne repo na GitHubie, pierwszy commit
+- [ ] Aplikacja bez ikony w Docku (`LSUIElement`)
+- [ ] W pasku menu widać napis "tempo", kliknięcie otwiera pusty panel
+
+**Sprawdzenie:** po uruchomieniu w pasku menu jest napis, w Docku nic nie ma.
+
+### Etap 2: silnik timera
+- [ ] Model timera liczony od godziny zakończenia, nie od tykającego licznika
+- [ ] Stany: idle, running, paused, finished
+- [ ] Akcje: start(minuty), pause, resume, cancel, restart
+- [ ] Testy jednostkowe: pauza i wznowienie dają poprawny pozostały czas, czas liczy się poprawnie po "przeskoku" zegara
+
+**Sprawdzenie:** wszystkie testy przechodzą.
+
+### Etap 3: odliczanie w pasku menu
+- [ ] Pasek menu pokazuje pozostały czas na żywo
+- [ ] Dwa tryby ikony: compact (np. `24m`) i expanded (np. `24:59`)
+
+**Sprawdzenie:** timer 1 min uruchomiony z kodu odlicza w pasku menu do zera.
+
+### Etap 4: panel timera
+- [ ] Suwak z podziałką i białym znacznikiem
+- [ ] Wpisanie liczby minut z klawiatury
+- [ ] 3 presety (domyślnie 5, 10, 25 min)
+- [ ] Przyciski start / pause / resume / cancel / restart zależnie od stanu
+- [ ] Duży licznik w prawym dolnym rogu panelu
+
+**Sprawdzenie:** kliknięcie presetu 5m od razu startuje odliczanie, pasek menu się aktualizuje.
+
+### Etap 5: tryb pomodoro
+- [ ] Przełącznik timer / pomodoro w panelu
+- [ ] Cykl: focus 25, break 5, po 4. cyklu long break 15
+- [ ] Automatyczne przejście do kolejnej fazy
+- [ ] Widoczna faza i numer cyklu (np. `focus 2/4`)
+
+**Sprawdzenie:** z czasami testowymi po 10 sekund cały cykl przechodzi sam od pierwszej pracy do długiej przerwy.
+
+### Etap 6: tytuł zadania
+- [ ] Pole tekstowe w panelu ("what are you working on?")
+- [ ] Tytuł widoczny nad licznikiem w panelu
+- [ ] Tytuł zostaje do ręcznego wyczyszczenia
+
+**Sprawdzenie:** wpisany tytuł widać nad licznikiem i nie znika po zakończeniu timera.
+
+### Etap 7: pływające okienko
+- [ ] Czarne zaokrąglone okienko z dużym licznikiem
+- [ ] Tytuł zadania nad licznikiem (ukryty, gdy pusty)
+- [ ] Zawsze na wierzchu, widoczne na wszystkich biurkach (Spaces)
+- [ ] Da się je przeciągnąć, pamięta pozycję
+- [ ] Pokaż / ukryj z menu `...` w panelu
+
+**Sprawdzenie:** okienko zostaje nad pełnoekranową przeglądarką, a po restarcie aplikacji wraca w to samo miejsce.
+
+### Etap 8: koniec odliczania
+- [ ] Dźwięk alarmu (systemowy)
+- [ ] Systemowe powiadomienie z tytułem zadania
+- [ ] Panel otwiera się sam
+- [ ] Opcja automatycznego wyciszenia po 5 sekundach
+
+**Sprawdzenie:** po końcu timera 10 s słychać dźwięk, pojawia się powiadomienie i otwiera się panel.
+
+### Etap 9: okno ustawień
+- [ ] Timer presets (3 pola z strzałkami)
+- [ ] Długości pomodoro: focus, break, long break, liczba cykli
+- [ ] Alarm volume, automatically mute after 5 seconds
+- [ ] Menu bar icon: compact / expanded, increase contrast
+- [ ] Show floating window
+- [ ] Launch at login
+- [ ] Wszystko zapisuje się automatycznie
+
+**Sprawdzenie:** zmiana presetu na 15 min jest widoczna w panelu także po wyłączeniu i włączeniu aplikacji.
+
+### Etap 10: wygląd
+- [ ] Kolory, czcionki, odstępy i zaokrąglenia według design.md
+- [ ] Porównanie z makietami z docs/mockups/
+
+**Sprawdzenie:** każdy ekran wygląda jak jego makieta.
+
+### Etap 11: wdrożenie
+- [ ] Zbudowanie wersji Release
+- [ ] Skopiowanie Tempo.app do folderu Aplikacje
+- [ ] Włączenie startu przy logowaniu
+- [ ] Tag `v1.0` w repo
+- [ ] Dzień normalnego używania i zapisanie błędów w postep.md
+
+**Sprawdzenie:** po restarcie Maca Tempo startuje samo i przechodzi wszystkie punkty z definicji ukończenia.
