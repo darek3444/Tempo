@@ -6,6 +6,11 @@
 import AppKit
 import SwiftUI
 
+/// Okienko nie ma żadnych kontrolek, więc cała jego powierzchnia może służyć do przeciągania.
+final class DraggableHostingView<Content: View>: NSHostingView<Content> {
+    override var mouseDownCanMoveWindow: Bool { true }
+}
+
 @MainActor
 final class FloatingWindowController {
     private let panel: NSPanel
@@ -27,8 +32,14 @@ final class FloatingWindowController {
         panel.isOpaque = false
         panel.backgroundColor = .clear
         panel.hasShadow = true
+        panel.appearance = NSAppearance(named: .darkAqua)
+
+        let glass = NSGlassEffectView()
+        glass.cornerRadius = 18
+        glass.tintColor = NSColor.black.withAlphaComponent(0.3)
+        glass.contentView = DraggableHostingView(rootView: FloatingView(engine: engine))
+        panel.contentView = glass
         panel.isMovableByWindowBackground = true
-        panel.contentView = NSHostingView(rootView: FloatingView(engine: engine))
         panel.setFrameOrigin(initialOrigin(for: size))
 
         observers.append(NotificationCenter.default.addObserver(

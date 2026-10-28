@@ -20,8 +20,8 @@ struct NotchedSlider: View {
                     for i in 0...tickCount {
                         let x = size.width * CGFloat(i) / CGFloat(tickCount)
                         var path = Path()
-                        path.move(to: CGPoint(x: x, y: 4))
-                        path.addLine(to: CGPoint(x: x, y: size.height - 4))
+                        path.move(to: CGPoint(x: x, y: 3))
+                        path.addLine(to: CGPoint(x: x, y: size.height - 3))
                         context.stroke(path, with: .color(Theme.tick), lineWidth: 1)
                     }
                 }
@@ -38,6 +38,6 @@ struct NotchedSlider: View {
                 }
             )
         }
-        .frame(height: 32)
+        .frame(height: 26)
     }
 }

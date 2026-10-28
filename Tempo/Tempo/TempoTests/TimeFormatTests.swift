@@ -25,6 +25,13 @@ struct TimeFormatTests {
         #expect(TimeFormat.expanded(0.3) == "0:01")
     }
 
+    @Test func countingUpRoundsDown() {
+        #expect(TimeFormat.expanded(59.9, countingUp: true) == "0:59")
+        #expect(TimeFormat.expanded(60, countingUp: true) == "1:00")
+        #expect(TimeFormat.compact(119, countingUp: true) == "1m")
+        #expect(TimeFormat.compact(3 * 3600 + 42 * 60 + 59, countingUp: true) == "3h 42m")
+    }
+
     @Test func negativeValuesShowZero() {
         #expect(TimeFormat.expanded(-5) == "0:00")
         #expect(TimeFormat.compact(-5) == "0m")

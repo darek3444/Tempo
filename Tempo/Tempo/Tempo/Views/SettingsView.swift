@@ -6,13 +6,11 @@
 import SwiftUI
 
 struct SettingsView: View {
+    static let width: CGFloat = 300
+
     @AppStorage("preset1Minutes") private var preset1 = 5
     @AppStorage("preset2Minutes") private var preset2 = 10
     @AppStorage("preset3Minutes") private var preset3 = 25
-    @AppStorage("focusMinutes") private var focusMinutes = 25
-    @AppStorage("shortBreakMinutes") private var shortBreakMinutes = 5
-    @AppStorage("longBreakMinutes") private var longBreakMinutes = 15
-    @AppStorage("cyclesBeforeLongBreak") private var cycles = 4
     @AppStorage("alarmVolume") private var alarmVolume = 0.8
     @AppStorage("autoMuteAfter5s") private var autoMute = true
     @AppStorage("menuBarStyle") private var menuBarStyle = "expanded"
@@ -21,10 +19,10 @@ struct SettingsView: View {
     @AppStorage("launchAtLogin") private var launchAtLogin = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 6) {
                 label("timer presets (min):")
-                HStack(spacing: 12) {
+                HStack(spacing: 8) {
                     NumberField(value: $preset1)
                     NumberField(value: $preset2)
                     NumberField(value: $preset3)
@@ -33,34 +31,21 @@ struct SettingsView: View {
 
             divider
 
-            VStack(alignment: .leading, spacing: 8) {
-                label("pomodoro (min):")
-                HStack(spacing: 12) {
-                    captioned("focus") { NumberField(value: $focusMinutes) }
-                    captioned("break") { NumberField(value: $shortBreakMinutes) }
-                    captioned("long break") { NumberField(value: $longBreakMinutes) }
-                    captioned("cycles") { NumberField(value: $cycles, range: 1...12) }
-                }
-            }
-
-            divider
-
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 6) {
                 label("alarm volume:")
-                HStack(spacing: 8) {
+                HStack(spacing: 6) {
                     Image(systemName: "speaker.fill").foregroundStyle(Theme.textSecondary)
                     Slider(value: $alarmVolume, in: 0...1)
                     Image(systemName: "speaker.wave.3.fill").foregroundStyle(Theme.textSecondary)
                 }
-                Toggle("automatically mute after 5 seconds", isOn: $autoMute)
-                    .toggleStyle(.checkbox)
-                    .font(.system(size: 15))
+                .font(.system(size: 11))
+                checkbox("automatically mute after 5 seconds", isOn: $autoMute)
             }
 
             divider
 
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 10) {
                     label("menu bar icon:")
                     Picker("", selection: $menuBarStyle) {
                         Text("compact").tag("compact")
@@ -69,28 +54,25 @@ struct SettingsView: View {
                     .labelsHidden()
                     .pickerStyle(.radioGroup)
                     .horizontalRadioGroupLayout()
-                    .font(.system(size: 15))
+                    .font(.system(size: 13))
                 }
-                Toggle("increase contrast", isOn: $increaseContrast)
-                    .toggleStyle(.checkbox)
-                    .font(.system(size: 15))
+                checkbox("increase contrast", isOn: $increaseContrast)
             }
 
             divider
 
-            VStack(alignment: .leading, spacing: 8) {
-                Toggle("show floating window", isOn: $showFloatingWindow)
-                    .toggleStyle(.checkbox)
-                    .font(.system(size: 15))
-                Toggle("launch at login", isOn: launchAtLoginBinding)
-                    .toggleStyle(.checkbox)
-                    .font(.system(size: 15))
+            VStack(alignment: .leading, spacing: 6) {
+                checkbox("show floating window", isOn: $showFloatingWindow)
+                checkbox("launch at login", isOn: launchAtLoginBinding)
             }
         }
         .foregroundStyle(.white)
-        .padding(24)
-        .frame(width: 380)
-        .background(Theme.panel)
+        .padding(.horizontal, 18)
+        .padding(.top, 38)
+        .padding(.bottom, 18)
+        .frame(width: Self.width)
+        .contentShape(Rectangle())
+        .gesture(WindowDragGesture())
         .preferredColorScheme(.dark)
         .onAppear { launchAtLogin = LoginItem.isEnabled }
     }
@@ -110,16 +92,13 @@ struct SettingsView: View {
     }
 
     private func label(_ text: String) -> some View {
-        Text(text).font(.system(size: 15, weight: .regular))
+        Text(text).font(.system(size: 13, weight: .regular))
     }
 
-    private func captioned<Content: View>(_ caption: String, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(caption)
-                .font(.system(size: 12, weight: .regular))
-                .foregroundStyle(Theme.textSecondary)
-            content()
-        }
+    private func checkbox(_ title: String, isOn: Binding<Bool>) -> some View {
+        Toggle(title, isOn: isOn)
+            .toggleStyle(.checkbox)
+            .font(.system(size: 13))
     }
 }
 
@@ -128,17 +107,17 @@ struct NumberField: View {
     var range: ClosedRange<Int> = 1...999
 
     var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: 2) {
             TextField("", value: $value, format: .number)
                 .textFieldStyle(.plain)
                 .multilineTextAlignment(.center)
-                .font(.system(size: 15))
-                .frame(minWidth: 28)
+                .font(.system(size: 13))
+                .frame(minWidth: 24)
             Stepper("", value: $value, in: range)
                 .labelsHidden()
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 6)
+        .padding(.horizontal, 6)
+        .padding(.vertical, 4)
         .background(Theme.field, in: RoundedRectangle(cornerRadius: 8))
         .onChange(of: value) { _, newValue in
             let clamped = min(max(newValue, range.lowerBound), range.upperBound)

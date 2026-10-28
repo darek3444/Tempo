@@ -15,7 +15,7 @@ struct PanelSnapshotTests {
     private func render(_ name: String, engine: TimerEngine) throws {
         let view = ContentView(engine: engine)
             .padding(24)
-            .background(Color(white: 0.12))
+            .background(Color(white: 0.22))
         let renderer = ImageRenderer(content: view)
         renderer.scale = 2
         guard let image = renderer.nsImage,
@@ -54,14 +54,14 @@ struct PanelSnapshotTests {
         running.start(minutes: 25)
         try render("02-running", engine: running)
 
-        let pomodoroIdle = TimerEngine()
-        pomodoroIdle.setMode(.pomodoro)
-        try render("03-pomodoro-idle", engine: pomodoroIdle)
+        let stopwatchIdle = TimerEngine()
+        stopwatchIdle.setMode(.stopwatch)
+        try render("03-stopwatch-idle", engine: stopwatchIdle)
 
-        let focus = TimerEngine()
-        focus.setMode(.pomodoro)
-        focus.startPomodoro()
-        try render("04-pomodoro-focus", engine: focus)
+        let stopwatchRunning = TimerEngine()
+        stopwatchRunning.setMode(.stopwatch)
+        stopwatchRunning.startStopwatch()
+        try render("04-stopwatch-running", engine: stopwatchRunning)
 
         let defaults = UserDefaults.standard
         let savedTitle = defaults.object(forKey: "taskTitle")

@@ -13,25 +13,25 @@ Panel przed startem. Na górze tytuł zadania (lub pole `what are you working on
 ### 03-panel-odliczanie.png
 Panel w trakcie odliczania. Znacznik na suwaku jest czerwony i przesuwa się w lewo. Zamiast presetów są `cancel` i `restart`, na dole `pause` (lub `resume`) i licznik. Tytuł zadania nad suwakiem.
 
-### 04-panel-pomodoro.png
-Panel w trybie pomodoro. Nad licznikiem faza i cykl (`focus 2/4`), w przerwie znacznik i napis fazy zielone. Presety zastąpione długościami faz z ustawień. Przejście między fazami dzieje się samo, panel otwiera się przy każdej zmianie.
+### 04-panel-stoper.png
+Panel w trybie stopera. Licznik rośnie od `0:00` bez końca. Bez suwaka i presetów, są `start`, potem `pause` / `resume` oraz `cancel` i `restart`.
 
 ### 05-menu-kropki.png
-Rozwinięte menu `...`: `timer` / `pomodoro`, `show floating window`, `settings...`, `quit`. Kliknięcie zmienia tryb albo otwiera okno ustawień (07).
+Rozwinięte menu `...`: `timer` / `stopwatch`, `show floating window`, `settings...`, `quit`. Kliknięcie zmienia tryb albo otwiera okno ustawień (07).
 
 ### 06-plywajace-okienko.png
 Czarne zaokrąglone okienko z dużym białym licznikiem, nad nim jednowierszowy tytuł zadania szarym tekstem. Leży nad wszystkimi oknami, można je przeciągnąć. Dane z silnika timera i z pola tytułu w panelu. Gdy timer stoi, pokazuje ostatnio ustawiony czas.
 
 ### 07-ustawienia.png
-Osobne ciemne okno z sekcjami oddzielonymi liniami: timer presets (3 pola), pomodoro (focus, break, long break, cycles), alarm volume + autowyciszenie, menu bar icon (compact / expanded) + increase contrast, show floating window, launch at login. Każda zmiana zapisuje się od razu.
+Osobne ciemne okno z sekcjami oddzielonymi liniami: timer presets (3 pola), alarm volume + autowyciszenie, menu bar icon (compact / expanded) + increase contrast, show floating window, launch at login. Każda zmiana zapisuje się od razu.
 
 ### 08-koniec.png
-Moment końca odliczania: panel otwarty sam, licznik `0:00`, przycisk `restart`, obok systemowe powiadomienie (`time's up` / `time for a break` / `back to work` + tytuł zadania). Alarm gra do kliknięcia albo 5 sekund, jeśli włączone autowyciszenie.
+Moment końca odliczania: panel otwarty sam, licznik `0:00`, przycisk `restart`, obok systemowe powiadomienie (`time's up` + tytuł zadania). Alarm to szybkie pikanie, gra do kliknięcia albo 5 sekund, jeśli włączone autowyciszenie.
 
 ## Referencje
 
 - **Onigiri - Pomodoro & Timer (Mac)** — bierzemy cały układ panelu (suwak z podziałką, presety tekstem, `start` po lewej i duży licznik po prawej), okno ustawień, pływające czarne okienko i automatyczne pokazanie panelu po końcu odliczania. https://apps.apple.com/us/app/onigiri-pomodoro-timer/id1639917298?mt=12
-- **Mój zrzut z ustawieniami Onigiri** — bierzemy listę ustawień i ich kolejność, z dodaną sekcją pomodoro i przełącznikiem pływającego okienka.
+- **Mój zrzut z ustawieniami Onigiri** — bierzemy listę ustawień i ich kolejność, z przełącznikiem pływającego okienka.
 - **Zrzut ze strony Onigiri w App Store** — bierzemy wygląd stanu odliczania: czerwony znacznik na suwaku oraz `cancel` / `restart` / `pause`.
 
 Przypomnienie: zrzuty inspiracji wrzuć do `docs/mockups/inspiracje/`.

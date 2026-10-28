@@ -46,22 +46,10 @@ final class StatusItemController: NSObject {
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         panel.appearance = NSAppearance(named: .darkAqua)
 
-        let background = NSVisualEffectView()
-        background.material = .hudWindow
-        background.blendingMode = .behindWindow
-        background.state = .active
-        background.wantsLayer = true
-        background.layer?.cornerRadius = 16
-        background.layer?.masksToBounds = true
-        hostingView.translatesAutoresizingMaskIntoConstraints = false
-        background.addSubview(hostingView)
-        NSLayoutConstraint.activate([
-            hostingView.leadingAnchor.constraint(equalTo: background.leadingAnchor),
-            hostingView.trailingAnchor.constraint(equalTo: background.trailingAnchor),
-            hostingView.topAnchor.constraint(equalTo: background.topAnchor),
-            hostingView.bottomAnchor.constraint(equalTo: background.bottomAnchor),
-        ])
-        panel.contentView = background
+        let glass = NSGlassEffectView()
+        glass.cornerRadius = 14
+        glass.contentView = hostingView
+        panel.contentView = glass
 
         statusItem.button?.target = self
         statusItem.button?.action = #selector(toggle)
@@ -116,22 +104,16 @@ final class StatusItemController: NSObject {
     }
 
     private func updateTitle() {
-        let style = UserDefaults.standard.string(forKey: "menuBarStyle") ?? "expanded"
-        let text: String
-        if engine.state == .idle {
-            text = "tempo"
-        } else {
-            let left = engine.remaining()
-            text = style == "compact" ? TimeFormat.compact(left) : TimeFormat.expanded(left)
-        }
+        let defaults = UserDefaults.standard
+        let compact = defaults.string(forKey: "menuBarStyle") == "compact"
+        let text = engine.state == .idle ? "tempo" : engine.display(compact: compact)
         let size = NSFont.menuBarFont(ofSize: 0).pointSize
         let font = NSFont.monospacedDigitSystemFont(ofSize: size, weight: .medium)
         statusItem.button?.attributedTitle = NSAttributedString(string: text, attributes: [.font: font])
 
-        let contrast = UserDefaults.standard.bool(forKey: "increaseContrast")
         statusItem.button?.wantsLayer = true
-        statusItem.button?.layer?.cornerRadius = 6
-        statusItem.button?.layer?.borderWidth = contrast ? 1 : 0
-        statusItem.button?.layer?.borderColor = NSColor.labelColor.withAlphaComponent(0.8).cgColor
+        statusItem.button?.layer?.cornerRadius = 5
+        statusItem.button?.layer?.borderWidth = defaults.bool(forKey: "increaseContrast") ? 0.5 : 0
+        statusItem.button?.layer?.borderColor = NSColor.labelColor.withAlphaComponent(0.7).cgColor
     }
 }

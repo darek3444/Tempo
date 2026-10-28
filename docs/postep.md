@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Poprawki po pierwszym oglądaniu w Xcode
+- **Zmiany na prośbę:** usunięty tryb pomodoro (silnik, menu, ustawienia, testy), w jego miejsce stoper (`TimerMode.stopwatch`, liczy w górę bez końca, `startStopwatch`, bez suwaka i presetów). Dźwięk alarmu zamieniony na szybkie pikanie generowane w kodzie (`BeepSound`, trzy tony 1800 Hz co 60 ms w pętli). Mniejsze okna (panel 270 pt, ustawienia 300 pt, okienko 150x62 pt) i szklany materiał `NSGlassEffectView` w panelu, ustawieniach i okienku. Cieńsza obwódka increase contrast (0,5 pt).
+- **Przesuwanie okien:** okienko ma teraz `DraggableHostingView` plus `isMovableByWindowBackground`, panel i ustawienia mają `WindowDragGesture`. Poprzednio nie dało się ich przesunąć.
+- **Działa / sprawdzone:** testy przechodzą (silnik, stoper, format, dźwięk jako poprawny WAV, konfiguracja przeciągania). Prawdziwego przeciągnięcia myszą i wyglądu szkła nie da się sprawdzić z testów, trzeba obejrzeć w Xcode.
+- **Problemy:** brak znanych. Jeśli przesuwanie nadal nie działa, trzeba będzie ręcznie liczyć położenie okna z `DragGesture`.
+- **Następny krok:** Twoje oględziny, potem etap 11 (instalacja).
+
 ### 2026-10-28 Etap 10 i początek 11: wygląd i Release
 - **Zrobione:** wymuszony ciemny wygląd całej aplikacji (`NSApp.appearance`), wyrównana wysokość panelu między trybami, sprawdzenie zgodności z `design.md` (kolory, czcionki, odstępy, zaokrąglenia, teksty). Build Release przechodzi, `LSUIElement = true`, podpisany. Reszta etapu 11 (kopia do Aplikacji, start przy logowaniu, tag `v1.0`, dzień używania) czeka na Ciebie.
 - **Badanie Onigiri (z dysku i z App Store):** wersja 1.5.0, `LSUIElement`, ustawienia jak u nas (presety, głośność, auto-mute, compact/expanded, increase contrast, launch at login). Pływające okienko od wersji 1.2, dłuższe timery od 1.3. W samym Onigiri nie ma trybu pomodoro ani tytułu zadania. Alarm gra kilka razy, aplikacja po końcu sama się otwiera i zostaje do kliknięcia. Brak dodatkowych funkcji wartych dopisania poza naszym zakresem.

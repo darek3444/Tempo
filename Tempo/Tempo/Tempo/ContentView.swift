@@ -8,15 +8,13 @@
 import SwiftUI
 
 struct ContentView: View {
+    static let width: CGFloat = 270
+
     let engine: TimerEngine
 
     @AppStorage("preset1Minutes") private var preset1 = 5
     @AppStorage("preset2Minutes") private var preset2 = 10
     @AppStorage("preset3Minutes") private var preset3 = 25
-    @AppStorage("focusMinutes") private var focusMinutes = 25
-    @AppStorage("shortBreakMinutes") private var shortBreakMinutes = 5
-    @AppStorage("longBreakMinutes") private var longBreakMinutes = 15
-    @AppStorage("cyclesBeforeLongBreak") private var cycles = 4
     @AppStorage("taskTitle") private var taskTitle = ""
     @AppStorage("showFloatingWindow") private var showFloatingWindow = true
 
@@ -26,38 +24,24 @@ struct ContentView: View {
 
     private let scale = SliderScale()
 
-    private var pomodoroConfig: PomodoroConfig {
-        PomodoroConfig(
-            focusMinutes: focusMinutes,
-            shortBreakMinutes: shortBreakMinutes,
-            longBreakMinutes: longBreakMinutes,
-            cycles: cycles
-        )
-    }
-
     private var isRunning: Bool {
         engine.state == .running || engine.state == .paused
     }
 
-    private var isBreak: Bool {
-        engine.mode == .pomodoro && engine.phase != .focus && engine.state != .idle
-    }
-
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
-            panel(remaining: engine.remaining(at: context.date))
+            panel(at: context.date)
         }
-        .padding(16)
-        .frame(width: 320)
-        .background(Theme.panel.opacity(0.85))
+        .padding(14)
+        .frame(width: Self.width)
+        .contentShape(Rectangle())
+        .gesture(WindowDragGesture())
         .preferredColorScheme(.dark)
         .simultaneousGesture(TapGesture().onEnded { AlarmPlayer.shared.stop() })
-        .onAppear { engine.configure(pomodoroConfig) }
-        .onChange(of: pomodoroConfig) { _, config in engine.configure(config) }
     }
 
-    private func panel(remaining: TimeInterval) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+    private func panel(at date: Date) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
             TextField(
                 "",
                 text: $taskTitle,
@@ -68,15 +52,19 @@ struct ContentView: View {
             .foregroundStyle(.white)
             .lineLimit(1)
 
-            NotchedSlider(
-                fraction: scale.fraction(forSeconds: remaining),
-                markerColor: markerColor,
-                isInteractive: engine.mode == .timer && !isRunning,
-                tickCount: scale.maxMinutes,
-                onChange: { engine.select(minutes: Double(scale.minutes(forFraction: $0))) }
-            )
+            if engine.mode == .timer {
+                NotchedSlider(
+                    fraction: scale.fraction(forSeconds: engine.remaining(at: date)),
+                    markerColor: isRunning ? Theme.accent : .white,
+                    isInteractive: !isRunning,
+                    tickCount: scale.maxMinutes,
+                    onChange: { engine.select(minutes: Double(scale.minutes(forFraction: $0))) }
+                )
+            } else {
+                Color.clear.frame(height: 26)
+            }
 
-            HStack(spacing: 16) {
+            HStack(spacing: 14) {
                 topRow
                 Spacer()
                 optionsMenu
@@ -85,22 +73,10 @@ struct ContentView: View {
             HStack(alignment: .lastTextBaseline) {
                 mainButton
                 Spacer()
-                VStack(alignment: .trailing, spacing: 0) {
-                    if engine.mode == .pomodoro {
-                        Text(engine.phase.label(cycle: engine.cycle, cycles: engine.pomodoro.cycles))
-                            .font(.system(size: 12, weight: .regular))
-                            .foregroundStyle(isBreak ? Theme.success : Theme.textSecondary)
-                    }
-                    counter(remaining: remaining)
-                }
+                counter(at: date)
             }
-            .frame(minHeight: 84, alignment: .bottom)
+            .frame(minHeight: 56, alignment: .bottom)
         }
-    }
-
-    private var markerColor: Color {
-        guard isRunning else { return .white }
-        return isBreak ? Theme.success : Theme.accent
     }
 
     @ViewBuilder
@@ -108,12 +84,7 @@ struct ContentView: View {
         if isRunning {
             textButton("cancel") { engine.cancel() }
             textButton("restart") { engine.restart() }
-        } else if engine.mode == .pomodoro {
-            let c = engine.pomodoro
-            Text("focus \(Int(c.focus / 60))m · break \(Int(c.shortBreak / 60))m · long break \(Int(c.longBreak / 60))m")
-                .font(.system(size: 12, weight: .regular))
-                .foregroundStyle(Theme.textSecondary)
-        } else {
+        } else if engine.mode == .timer {
             textButton("\(preset1)m") { engine.start(minutes: Double(preset1)) }
             textButton("\(preset2)m") { engine.start(minutes: Double(preset2)) }
             textButton("\(preset3)m") { engine.start(minutes: Double(preset3)) }
@@ -124,7 +95,7 @@ struct ContentView: View {
         Menu {
             Picker("", selection: Binding(get: { engine.mode }, set: { engine.setMode($0) })) {
                 Text("timer").tag(TimerMode.timer)
-                Text("pomodoro").tag(TimerMode.pomodoro)
+                Text("stopwatch").tag(TimerMode.stopwatch)
             }
             .pickerStyle(.inline)
             Divider()
@@ -134,7 +105,7 @@ struct ContentView: View {
             Button("quit") { AppActions.quit() }
         } label: {
             Text("...")
-                .font(.system(size: 17, weight: .regular))
+                .font(.system(size: 15, weight: .regular))
                 .foregroundStyle(Theme.textSecondary)
         }
         .menuStyle(.borderlessButton)
@@ -147,13 +118,13 @@ struct ContentView: View {
         switch engine.state {
         case .idle:
             textButton("start") {
-                if engine.mode == .pomodoro {
-                    engine.startPomodoro()
+                if engine.mode == .stopwatch {
+                    engine.startStopwatch()
                 } else {
                     engine.start(minutes: engine.duration / 60)
                 }
             }
-            .disabled(engine.duration <= 0)
+            .disabled(engine.mode == .timer && engine.duration <= 0)
         case .running:
             textButton("pause") { engine.pause() }
         case .paused:
@@ -164,21 +135,21 @@ struct ContentView: View {
     }
 
     @ViewBuilder
-    private func counter(remaining: TimeInterval) -> some View {
-        let font = Font.system(size: 56, weight: .light).monospacedDigit()
+    private func counter(at date: Date) -> some View {
+        let font = Font.system(size: 44, weight: .light).monospacedDigit()
         if isEditingMinutes {
             TextField("", text: $typedMinutes)
                 .textFieldStyle(.plain)
                 .font(font)
                 .multilineTextAlignment(.trailing)
                 .focused($minutesFieldFocused)
-                .frame(width: 180)
+                .frame(width: 150)
                 .onSubmit(applyTypedMinutes)
                 .onChange(of: minutesFieldFocused) { _, focused in
                     if !focused { applyTypedMinutes() }
                 }
         } else {
-            Text(TimeFormat.expanded(remaining))
+            Text(engine.display(at: date))
                 .font(font)
                 .foregroundStyle(.white)
                 .onTapGesture {
@@ -201,7 +172,7 @@ struct ContentView: View {
     private func textButton(_ title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 17, weight: .regular))
+                .font(.system(size: 15, weight: .regular))
                 .foregroundStyle(.white)
                 .contentShape(Rectangle())
         }

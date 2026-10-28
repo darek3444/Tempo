@@ -37,10 +37,6 @@ Bazy danych nie ma. Są dwa rodzaje danych.
 | `preset1Minutes` | Int | 5 |
 | `preset2Minutes` | Int | 10 |
 | `preset3Minutes` | Int | 25 |
-| `focusMinutes` | Int | 25 |
-| `shortBreakMinutes` | Int | 5 |
-| `longBreakMinutes` | Int | 15 |
-| `cyclesBeforeLongBreak` | Int | 4 |
 | `alarmVolume` | Double (0–1) | 0.8 |
 | `autoMuteAfter5s` | Bool | true |
 | `menuBarStyle` | String (`compact` / `expanded`) | `expanded` |
@@ -55,10 +51,10 @@ Bazy danych nie ma. Są dwa rodzaje danych.
 
 | Pole | Typ | Opis |
 |---|---|---|
-| `mode` | enum `timer` / `pomodoro` | wybrany tryb |
+| `mode` | enum `timer` / `stopwatch` | wybrany tryb |
 | `state` | enum `idle` / `running` / `paused` / `finished` | stan odliczania |
-| `phase` | enum `focus` / `shortBreak` / `longBreak` | tylko w trybie pomodoro |
-| `cycle` | Int | numer cyklu pomodoro (1–4) |
+| `elapsedWhenPaused` | TimeInterval | upłynęło, gdy stoper `paused` |
+| `startDate` | Date? | początek, gdy stoper `running` |
 | `duration` | TimeInterval | długość bieżącego odliczania |
 | `endDate` | Date? | godzina zakończenia, gdy `running` |
 | `remainingWhenPaused` | TimeInterval? | pozostały czas, gdy `paused` |
@@ -75,4 +71,4 @@ Brak zewnętrznych danych. Wszystko lokalnie na Macu.
 Prywatne repo na GitHubie. W repo nie ma żadnych prywatnych danych, ale projekt jest tylko dla mnie.
 
 ## Na później (iPhone)
-Logika timera (model, stany, pomodoro) ma być w osobnych plikach, niezależnych od paska menu i AppKit, żeby wersja na iPhone'a mogła ją przejąć bez przepisywania.
+Logika timera (model, stany, stoper) ma być w osobnych plikach, niezależnych od paska menu i AppKit, żeby wersja na iPhone'a mogła ją przejąć bez przepisywania.

@@ -16,14 +16,24 @@ final class SettingsWindowController {
 
     func show() {
         if window == nil {
-            let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView()))
-            window.styleMask = [.titled, .closable]
+            let hosting = NSHostingView(rootView: SettingsView())
+            let glass = NSGlassEffectView()
+            glass.cornerRadius = 0
+            glass.contentView = hosting
+
+            let window = NSWindow(
+                contentRect: NSRect(origin: .zero, size: hosting.fittingSize),
+                styleMask: [.titled, .closable, .fullSizeContentView],
+                backing: .buffered,
+                defer: false
+            )
+            window.contentView = glass
             window.title = ""
             window.titlebarAppearsTransparent = true
             window.titleVisibility = .hidden
+            window.isMovableByWindowBackground = true
             window.isReleasedWhenClosed = false
             window.appearance = NSAppearance(named: .darkAqua)
-            window.backgroundColor = NSColor(Theme.panel)
             window.center()
             self.window = window
         }

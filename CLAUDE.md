@@ -1,6 +1,6 @@
 # Tempo
 
-Minimalistyczny timer i pomodoro w pasku menu Maca, który pokazuje, nad czym teraz pracuję. Aplikacja tylko dla mnie. Pełny opis: docs/brief.md.
+Minimalistyczny timer i stoper w pasku menu Maca, który pokazuje, nad czym teraz pracuję. Aplikacja tylko dla mnie. Pełny opis: docs/brief.md.
 
 ## Stack
 - Swift, SwiftUI, małe fragmenty AppKit (NSPanel) tam, gdzie SwiftUI nie wystarcza
@@ -18,7 +18,7 @@ Uruchamiaj z głównego folderu Tempo/, bez cd.
 - docs/ : brief, plan, decyzje, design, postep, mockups/ (mockups.md i Inspiracje/)
 - Tempo/Tempo/Tempo.xcodeproj : projekt Xcode (schemat Tempo)
 - Tempo/Tempo/Tempo/ : kod aplikacji
-  - Engine/ : model timera i pomodoro, tylko Foundation (bez AppKit, SwiftUI i paska menu)
+  - Engine/ : model timera i stopera, tylko Foundation (bez AppKit, SwiftUI i paska menu)
   - Views/ : widoki SwiftUI (panel, ustawienia, okienko)
   - Platform/ : kod zależny od macOS (NSPanel, powiadomienia, dźwięk, start przy logowaniu)
 - Tempo/Tempo/TempoTests/ : testy jednostkowe silnika

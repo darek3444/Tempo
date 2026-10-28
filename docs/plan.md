@@ -3,9 +3,9 @@
 ## Zakres MVP (wersja 1)
 1. **Pasek menu i pływające okienko.** Licznik w pasku menu, kliknięcie otwiera panel. Osobno pływające czarne okienko z dużym licznikiem i tytułem zadania nad nim, zawsze na wierzchu.
 2. **Zwykły timer.** Suwak, wpisanie liczby minut, 3 presety, przyciski start / pause / resume / cancel / restart.
-3. **Tryb pomodoro.** 25 min pracy, 5 min przerwy, 15 min długiej przerwy po 4 cyklach. Przejścia automatyczne, widoczny numer cyklu.
+3. **Stoper.** Liczy czas w górę bez końca. Start, pause, resume, cancel, restart. (Zastąpił tryb pomodoro, decyzja z 28 października.)
 4. **Tytuł zadania.** Wpisywany w panelu, widoczny nad licznikiem w panelu i w pływającym okienku.
-5. **Koniec odliczania i ustawienia.** Dźwięk, systemowe powiadomienie, panel sam się otwiera. Okno ustawień: presety, długości pomodoro, głośność, autowyciszenie, wygląd ikony w pasku, pływające okienko wł./wył., start przy logowaniu.
+5. **Koniec odliczania i ustawienia.** Dźwięk, systemowe powiadomienie, panel sam się otwiera. Okno ustawień: presety, głośność, autowyciszenie, wygląd ikony w pasku, pływające okienko wł./wył., start przy logowaniu.
 
 ## NIE robimy teraz
 - wersja na iPhone'a (następny etap po v1)
@@ -25,7 +25,7 @@ Wersja 1 jest gotowa, gdy:
 - aplikacja jest zainstalowana w folderze Aplikacje i startuje sama po zalogowaniu,
 - nie ma ikony w Docku, jest tylko w pasku menu,
 - zwykły timer odlicza z presetu, z suwaka i z wpisanej liczby minut,
-- tryb pomodoro przechodzi pełny cykl: 4 x praca, przerwy, długa przerwa,
+- stoper liczy w górę bez końca, da się go zatrzymać, wznowić i wyzerować,
 - tytuł zadania widać w panelu i w pływającym okienku,
 - pływające okienko jest nad wszystkimi oknami, da się je przesunąć i pamięta pozycję,
 - na koniec odliczania jest dźwięk, powiadomienie i panel sam się otwiera,
@@ -67,13 +67,12 @@ Wersja 1 jest gotowa, gdy:
 
 **Sprawdzenie:** kliknięcie presetu 5m od razu startuje odliczanie, pasek menu się aktualizuje.
 
-### Etap 5: tryb pomodoro
-- [x] Przełącznik timer / pomodoro w panelu
-- [x] Cykl: focus 25, break 5, po 4. cyklu long break 15
-- [x] Automatyczne przejście do kolejnej fazy
-- [x] Widoczna faza i numer cyklu (np. `focus 2/4`)
+### Etap 5: stoper (zamiast pomodoro)
+- [x] Przełącznik timer / stopwatch w menu `...`
+- [x] Stoper liczy w górę bez końca (start, pause, resume, cancel, restart)
+- [x] Stoper nie ma suwaka ani presetów
 
-**Sprawdzenie:** z czasami testowymi po 10 sekund cały cykl przechodzi sam od pierwszej pracy do długiej przerwy.
+**Sprawdzenie:** stoper po 90 sekundach pokazuje 1:30, po pauzie stoi, po resume liczy dalej.
 
 ### Etap 6: tytuł zadania
 - [x] Pole tekstowe w panelu ("what are you working on?")
@@ -101,7 +100,6 @@ Wersja 1 jest gotowa, gdy:
 
 ### Etap 9: okno ustawień
 - [x] Timer presets (3 pola z strzałkami)
-- [x] Długości pomodoro: focus, break, long break, liczba cykli
 - [x] Alarm volume, automatically mute after 5 seconds
 - [x] Menu bar icon: compact / expanded, increase contrast
 - [x] Show floating window
