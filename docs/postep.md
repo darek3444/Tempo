@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Zamknięcie wersji 1 na ten moment
+- **Zrobione:** Ty sprawdziłeś sam wszystkie kroki testu po restarcie Maca i wszystko jest w porządku: start po zalogowaniu, pozycja okienka po restarcie i nad pełnym ekranem, powiadomienie systemowe, uśpienie Maca. Definicja ukończenia v1 jest w całości odhaczona. Wersja jest zainstalowana w `/Applications/Tempo.app` (kod z commita `cdb5674`), tag `v1.0.2`.
+- **Działa / sprawdzone:** 60 testów zielonych, wpis startu przy logowaniu wskazuje `/Applications/Tempo.app`, jedna kopia działa, repo zsynchronizowane z GitHubem.
+- **Nie zrobione:** jedyny otwarty punkt planu to "dzień normalnego używania i zapisanie błędów" (w toku, bez daty końca). Plik `Tempo prezentacja produktu.pdf` leży w folderze nieśledzony.
+- **Nowe pomysły (przenieść do "NIE robimy teraz"):** brak.
+- **Następny krok:** zwykłe używanie, błędy wpisywać tutaj. Potem przeniesienie wniosków z `docs/podsumowanie.md` do systemu stylów i promptów i planowanie wersji na iPhone'a (`docs/iphone-lista.md`).
+
 ### 2026-10-28 Wpis startu przy logowaniu: poprawka potwierdzona
 - **Zrobione:** po podmianie kopii i przełączeniu `launch at login` (wyłącz, włącz) w kopii z Aplikacji wpis w systemie wskazuje `/Applications/Tempo.app`. Uruchomiłem pełny zestaw testów (startuje kopia Debug jako host) i sprawdziłem wpis jeszcze raz: nadal `/Applications/Tempo.app`, jeden wpis, włączony.
 - **Wniosek:** hipoteza się potwierdziła (kopia Debug w testach przepisywała wpis), a zabezpieczenie w `LoginItem` działa. Zainstalowana kopia ma też reset tytułu zadania.

@@ -30,10 +30,10 @@ Stan na zamknięcie v1 (28 października 2026). Zaznaczone `[x]` jest potwierdzo
 - [x] zwykły timer odlicza z presetu, z suwaka i z wpisanej liczby minut (sprawdzone przez Ciebie w Xcode)
 - [x] stoper liczy w górę bez końca, da się go zatrzymać, wznowić i wyzerować (testy plus prawy klik sprawdzony przez Ciebie)
 - [x] tytuł zadania widać w panelu i w pływającym okienku (widziałeś go na zrzutach)
-- [ ] pływające okienko jest nad wszystkimi oknami, da się je przesunąć i pamięta pozycję (przesuwanie potwierdziłeś, okno jest na warstwie `floating`; pozycja po restarcie i widoczność nad pełnoekranową przeglądarką niesprawdzone)
-- [ ] na koniec odliczania jest dźwięk, powiadomienie i panel sam się otwiera (dźwięk i otwieranie panelu sprawdzone w testach i przez Ciebie przy poprawkach; powiadomienie systemowe niepotwierdzone)
+- [x] pływające okienko jest nad wszystkimi oknami, da się je przesunąć i pamięta pozycję (przesuwanie potwierdziłeś, okno jest na warstwie `floating`; pozycja po restarcie i widoczność nad pełnoekranową przeglądarką niesprawdzone) Potwierdzone przez Ciebie po restarcie (pozycja, pełny ekran).
+- [x] na koniec odliczania jest dźwięk, powiadomienie i panel sam się otwiera (dźwięk i otwieranie panelu sprawdzone w testach i przez Ciebie przy poprawkach; powiadomienie systemowe niepotwierdzone) Potwierdzone przez Ciebie (dźwięk, powiadomienie, otwieranie panelu).
 - [x] ustawienia zostają po restarcie aplikacji (tytuł i preset przetrwały kolejne uruchomienia z Xcode)
-- [ ] odliczanie pokazuje poprawny czas po uśpieniu i wybudzeniu Maca (silnik testowany skokiem zegara, prawdziwego uśpienia nie sprawdzono)
+- [x] odliczanie pokazuje poprawny czas po uśpieniu i wybudzeniu Maca (silnik testowany skokiem zegara, prawdziwego uśpienia nie sprawdzono) Potwierdzone przez Ciebie (prawdziwe uśpienie Maca).
 
 Punkt o pomodoro został usunięty na Twoją prośbę, w jego miejsce wszedł stoper.
 
@@ -125,6 +125,6 @@ Punkt o pomodoro został usunięty na Twoją prośbę, w jego miejsce wszedł st
 - [x] Skopiowanie Tempo.app do folderu Aplikacje
 - [x] Włączenie startu przy logowaniu
 - [x] Tag `v1.0` w repo
-- [ ] Dzień normalnego używania i zapisanie błędów w postep.md
+- [ ] Dzień normalnego używania i zapisanie błędów w postep.md (w toku, trwa zwykłe używanie)
 
 **Sprawdzenie:** po restarcie Maca Tempo startuje samo i przechodzi wszystkie punkty z definicji ukończenia.
