@@ -16,7 +16,7 @@
 - własne dźwięki alarmu (w v1 dźwięk systemowy)
 - globalne skróty klawiszowe
 - zachowanie trwającego odliczania po zamknięciu aplikacji
-- własna ikona aplikacji (w v1 prosty placeholder)
+- ~~własna ikona aplikacji~~ (zrobiona na prośbę 28 października, styl logo Kaizen, patrz `tools/make-icon.swift`)
 
 Każdy nowy pomysł w trakcie budowy ląduje tutaj, a nie w planie.
 

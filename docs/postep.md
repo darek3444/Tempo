@@ -15,6 +15,11 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Ikona aplikacji
+- **Zrobione:** ikona w stylu logo Kaizen: ciepła czerń z delikatnym gradientem, złoty punkt w złotym pierścieniu i biały łuk po prawej (postęp odliczania), grupa wyśrodkowana. Generuje ją skrypt `tools/make-icon.swift` (CoreGraphics, każdy rozmiar renderowany osobno, więc ostry), wynik trafia do `Assets.xcassets/AppIcon.appiconset` (10 rozmiarów od 16 do 1024 px). Użycie: `swift tools/make-icon.swift Tempo/Tempo/Tempo/Assets.xcassets/AppIcon.appiconset`.
+- **Działa / sprawdzone:** build Release przechodzi, w paczce są `AppIcon.icns` i `Assets.car`, skompilowana ikona obejrzana. Testy przechodzą.
+- **Uwaga:** system trzyma cache ikon, więc po podmianie aplikacji Finder i powiadomienia mogą jeszcze chwilę pokazywać starą. W Docku Tempo nie ma ikony (`LSUIElement`), widać ją w Finderze, powiadomieniach i Monitorze aktywności.
+- **Następny krok:** podmienić kopię w Aplikacjach, test po restarcie, potem zamknięcie wersji 1.
 ### 2026-10-28 Pływające okienko nie startuje z aplikacją
 - **Zmiana na prośbę:** przy każdym uruchomieniu aplikacji `showFloatingWindow` jest zerowane, więc okienko startuje schowane. Pokazujesz je z menu `...` (`show floating window`) albo w ustawieniach. Test sprawdza zerowanie na osobnym zestawie ustawień.
 - **Uwaga:** w ustawieniach checkbox `show floating window` po każdym starcie jest odznaczony.
