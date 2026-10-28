@@ -17,6 +17,7 @@ struct ContentView: View {
     @AppStorage("shortBreakMinutes") private var shortBreakMinutes = 5
     @AppStorage("longBreakMinutes") private var longBreakMinutes = 15
     @AppStorage("cyclesBeforeLongBreak") private var cycles = 4
+    @AppStorage("taskTitle") private var taskTitle = ""
 
     @State private var isEditingMinutes = false
     @State private var typedMinutes = ""
@@ -55,6 +56,16 @@ struct ContentView: View {
 
     private func panel(remaining: TimeInterval) -> some View {
         VStack(alignment: .leading, spacing: 12) {
+            TextField(
+                "",
+                text: $taskTitle,
+                prompt: Text("what are you working on?").foregroundStyle(Theme.textSecondary)
+            )
+            .textFieldStyle(.plain)
+            .font(.system(size: 13, weight: .regular))
+            .foregroundStyle(.white)
+            .lineLimit(1)
+
             NotchedSlider(
                 fraction: scale.fraction(forSeconds: remaining),
                 markerColor: markerColor,

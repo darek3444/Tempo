@@ -76,9 +76,9 @@ Wersja 1 jest gotowa, gdy:
 **Sprawdzenie:** z czasami testowymi po 10 sekund cały cykl przechodzi sam od pierwszej pracy do długiej przerwy.
 
 ### Etap 6: tytuł zadania
-- [ ] Pole tekstowe w panelu ("what are you working on?")
-- [ ] Tytuł widoczny nad licznikiem w panelu
-- [ ] Tytuł zostaje do ręcznego wyczyszczenia
+- [x] Pole tekstowe w panelu ("what are you working on?")
+- [x] Tytuł widoczny nad licznikiem w panelu
+- [x] Tytuł zostaje do ręcznego wyczyszczenia
 
 **Sprawdzenie:** wpisany tytuł widać nad licznikiem i nie znika po zakończeniu timera.
 

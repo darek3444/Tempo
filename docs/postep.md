@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Etap 6: tytuł zadania
+- **Zrobione:** pole `what are you working on?` na górze panelu, zapis w `@AppStorage("taskTitle")` (niezależny od silnika, więc nie znika po końcu timera ani po restarcie aplikacji).
+- **Działa / sprawdzone:** build i testy przechodzą. Wyglądu pola nie dało się sprawdzić renderem (kontrolki AppKit w `ImageRenderer` są zastępnikami), do obejrzenia w Xcode.
+- **Problemy:** możliwe, że pole przejmuje fokus przy otwarciu panelu. Do sprawdzenia w Xcode.
+- **Nowe pomysły (przenieść do "NIE robimy teraz"):** brak.
+- **Następny krok:** etap 7, pływające okienko.
+
 ### 2026-10-28 Etap 5: tryb pomodoro
 - **Zrobione:** `Engine/Pomodoro.swift` (tryb, faza, konfiguracja, zdarzenia), rozszerzony `TimerEngine` (setMode, startPomodoro, automatyczne przejścia z `endDate`, zdarzenia `onEvent` pod etap 8), menu `...` z przełącznikiem timer/pomodoro i `quit`, etykieta fazy (`focus 2/4`, `break 2/4`, `long break 4/4`), zielony znacznik w przerwie. Sesja kończy się po długiej przerwie.
 - **Działa / sprawdzone:** testy z czasami 10 s: pełny cykl focus-break x4 do long break, uśpienie przez kilka faz, pauza, cancel, restart. Wygląd sprawdzony przez render panelu do PNG (`PanelSnapshotTests`).

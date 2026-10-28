@@ -45,5 +45,17 @@ struct PanelSnapshotTests {
         focus.setMode(.pomodoro)
         focus.startPomodoro()
         try render("04-pomodoro-focus", engine: focus)
+
+        let defaults = UserDefaults.standard
+        let savedTitle = defaults.object(forKey: "taskTitle")
+        defaults.set("write the quarterly report", forKey: "taskTitle")
+        let titled = TimerEngine()
+        titled.start(minutes: 25)
+        try render("05-with-title", engine: titled)
+        if let savedTitle {
+            defaults.set(savedTitle, forKey: "taskTitle")
+        } else {
+            defaults.removeObject(forKey: "taskTitle")
+        }
     }
 }
