@@ -15,6 +15,12 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Nowa funkcja: kolejny timer z paska
+- **Zrobione:** prawy klik (dwa palce na touchpadzie, także Ctrl + klik) w napis w pasku po zakończonym timerze startuje kolejny z tym samym czasem, ucisza alarm i chowa panel (`StatusItemController.handleSecondaryClick`). Zwykły klik działa jak wcześniej. Poza stanem "finished" prawy klik nic nie robi.
+- **Działa / sprawdzone:** test przechodzi przez cały cykl (start, koniec, prawy klik, kolejny start z tą samą długością). Samego gestu dwoma palcami nie da się zasymulować w teście, do sprawdzenia ręcznie.
+- **Problemy:** brak znanych.
+- **Następny krok:** Twoje oględziny, potem etap 11 (instalacja).
+
 ### 2026-10-28 Trzecia runda poprawek
 - **Zmiany na prośbę:** pływające okienko wróciło do pełnej czerni (wzór z Onigiri), 176x76 pt, licznik 42 pt, z krzyżykiem w lewym górnym rogu, który chowa okienko (ustawia `showFloatingWindow = false`, przywraca je menu `...`). Krzyżyk jest osobnym `NSButton` nad powierzchnią przeciągania, bo kliknięcie w widoku z `mouseDownCanMoveWindow` zaczęłoby przeciąganie zamiast akcji. Okienko nadal da się przesuwać. Szare rogi panelu: zawartość jest teraz w kontenerze z zaokrągleniem i obcięciem (`masksToBounds`). Obwódka increase contrast: grubsza (1,5 pt) i mniejsza (osobna warstwa z marginesem 2 x 3 pt).
 - **Działa / sprawdzone:** testy przechodzą, w tym kliknięcie krzyżyka, które wyłącza okienko, i konfiguracja przeciągania. Zrzut prawdziwego okienka obejrzany.

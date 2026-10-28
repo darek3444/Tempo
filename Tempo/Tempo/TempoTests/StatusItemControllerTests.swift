@@ -8,7 +8,32 @@ import Testing
 @testable import Tempo
 
 @MainActor
+@Suite(.serialized)
 struct StatusItemControllerTests {
+    @Test func secondaryClickAfterFinishStartsNextTimer() async throws {
+        try await Task.sleep(for: .seconds(2))
+        let controller = try #require(StatusItemController.shared)
+        let engine = controller.engine
+        engine.onEvent = nil
+        engine.setMode(.timer)
+        engine.start(minutes: 0.01)
+        let duration = engine.duration
+
+        controller.handleSecondaryClick()
+        #expect(engine.state == .running)
+
+        try await Task.sleep(for: .seconds(1))
+        engine.refresh()
+        #expect(engine.state == .finished)
+
+        controller.handleSecondaryClick()
+        #expect(engine.state == .running)
+        #expect(engine.duration == duration)
+
+        engine.cancel()
+        engine.select(minutes: 25)
+    }
+
     @Test func panelOpensAndClosesProgrammatically() async throws {
         try await Task.sleep(for: .seconds(2))
         let controller = try #require(StatusItemController.shared)

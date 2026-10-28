@@ -95,6 +95,7 @@ Wersja 1 jest gotowa, gdy:
 - [x] Systemowe powiadomienie z tytułem zadania
 - [x] Panel otwiera się sam
 - [x] Opcja automatycznego wyciszenia po 5 sekundach
+- [x] Dodane na prośbę: prawy klik (dwa palce) w napis w pasku po końcu timera startuje kolejny z tym samym czasem
 
 **Sprawdzenie:** po końcu timera 10 s słychać dźwięk, pojawia się powiadomienie i otwiera się panel.
 

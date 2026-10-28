@@ -16,7 +16,7 @@ private final class PanelWindow: NSPanel {
 final class StatusItemController: NSObject {
     private(set) static var shared: StatusItemController?
 
-    private let engine: TimerEngine
+    let engine: TimerEngine
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private let panel: PanelWindow
     private let hostingView: NSHostingView<ContentView>
@@ -64,7 +64,8 @@ final class StatusItemController: NSObject {
         panel.contentView = container
 
         statusItem.button?.target = self
-        statusItem.button?.action = #selector(toggle)
+        statusItem.button?.action = #selector(buttonClicked)
+        statusItem.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
         updateTitle()
 
         observers.append(NotificationCenter.default.addObserver(
@@ -114,8 +115,24 @@ final class StatusItemController: NSObject {
         clickMonitor = nil
     }
 
-    @objc private func toggle() {
-        if panel.isVisible { hidePanel() } else { showPanel() }
+    @objc private func buttonClicked() {
+        let isSecondaryClick = NSApp.currentEvent?.type == .rightMouseUp
+            || NSApp.currentEvent?.modifierFlags.contains(.control) == true
+        if isSecondaryClick {
+            handleSecondaryClick()
+        } else if panel.isVisible {
+            hidePanel()
+        } else {
+            showPanel()
+        }
+    }
+
+    /// Prawy klik (dwa palce) w napis po końcu timera od razu startuje kolejny, z tym samym czasem.
+    func handleSecondaryClick() {
+        guard engine.mode == .timer, engine.state == .finished else { return }
+        AlarmPlayer.shared.stop()
+        hidePanel()
+        engine.restart()
     }
 
     private func handleOutsideClick() {
