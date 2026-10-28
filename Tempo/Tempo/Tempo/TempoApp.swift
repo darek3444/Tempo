@@ -10,8 +10,11 @@ import SwiftUI
 @main
 struct TempoApp: App {
     var body: some Scene {
-        WindowGroup {
+        MenuBarExtra {
             ContentView()
+        } label: {
+            Text("tempo")
         }
+        .menuBarExtraStyle(.window)
     }
 }

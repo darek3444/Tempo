@@ -37,10 +37,10 @@ Wersja 1 jest gotowa, gdy:
 ## Etapy
 
 ### Etap 1: projekt i pasek menu
-- [ ] Nowy projekt macOS w Xcode (SwiftUI, nazwa Tempo)
-- [ ] Prywatne repo na GitHubie, pierwszy commit
-- [ ] Aplikacja bez ikony w Docku (`LSUIElement`)
-- [ ] W pasku menu widać napis "tempo", kliknięcie otwiera pusty panel
+- [x] Nowy projekt macOS w Xcode (SwiftUI, nazwa Tempo)
+- [x] Prywatne repo na GitHubie, pierwszy commit
+- [x] Aplikacja bez ikony w Docku (`LSUIElement`)
+- [x] W pasku menu widać napis "tempo", kliknięcie otwiera pusty panel
 
 **Sprawdzenie:** po uruchomieniu w pasku menu jest napis, w Docku nic nie ma.
 
