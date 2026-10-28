@@ -30,6 +30,19 @@ struct WindowDragTests {
         }
     }
 
+    @Test func floatingWindowIsHiddenAtLaunch() {
+        let suite = UserDefaults(suiteName: "tempo.tests.launch")!
+        defer { suite.removePersistentDomain(forName: "tempo.tests.launch") }
+
+        suite.set(true, forKey: "showFloatingWindow")
+        FloatingWindowController.resetVisibilityOnLaunch(suite)
+        #expect(suite.bool(forKey: "showFloatingWindow") == false)
+
+        suite.removeObject(forKey: "showFloatingWindow")
+        FloatingWindowController.resetVisibilityOnLaunch(suite)
+        #expect(suite.object(forKey: "showFloatingWindow") as? Bool == false)
+    }
+
     @Test func closeButtonAppearsOnlyOnHover() async throws {
         try await Task.sleep(for: .seconds(2))
         let window = try #require(NSApp.windows.first { $0.level == .floating && $0 is NSPanel })

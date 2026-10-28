@@ -15,6 +15,12 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Pływające okienko nie startuje z aplikacją
+- **Zmiana na prośbę:** przy każdym uruchomieniu aplikacji `showFloatingWindow` jest zerowane, więc okienko startuje schowane. Pokazujesz je z menu `...` (`show floating window`) albo w ustawieniach. Test sprawdza zerowanie na osobnym zestawie ustawień.
+- **Uwaga:** w ustawieniach checkbox `show floating window` po każdym starcie jest odznaczony.
+- **Działa / sprawdzone:** testy przechodzą. Test okna ustawień zgłosił raz losowy błąd przy używanym Macu, powtórzenia przeszły, skróciłem w nim czekanie.
+- **Następny krok:** przebudować Release i podmienić `/Applications/Tempo.app` (aplikacja musi być wcześniej zamknięta), potem test po restarcie.
+
 ### 2026-10-28 Etap 11: instalacja
 - **Zrobione:** build Release (przechodzi), kopia do `/Applications/Tempo.app` (`ditto`), sprawdzony podpis (`codesign --verify --deep --strict`), `LSUIElement = true`, bundle `com.dariuszstrzepek.Tempo`. Tag `v1.0` na commicie z tym wpisem.
 - **Czeka na Ciebie:** zatrzymać kopię z Xcode (Stop), uruchomić Tempo z Aplikacji, zaznaczyć `launch at login` w ustawieniach (system może poprosić o zgodę w Ustawieniach systemowych, Ogólne, Elementy logowania), zrestartować Maca i sprawdzić definicję ukończenia, potem dzień normalnego używania i zapis błędów tutaj.

@@ -12,8 +12,8 @@ struct SettingsWindowTests {
     @Test func settingsWindowOpensAndRenders() async throws {
         let controller = SettingsWindowController.shared
         controller.show()
-        try await Task.sleep(for: .seconds(1))
         #expect(controller.isVisible)
+        try await Task.sleep(for: .seconds(0.3))
 
         let window = NSApp.windows.first { $0.contentViewController != nil && $0.styleMask.contains(.titled) && $0.isVisible }
         if let view = window?.contentView,

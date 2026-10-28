@@ -41,7 +41,7 @@ Bazy danych nie ma. Są dwa rodzaje danych.
 | `autoMuteAfter5s` | Bool | true |
 | `menuBarStyle` | String (`compact` / `expanded`) | `expanded` |
 | `increaseContrast` | Bool | false |
-| `showFloatingWindow` | Bool | true |
+| `showFloatingWindow` | Bool | false, zerowane przy każdym starcie (okienko nie startuje z aplikacją) |
 | `floatingWindowX` | Double | prawy górny róg ekranu |
 | `floatingWindowY` | Double | prawy górny róg ekranu |
 | `launchAtLogin` | Bool | false |

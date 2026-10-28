@@ -36,7 +36,13 @@ final class FloatingWindowController: NSObject {
     private let defaults = UserDefaults.standard
     private var observers: [NSObjectProtocol] = []
 
+    /// Okienko nie startuje razem z aplikacją: przy każdym uruchomieniu jest schowane.
+    static func resetVisibilityOnLaunch(_ defaults: UserDefaults = .standard) {
+        defaults.set(false, forKey: "showFloatingWindow")
+    }
+
     init(engine: TimerEngine) {
+        Self.resetVisibilityOnLaunch(UserDefaults.standard)
         let size = NSSize(width: FloatingView.size.width, height: FloatingView.size.height)
         panel = NSPanel(
             contentRect: NSRect(origin: .zero, size: size),
