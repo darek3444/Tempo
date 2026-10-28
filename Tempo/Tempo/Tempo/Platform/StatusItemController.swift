@@ -22,6 +22,7 @@ final class StatusItemController: NSObject {
     private let hostingView: NSHostingView<ContentView>
     private var clickMonitor: Any?
     private var rightClickMonitor: Any?
+    private var lastSecondaryClick = Date.distantPast
     private var observers: [NSObjectProtocol] = []
     private var timer: Timer?
     private let contrastBorder = CALayer()
@@ -72,7 +73,9 @@ final class StatusItemController: NSObject {
         // Przycisk paska nie zawsze dostaje prawy klik, więc łapiemy go monitorem zdarzeń naszej aplikacji.
         rightClickMonitor = NSEvent.addLocalMonitorForEvents(matching: [.rightMouseDown, .rightMouseUp]) { [weak self] event in
             guard let self, event.window === self.statusWindow else { return event }
-            MainActor.assumeIsolated { self.handleSecondaryClick() }
+            if event.type == .rightMouseDown {
+                MainActor.assumeIsolated { self.secondaryClickReceived() }
+            }
             return nil
         }
         updateTitle()
@@ -129,7 +132,7 @@ final class StatusItemController: NSObject {
         let isSecondaryClick = eventType == .rightMouseUp || eventType == .rightMouseDown
             || NSApp.currentEvent?.modifierFlags.contains(.control) == true
         if isSecondaryClick {
-            handleSecondaryClick()
+            secondaryClickReceived()
         } else if panel.isVisible {
             hidePanel()
         } else {
@@ -137,20 +140,44 @@ final class StatusItemController: NSObject {
         }
     }
 
-    /// Prawy klik (dwa palce) w napis startuje odliczanie albo stoper, gdy nic nie biegnie:
-    /// po końcu timera (ten sam czas) i z bezczynności. Gdy coś już biegnie lub jest wstrzymane, nie robi nic.
+    /// Jedno kliknięcie może dojść dwiema drogami (monitor i akcja przycisku), a prawy klik jest
+    /// przełącznikiem, więc kliknięcia w odstępie krótszym niż 0,3 s liczymy jako jedno.
+    private func secondaryClickReceived() {
+        let now = Date()
+        guard now.timeIntervalSince(lastSecondaryClick) > 0.3 else { return }
+        lastSecondaryClick = now
+        handleSecondaryClick()
+    }
+
+    /// Prawy klik (dwa palce) w napis przełącza: z bezczynności i po końcu startuje (timer z ostatnim
+    /// czasem albo stoper), gdy biegnie, zatrzymuje, gdy jest wstrzymany, wznawia.
     func handleSecondaryClick() {
-        guard engine.state == .idle || engine.state == .finished else { return }
-        switch engine.mode {
-        case .timer:
-            guard engine.duration > 0 else { return }
-            AlarmPlayer.shared.stop()
-            hidePanel()
-            engine.start(minutes: engine.duration / 60)
-        case .stopwatch:
-            AlarmPlayer.shared.stop()
-            hidePanel()
-            engine.startStopwatch()
+        switch engine.state {
+        case .running:
+            engine.pause()
+        case .paused:
+            engine.resume()
+        case .idle, .finished:
+            switch engine.mode {
+            case .timer:
+                guard engine.duration > 0 else { return }
+                AlarmPlayer.shared.stop()
+                hidePanel()
+                engine.start(minutes: engine.duration / 60)
+            case .stopwatch:
+                AlarmPlayer.shared.stop()
+                hidePanel()
+                engine.startStopwatch()
+            }
+        }
+        flashButton()
+    }
+
+    /// Ten sam błysk podświetlenia, który lewy klik daje przyciskowi automatycznie.
+    private func flashButton() {
+        statusItem.button?.highlight(true)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.18) { [weak self] in
+            self?.statusItem.button?.highlight(false)
         }
     }
 
@@ -165,7 +192,7 @@ final class StatusItemController: NSObject {
         let compact = defaults.string(forKey: "menuBarStyle") == "compact"
         let contrast = defaults.bool(forKey: "increaseContrast")
         let text = engine.display(compact: compact)
-        let size = NSFont.menuBarFont(ofSize: 0).pointSize
+        let size = NSFont.menuBarFont(ofSize: 0).pointSize - 1.5
         let font = NSFont.monospacedDigitSystemFont(ofSize: size, weight: .medium)
         statusItem.button?.attributedTitle = NSAttributedString(string: text, attributes: [.font: font])
 

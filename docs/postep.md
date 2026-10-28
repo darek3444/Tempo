@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Szósta runda poprawek
+- **Zmiany na prośbę:** prawy klik w napis w pasku jest teraz przełącznikiem: start (timer z ostatnim czasem lub stoper), pauza gdy biegnie, wznowienie gdy wstrzymany. Prawy klik daje przyciskowi ten sam błysk podświetlenia co lewy (`highlight(true)` na 0,18 s). Cyfry w pasku mniejsze o 1,5 pt, więc większy odstęp od górnej i dolnej krawędzi obwódki.
+- **Pułapka:** przełącznik zadziałałby dwa razy na jedno kliknięcie (wciśnięcie i puszczenie, monitor i akcja przycisku). Monitor reaguje tylko na wciśnięcie (puszczenie połyka), a kliknięcia w odstępie krótszym niż 0,3 s liczą się jako jedno. Test sprawdza, że para wciśnięcie plus puszczenie daje jedno przełączenie.
+- **Działa / sprawdzone:** testy przechodzą (przełączanie timera i stopera, start po końcu z tą samą długością, prawdziwe zdarzenie przez `NSApp.sendEvent` przełącza raz).
+- **Problemy:** brak znanych. Podświetlenie przy prawym kliknięciu i wielkość cyfr do obejrzenia w Xcode.
+- **Następny krok:** Twoje oględziny, potem etap 11 (instalacja).
+
 ### 2026-10-28 Piąta runda poprawek
 - **Zmiany na prośbę:** prawy klik w napis w pasku startuje teraz timer albo stoper także z bezczynności (poprzednio tylko po końcu timera w trybie timer, więc w stoperze i przy świeżo ustawionym czasie nic nie robił). Gdy coś biegnie lub jest wstrzymane, prawy klik nic nie robi. Akcja przycisku reaguje też na samo wciśnięcie prawego przycisku. Obwódka increase contrast: szerokość napisu plus 14 pt (wzorzec Onigiri ma pudełko około 44 pt), wysokość 15 pt, zaokrąglenie 6 pt, grubość 1 pt, bez dodatkowych spacji (te robiły ją dwa razy za szeroką).
 - **Działa / sprawdzone:** testy przechodzą (start z bezczynności w obu trybach, start po końcu timera, ignorowanie przy biegnącym). Wyglądu obwódki nie da się sprawdzić z testów, zrzut elementu paska jest pusty poza ekranem.
