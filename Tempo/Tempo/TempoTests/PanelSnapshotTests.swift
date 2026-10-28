@@ -28,6 +28,23 @@ struct PanelSnapshotTests {
         Attachment.record(png, named: "\(name).png")
     }
 
+    private func renderFloating(_ name: String, engine: TimerEngine, title: String? = nil) throws {
+        let defaults = UserDefaults.standard
+        let saved = defaults.object(forKey: "taskTitle")
+        if let title { defaults.set(title, forKey: "taskTitle") }
+        defer {
+            if let saved { defaults.set(saved, forKey: "taskTitle") } else { defaults.removeObject(forKey: "taskTitle") }
+        }
+        let renderer = ImageRenderer(content: FloatingView(engine: engine).padding(24).background(Color(white: 0.5)))
+        renderer.scale = 2
+        guard let tiff = renderer.nsImage?.tiffRepresentation,
+              let png = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:]) else {
+            Issue.record("render failed for \(name)")
+            return
+        }
+        Attachment.record(png, named: "\(name).png")
+    }
+
     @Test func renderStates() throws {
         let idle = TimerEngine()
         idle.select(minutes: 25)
@@ -52,6 +69,8 @@ struct PanelSnapshotTests {
         let titled = TimerEngine()
         titled.start(minutes: 25)
         try render("05-with-title", engine: titled)
+        try renderFloating("06-floating-title", engine: titled)
+        try renderFloating("07-floating-long-title", engine: titled, title: "a very long task title that cannot possibly fit in one line")
         if let savedTitle {
             defaults.set(savedTitle, forKey: "taskTitle")
         } else {

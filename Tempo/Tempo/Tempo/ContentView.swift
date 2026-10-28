@@ -18,6 +18,7 @@ struct ContentView: View {
     @AppStorage("longBreakMinutes") private var longBreakMinutes = 15
     @AppStorage("cyclesBeforeLongBreak") private var cycles = 4
     @AppStorage("taskTitle") private var taskTitle = ""
+    @AppStorage("showFloatingWindow") private var showFloatingWindow = true
 
     @State private var isEditingMinutes = false
     @State private var typedMinutes = ""
@@ -125,6 +126,8 @@ struct ContentView: View {
                 Text("pomodoro").tag(TimerMode.pomodoro)
             }
             .pickerStyle(.inline)
+            Divider()
+            Toggle("show floating window", isOn: $showFloatingWindow)
             Divider()
             Button("quit") { AppActions.quit() }
         } label: {

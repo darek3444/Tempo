@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Etap 7: pływające okienko
+- **Zrobione:** `Views/FloatingView.swift` (czarne okienko 200x88, róg 22 pt, licznik 44 pt, tytuł 13 pt ucinany kropkami), `Platform/FloatingWindowController.swift` (`NSPanel`, poziom `.floating`, `canJoinAllSpaces` + `fullScreenAuxiliary`, przeciąganie za tło, zapis pozycji w `floatingWindowX/Y`, domyślnie prawy górny róg, kontrola czy zapisana pozycja leży na istniejącym ekranie), przełącznik `show floating window` w menu `...` (`showFloatingWindow`).
+- **Działa / sprawdzone:** render widoku do PNG (z tytułem i z długim tytułem), a po uruchomieniu aplikacji lista okien systemu potwierdziła okno warstwy 3, 200x88, widoczne, w prawym górnym rogu.
+- **Problemy:** nie sprawdzono ręcznie: przeciąganie, pamięć pozycji po restarcie, widoczność nad pełnoekranową przeglądarką. Do obejrzenia w Xcode.
+- **Nowe pomysły (przenieść do "NIE robimy teraz"):** brak.
+- **Następny krok:** etap 8, koniec odliczania.
+
 ### 2026-10-28 Etap 6: tytuł zadania
 - **Zrobione:** pole `what are you working on?` na górze panelu, zapis w `@AppStorage("taskTitle")` (niezależny od silnika, więc nie znika po końcu timera ani po restarcie aplikacji).
 - **Działa / sprawdzone:** build i testy przechodzą. Wyglądu pola nie dało się sprawdzić renderem (kontrolki AppKit w `ImageRenderer` są zastępnikami), do obejrzenia w Xcode.

@@ -83,11 +83,11 @@ Wersja 1 jest gotowa, gdy:
 **Sprawdzenie:** wpisany tytuł widać nad licznikiem i nie znika po zakończeniu timera.
 
 ### Etap 7: pływające okienko
-- [ ] Czarne zaokrąglone okienko z dużym licznikiem
-- [ ] Tytuł zadania nad licznikiem (ukryty, gdy pusty)
-- [ ] Zawsze na wierzchu, widoczne na wszystkich biurkach (Spaces)
-- [ ] Da się je przeciągnąć, pamięta pozycję
-- [ ] Pokaż / ukryj z menu `...` w panelu
+- [x] Czarne zaokrąglone okienko z dużym licznikiem
+- [x] Tytuł zadania nad licznikiem (ukryty, gdy pusty)
+- [x] Zawsze na wierzchu, widoczne na wszystkich biurkach (Spaces)
+- [x] Da się je przeciągnąć, pamięta pozycję
+- [x] Pokaż / ukryj z menu `...` w panelu
 
 **Sprawdzenie:** okienko zostaje nad pełnoekranową przeglądarką, a po restarcie aplikacji wraca w to samo miejsce.
 
