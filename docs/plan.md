@@ -82,7 +82,7 @@ Punkt o pomodoro został usunięty na Twoją prośbę, w jego miejsce wszedł st
 ### Etap 6: tytuł zadania
 - [x] Pole tekstowe w panelu ("what are you working on?")
 - [x] Tytuł widoczny nad licznikiem w panelu
-- [x] Tytuł zostaje do ręcznego wyczyszczenia
+- [x] Tytuł zostaje do ręcznego wyczyszczenia (zmiana 28 października: znika też po wyjściu z aplikacji, jest zerowany przy `quit` i przy każdym starcie)
 
 **Sprawdzenie:** wpisany tytuł widać nad licznikiem i nie znika po zakończeniu timera.
 

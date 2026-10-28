@@ -15,6 +15,12 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Tytuł zadania resetuje się po wyłączeniu aplikacji
+- **Zmiana na prośbę:** tytuł zadania jest czyszczony przy `quit` (`AppActions.quit`) i przy każdym starcie (`TempoApp.init`). Start łapie też zamknięcia inne niż przez menu (restart Maca, zabicie procesu). Wcześniej tytuł zostawał do ręcznego wyczyszczenia.
+- **Działa / sprawdzone:** 57 testów zielonych (dwa nowe sprawdzają zerowanie na osobnym zestawie ustawień).
+- **Uwaga:** zmiana działa dopiero po podmianie kopii w `/Applications` (przebudowa Release i skopiowanie po zamknięciu aplikacji).
+- **Następny krok:** podmienić kopię w Aplikacjach, dokończyć trzy punkty testu (okienko, powiadomienie, uśpienie), dzień używania.
+
 ### 2026-10-28 Start przy logowaniu potwierdzony
 - **Zrobione:** wykryte przed restartem, że `launch at login` było zarejestrowane dla kopii z DerivedData (Debug), a nie dla `/Applications`. Po wyłączeniu i ponownym włączeniu w zainstalowanej kopii wpis w systemie (`sfltool dumpbtm`) wskazuje `/Applications/Tempo.app`, włączony. Po restarcie Maca Tempo wstało samo, z `/Applications`.
 - **Działa / sprawdzone:** start po zalogowaniu (punkt definicji ukończenia zamknięty, etap 11 punkt "włączenie startu przy logowaniu" odhaczony). W `CLAUDE.md` poprawiony opis podpisu (Personal Team).

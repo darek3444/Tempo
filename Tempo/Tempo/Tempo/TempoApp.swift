@@ -15,6 +15,7 @@ struct TempoApp: App {
 
     init() {
         NSApplication.shared.appearance = NSAppearance(named: .darkAqua)
+        AppActions.resetTaskTitle()
         let engine = TimerEngine()
         engine.select(minutes: 25)
         engine.onEvent = { event in

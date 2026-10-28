@@ -47,7 +47,7 @@ Bazy danych nie ma. Są dwa rodzaje danych.
 | `floatingWindowX` | Double | prawy górny róg ekranu |
 | `floatingWindowY` | Double | prawy górny róg ekranu |
 | `launchAtLogin` | Bool | false |
-| `taskTitle` | String | pusty |
+| `taskTitle` | String | pusty, zerowany przy `quit` i przy każdym starcie aplikacji |
 
 ### Stan timera (tylko w pamięci, ginie po zamknięciu aplikacji)
 
