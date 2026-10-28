@@ -22,15 +22,20 @@ Każdy nowy pomysł w trakcie budowy ląduje tutaj, a nie w planie.
 
 ## Definicja ukończenia v1
 Wersja 1 jest gotowa, gdy:
-- aplikacja jest zainstalowana w folderze Aplikacje i startuje sama po zalogowaniu,
-- nie ma ikony w Docku, jest tylko w pasku menu,
-- zwykły timer odlicza z presetu, z suwaka i z wpisanej liczby minut,
-- stoper liczy w górę bez końca, da się go zatrzymać, wznowić i wyzerować,
-- tytuł zadania widać w panelu i w pływającym okienku,
-- pływające okienko jest nad wszystkimi oknami, da się je przesunąć i pamięta pozycję,
-- na koniec odliczania jest dźwięk, powiadomienie i panel sam się otwiera,
-- ustawienia zostają po restarcie aplikacji,
-- odliczanie pokazuje poprawny czas po uśpieniu i wybudzeniu Maca.
+Stan na zamknięcie v1 (28 października 2026). Zaznaczone `[x]` jest potwierdzone, reszta czeka na sprawdzenie.
+
+- [x] aplikacja jest zainstalowana w folderze Aplikacje (`/Applications/Tempo.app`)
+- [ ] aplikacja startuje sama po zalogowaniu (`launch at login` jest w ustawieniach, ale restartu Maca nie widziałem, do potwierdzenia po restarcie)
+- [x] nie ma ikony w Docku, jest tylko w pasku menu (`LSUIElement = true` w zbudowanej aplikacji)
+- [x] zwykły timer odlicza z presetu, z suwaka i z wpisanej liczby minut (sprawdzone przez Ciebie w Xcode)
+- [x] stoper liczy w górę bez końca, da się go zatrzymać, wznowić i wyzerować (testy plus prawy klik sprawdzony przez Ciebie)
+- [x] tytuł zadania widać w panelu i w pływającym okienku (widziałeś go na zrzutach)
+- [ ] pływające okienko jest nad wszystkimi oknami, da się je przesunąć i pamięta pozycję (przesuwanie potwierdziłeś, okno jest na warstwie `floating`; pozycja po restarcie i widoczność nad pełnoekranową przeglądarką niesprawdzone)
+- [ ] na koniec odliczania jest dźwięk, powiadomienie i panel sam się otwiera (dźwięk i otwieranie panelu sprawdzone w testach i przez Ciebie przy poprawkach; powiadomienie systemowe niepotwierdzone)
+- [x] ustawienia zostają po restarcie aplikacji (tytuł i preset przetrwały kolejne uruchomienia z Xcode)
+- [ ] odliczanie pokazuje poprawny czas po uśpieniu i wybudzeniu Maca (silnik testowany skokiem zegara, prawdziwego uśpienia nie sprawdzono)
+
+Punkt o pomodoro został usunięty na Twoją prośbę, w jego miejsce wszedł stoper.
 
 **Termin:** środa, 28 października 2026 (dziś). Zmieniony z 1 listopada.
 

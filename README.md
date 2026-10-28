@@ -1,0 +1,69 @@
+# Tempo
+
+Minimalistyczny timer i stoper w pasku menu Maca. Pokazuje czas w pasku, ma panel z suwakiem i presetami, tytuł zadania, na które pracuję, i czarne pływające okienko nad innymi oknami. Wzorowany na Onigiri. Aplikacja tylko dla mnie, napisana w Swift i SwiftUI.
+
+## Jak jej używać
+- Kliknij napis z czasem w pasku, żeby otworzyć panel. Preset (`5m`, `10m`, `25m`) od razu startuje odliczanie. Czas można też ustawić suwakiem albo kliknąć licznik i wpisać minuty.
+- Menu `...` w panelu: przełącznik `timer` / `stopwatch`, `show floating window`, `settings...`, `quit`.
+- Prawy klik (dwa palce) w napis w pasku to przełącznik: start, pauza, wznowienie. Po końcu timera startuje kolejny z tym samym czasem.
+- Na koniec odliczania gra pikanie, przychodzi powiadomienie i panel otwiera się sam. Dźwięk cichnie po kliknięciu w panelu albo po 5 sekundach.
+- Pływające okienko startuje schowane. Przeciągasz je za tło, krzyżyk w rogu (po najechaniu) je chowa.
+
+## Zbudowanie i instalacja od nowa (np. po zmianie Maca)
+Potrzebne: Xcode (z App Store), zalogowany w nim Apple ID (darmowe konto wystarcza, projekt podpisuje się automatycznie kontem osobistym) i macOS 27 lub nowszy.
+
+1. Pobierz repozytorium: `git clone https://github.com/darek3444/Tempo.git`
+2. Otwórz `Tempo/Tempo/Tempo.xcodeproj` w Xcode. W Signing & Capabilities wybierz swój zespół (Personal Team), jeśli Xcode o to poprosi.
+3. Zbuduj wersję Release z terminala, z głównego folderu repozytorium:
+
+```bash
+xcodebuild -project Tempo/Tempo/Tempo.xcodeproj -scheme Tempo -configuration Release -destination 'platform=macOS' build
+```
+
+4. Skopiuj aplikację do folderu Aplikacje (komenda znajduje świeżo zbudowaną kopię):
+
+```bash
+ditto "$(ls -d ~/Library/Developer/Xcode/DerivedData/Tempo-*/Build/Products/Release/Tempo.app | head -1)" /Applications/Tempo.app
+```
+
+5. Uruchom Tempo z Findera (Aplikacje), nie ze Spotlight. Spotlight bywa, że otwiera starą kopię z folderu DerivedData. Zatwierdź zgodę na powiadomienia.
+6. W `...` potem `settings...` zaznacz `launch at login` i zatwierdź zgodę w Ustawieniach systemowych. Rób to w kopii z Aplikacji, bo rejestruje się aplikacja, która akurat działa.
+
+Po każdej zmianie kodu trzeba zbudować Release i skopiować aplikację od nowa (kroki 3 i 4), po zamknięciu działającej kopii (`...` potem `quit`).
+
+## Gdzie zmienić ustawienia domyślne
+Wszystko, co da się zmienić myszą, jest w oknie `settings...`. Wartości domyślne są w kodzie:
+
+| Co | Gdzie |
+|---|---|
+| Presety 5, 10, 25 min | `ContentView.swift` i `Views/SettingsView.swift` (`preset1Minutes`, `preset2Minutes`, `preset3Minutes`) |
+| Czas po starcie aplikacji (25 min) | `TempoApp.swift`, linia `engine.select(minutes: 25)` |
+| Głośność alarmu 0,8, autowyciszenie po 5 s | `Views/SettingsView.swift`, `Platform/AlarmPlayer.swift` |
+| Wygląd napisu w pasku (`expanded` / `compact`), kontrast | `Views/SettingsView.swift`, `Platform/StatusItemController.swift` |
+| Rozmiary i kolory okien | `docs/design.md` (opis) oraz `Views/Theme.swift`, `ContentView.swift`, `Views/FloatingView.swift` |
+| Zakres suwaka (120 min) | `Engine/SliderScale.swift` |
+
+Pełna lista kluczy zapisywanych ustawień jest w `docs/decyzje.md`. Żeby przywrócić ustawienia fabryczne, zamknij Tempo i wpisz w terminalu:
+
+```bash
+defaults delete com.dariuszstrzepek.Tempo
+```
+
+## Testy
+```bash
+xcodebuild -project Tempo/Tempo/Tempo.xcodeproj -scheme Tempo -destination 'platform=macOS' test -only-testing:TempoTests
+```
+Testy sprawdzają silnik timera i stopera, formatowanie czasu, skalę suwaka, dźwięk, menu i zachowanie okien. Podczas testów aplikacja uruchamia się jako host testów, więc na chwilę pojawia się kopia Tempo (zamknij ją, jeśli zostanie).
+
+## Ikona
+Generuje ją skrypt `tools/make-icon.swift` (styl logo Kaizen). Po zmianie kolorów albo kształtu:
+
+```bash
+swift tools/make-icon.swift Tempo/Tempo/Tempo/Assets.xcassets/AppIcon.appiconset
+```
+
+## Struktura
+- `Tempo/Tempo/Tempo/Engine/` logika timera i stopera, tylko Foundation (do przejęcia w wersji na iPhone'a)
+- `Tempo/Tempo/Tempo/Views/` widoki SwiftUI
+- `Tempo/Tempo/Tempo/Platform/` kod zależny od macOS: pasek menu, okna, dźwięk, powiadomienia, start przy logowaniu
+- `docs/` brief, plan, decyzje, design, dziennik postępu, podsumowanie, lista do wersji na iPhone'a

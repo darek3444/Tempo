@@ -15,6 +15,12 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Zamknięcie wersji 1
+- **Zrobione:** sprawdzona definicja ukończenia z `plan.md` (6 punktów potwierdzonych, 4 czekają: start po zalogowaniu, pozycja okienka po restarcie i widoczność nad pełnym ekranem, powiadomienie systemowe, prawdziwe uśpienie Maca). Napisane `README.md` (użycie, instalacja od nowa, ustawienia domyślne, testy, ikona), `docs/podsumowanie.md` (co działało, co było trudne, co do systemu stylów, co poprawić w promptach) i `docs/iphone-lista.md` (co przejąć, co napisać od nowa, nowe rzeczy na iPhone'a, kolejność prac).
+- **Działa / sprawdzone:** 55 testów jednostkowych zielonych, build Release przechodzi, zainstalowana kopia w Aplikacjach zgodna z buildem.
+- **Problemy:** w `decyzje.md` stoi "Sign to Run Locally", a projekt jest podpisany automatycznie kontem osobistym (Personal Team). Do poprawienia w opisie przy następnym projekcie.
+- **Następny krok:** przeniesienie wniosków z podsumowania do systemu stylów i promptów, potem planowanie wersji na iPhone'a w czacie (lista w `docs/iphone-lista.md`).
+
 ### 2026-10-28 Ikona aplikacji
 - **Zrobione:** ikona w stylu logo Kaizen: ciepła czerń z delikatnym gradientem, złoty punkt w złotym pierścieniu i biały łuk po prawej (postęp odliczania), grupa wyśrodkowana. Generuje ją skrypt `tools/make-icon.swift` (CoreGraphics, każdy rozmiar renderowany osobno, więc ostry), wynik trafia do `Assets.xcassets/AppIcon.appiconset` (10 rozmiarów od 16 do 1024 px). Użycie: `swift tools/make-icon.swift Tempo/Tempo/Tempo/Assets.xcassets/AppIcon.appiconset`.
 - **Działa / sprawdzone:** build Release przechodzi, w paczce są `AppIcon.icns` i `Assets.car`, skompilowana ikona obejrzana. Testy przechodzą.
