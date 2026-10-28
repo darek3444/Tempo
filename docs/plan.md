@@ -25,7 +25,7 @@ Wersja 1 jest gotowa, gdy:
 Stan na zamknięcie v1 (28 października 2026). Zaznaczone `[x]` jest potwierdzone, reszta czeka na sprawdzenie.
 
 - [x] aplikacja jest zainstalowana w folderze Aplikacje (`/Applications/Tempo.app`)
-- [ ] aplikacja startuje sama po zalogowaniu (`launch at login` jest w ustawieniach, ale restartu Maca nie widziałem, do potwierdzenia po restarcie)
+- [x] aplikacja startuje sama po zalogowaniu (potwierdzone po restarcie Maca 28 października: wpis w systemie wskazuje `/Applications/Tempo.app`, a proces wstał sam)
 - [x] nie ma ikony w Docku, jest tylko w pasku menu (`LSUIElement = true` w zbudowanej aplikacji)
 - [x] zwykły timer odlicza z presetu, z suwaka i z wpisanej liczby minut (sprawdzone przez Ciebie w Xcode)
 - [x] stoper liczy w górę bez końca, da się go zatrzymać, wznowić i wyzerować (testy plus prawy klik sprawdzony przez Ciebie)
@@ -123,7 +123,7 @@ Punkt o pomodoro został usunięty na Twoją prośbę, w jego miejsce wszedł st
 ### Etap 11: wdrożenie
 - [x] Zbudowanie wersji Release
 - [x] Skopiowanie Tempo.app do folderu Aplikacje
-- [ ] Włączenie startu przy logowaniu
+- [x] Włączenie startu przy logowaniu
 - [x] Tag `v1.0` w repo
 - [ ] Dzień normalnego używania i zapisanie błędów w postep.md
 

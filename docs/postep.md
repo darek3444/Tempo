@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Start przy logowaniu potwierdzony
+- **Zrobione:** wykryte przed restartem, że `launch at login` było zarejestrowane dla kopii z DerivedData (Debug), a nie dla `/Applications`. Po wyłączeniu i ponownym włączeniu w zainstalowanej kopii wpis w systemie (`sfltool dumpbtm`) wskazuje `/Applications/Tempo.app`, włączony. Po restarcie Maca Tempo wstało samo, z `/Applications`.
+- **Działa / sprawdzone:** start po zalogowaniu (punkt definicji ukończenia zamknięty, etap 11 punkt "włączenie startu przy logowaniu" odhaczony). W `CLAUDE.md` poprawiony opis podpisu (Personal Team).
+- **Nie potwierdzone:** pozycja okienka po restarcie i widoczność nad pełnym ekranem, powiadomienie systemowe, prawdziwe uśpienie Maca, dzień normalnego używania.
+- **Lekcja:** `launch at login` rejestruje kopię, która akurat działa, więc przestawiać go trzeba w kopii z Aplikacji. Wpis w `README.md` o tym już jest.
+- **Następny krok:** dokończyć trzy punkty, dzień używania, potem iPhone.
+
 ### 2026-10-28 Koniec sesji: prezentacja i podsumowanie dnia
 - **Zrobione dziś:** wszystkie etapy 1 do 11, w tym stoper zamiast pomodoro, własny element paska z panelem (`NSStatusItem`), szklane okna, pływające okienko z krzyżykiem po najechaniu, prawy klik jako przełącznik start/pauza/wznowienie, własne menu `...`, ikona w stylu Kaizen, instalacja w `/Applications/Tempo.app`, README, podsumowanie i lista do iPhone'a. Na koniec prezentacja produktu (12 slajdów, prywatny artefakt https://claude.ai/artifact/D2mNEw6asWC497NqxkgRjW) ze sprawdzonym układem. Tagi `v1.0` i `v1.0.1`.
 - **Działa / sprawdzone:** 55 testów jednostkowych zielonych (uruchomione na koniec), build Release przechodzi, zainstalowana kopia zgodna z kodem.

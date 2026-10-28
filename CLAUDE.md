@@ -6,7 +6,7 @@ Minimalistyczny timer i stoper w pasku menu Maca, który pokazuje, nad czym tera
 - Swift, SwiftUI, małe fragmenty AppKit (NSPanel) tam, gdzie SwiftUI nie wystarcza
 - macOS 27.0 lub nowszy, tylko tryb ciemny
 - Bez zewnętrznych pakietów, bez bazy danych. Ustawienia w @AppStorage (UserDefaults)
-- Podpis "Sign to Run Locally", bez płatnego konta Apple
+- Podpis automatyczny kontem osobistym (Personal Team), bez płatnego konta Apple
 
 ## Komendy
 Uruchamiaj z głównego folderu Tempo/, bez cd.
