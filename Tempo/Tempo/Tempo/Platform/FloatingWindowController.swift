@@ -12,6 +12,24 @@ final class DraggableHostingView<Content: View>: NSHostingView<Content> {
     override var mouseDownCanMoveWindow: Bool { true }
 }
 
+/// Pokazuje krzyżyk dopiero po najechaniu kursorem na okienko.
+final class HoverContainerView: NSView {
+    var onHoverChange: ((Bool) -> Void)?
+
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        trackingAreas.forEach(removeTrackingArea)
+        addTrackingArea(NSTrackingArea(
+            rect: bounds,
+            options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect],
+            owner: self
+        ))
+    }
+
+    override func mouseEntered(with event: NSEvent) { onHoverChange?(true) }
+    override func mouseExited(with event: NSEvent) { onHoverChange?(false) }
+}
+
 @MainActor
 final class FloatingWindowController: NSObject {
     private let panel: NSPanel
@@ -38,10 +56,10 @@ final class FloatingWindowController: NSObject {
         panel.appearance = NSAppearance(named: .darkAqua)
         panel.isMovableByWindowBackground = true
 
-        let container = NSView(frame: NSRect(origin: .zero, size: size))
+        let container = HoverContainerView(frame: NSRect(origin: .zero, size: size))
         container.wantsLayer = true
         container.layer?.backgroundColor = NSColor.black.cgColor
-        container.layer?.cornerRadius = 22
+        container.layer?.cornerRadius = 18
         container.layer?.masksToBounds = true
 
         let hosting = DraggableHostingView(rootView: FloatingView(engine: engine))
@@ -53,11 +71,18 @@ final class FloatingWindowController: NSObject {
         let close = NSButton(image: symbol ?? NSImage(), target: self, action: #selector(closeWindow))
         close.isBordered = false
         close.imagePosition = .imageOnly
-        close.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 9, weight: .bold)
-        close.contentTintColor = NSColor.white.withAlphaComponent(0.6)
-        close.frame = NSRect(x: 10, y: size.height - 26, width: 16, height: 16)
+        close.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 8, weight: .bold)
+        close.contentTintColor = NSColor.white.withAlphaComponent(0.7)
+        close.frame = NSRect(x: 8, y: size.height - 22, width: 14, height: 14)
         close.autoresizingMask = [.minYMargin]
+        close.alphaValue = 0
         container.addSubview(close)
+        container.onHoverChange = { [weak close] hovering in
+            NSAnimationContext.runAnimationGroup { context in
+                context.duration = 0.15
+                close?.animator().alphaValue = hovering ? 1 : 0
+            }
+        }
 
         panel.contentView = container
         panel.setFrameOrigin(initialOrigin(for: size))

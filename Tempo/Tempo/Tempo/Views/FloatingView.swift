@@ -6,7 +6,7 @@
 import SwiftUI
 
 struct FloatingView: View {
-    static let size = CGSize(width: 176, height: 76)
+    static let size = CGSize(width: 140, height: 58)
 
     let engine: TimerEngine
 
@@ -17,16 +17,16 @@ struct FloatingView: View {
             VStack(spacing: 0) {
                 if !taskTitle.isEmpty {
                     Text(taskTitle)
-                        .font(.system(size: 11, weight: .regular))
+                        .font(.system(size: 10, weight: .regular))
                         .foregroundStyle(Theme.textSecondary)
                         .lineLimit(1)
                         .truncationMode(.tail)
                 }
                 Text(engine.display(at: context.date))
-                    .font(.system(size: 42, weight: .light).monospacedDigit())
+                    .font(.system(size: 33, weight: .light).monospacedDigit())
                     .foregroundStyle(.white)
             }
-            .padding(.horizontal, 14)
+            .padding(.horizontal, 12)
             .frame(width: Self.size.width, height: Self.size.height)
         }
     }

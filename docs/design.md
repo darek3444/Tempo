@@ -27,7 +27,7 @@ Wszystkie cyfry z równą szerokością (monospaced digits), żeby licznik nie s
 | Element | Rozmiar | Grubość |
 |---|---|---|
 | Licznik w panelu | 44 pt | light |
-| Licznik w pływającym okienku | 42 pt | light |
+| Licznik w pływającym okienku | 33 pt | light |
 | Tytuł zadania w okienku | 13 pt | regular, 60% |
 | Przyciski i presety w panelu | 15 pt | regular |
 | Etykiety w ustawieniach | 13 pt | regular |
@@ -38,7 +38,7 @@ Wszystkie cyfry z równą szerokością (monospaced digits), żeby licznik nie s
 
 - Skala odstępów: 4, 8, 12, 16, 24 pt
 - Wewnętrzny margines panelu: 14 pt
-- Szerokość panelu: 270 pt, okno ustawień 300 pt, pływające okienko 176 x 76 pt
+- Szerokość panelu: 270 pt, okno ustawień 300 pt, pływające okienko 140 x 58 pt
 - Zaokrąglenie panelu: 14 pt
 - Zaokrąglenie pływającego okienka: 18 pt
 - Zaokrąglenie pól i przycisków: 8 pt
@@ -52,7 +52,7 @@ Bez zewnętrznych bibliotek. Tylko natywne elementy SwiftUI, plus kilka własnyc
 - **Menu `...`**: w prawym górnym rogu panelu, chowa rzadsze opcje (przełącznik timer/stoper, pokaż okienko, ustawienia, quit).
 - **Pola z strzałkami** (Stepper) w ustawieniach.
 - **Checkboxy i radio** w ustawieniach: natywne, ciemne.
-- **Pływające okienko**: czarny zaokrąglony prostokąt z małym krzyżykiem w lewym górnym rogu (chowa okienko, przywraca je menu `...`), nad licznikiem tytuł zadania w jednym wierszu (obcięty kropkami, gdy za długi).
+- **Pływające okienko**: czarny zaokrąglony prostokąt z małym krzyżykiem w lewym górnym rogu, widocznym dopiero po najechaniu kursorem (chowa okienko, przywraca je menu `...`), nad licznikiem tytuł zadania w jednym wierszu (obcięty kropkami, gdy za długi).
 
 ## Teksty w interfejsie
 

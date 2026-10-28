@@ -30,6 +30,22 @@ struct WindowDragTests {
         }
     }
 
+    @Test func closeButtonAppearsOnlyOnHover() async throws {
+        try await Task.sleep(for: .seconds(2))
+        let window = try #require(NSApp.windows.first { $0.level == .floating && $0 is NSPanel })
+        let container = try #require(window.contentView as? HoverContainerView)
+        let button = try #require(container.subviews.compactMap { $0 as? NSButton }.first)
+        #expect(button.alphaValue == 0)
+
+        container.onHoverChange?(true)
+        try await Task.sleep(for: .seconds(0.5))
+        #expect(button.alphaValue == 1)
+
+        container.onHoverChange?(false)
+        try await Task.sleep(for: .seconds(0.5))
+        #expect(button.alphaValue == 0)
+    }
+
     @Test func closeButtonHidesFloatingWindowSetting() async throws {
         try await Task.sleep(for: .seconds(2))
         let defaults = UserDefaults.standard

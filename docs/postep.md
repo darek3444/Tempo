@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Czwarta runda poprawek
+- **Zmiany na prośbę:** okno ustawień otwiera się na pierwszym planie (aktywacja aplikacji z `ignoringOtherApps`, `orderFrontRegardless`, poziom `.floating`), poprzednio chowało się za Xcode. Obwódka increase contrast wzorowana na Onigiri: prostokąt z zaokrągleniem 7 pt (nie tabletka), cienka (1,25 pt), z odstępem wokół napisu (cienkie spacje po bokach). Pływające okienko mniejsze (140x58 pt, licznik 33 pt), a krzyżyk pojawia się dopiero po najechaniu kursorem (`HoverContainerView`, animowane 0,15 s).
+- **Prawy klik w pasek:** poprzednia wersja liczyła na akcję przycisku paska, która nie dostaje prawego kliknięcia. Teraz lokalny monitor zdarzeń (`addLocalMonitorForEvents`) łapie prawy klik w oknie elementu paska i wywołuje `handleSecondaryClick`. Test wysyła prawdziwe zdarzenie przez `NSApp.sendEvent` i sprawdza, że po końcu timera startuje kolejny.
+- **Działa / sprawdzone:** testy przechodzą (prawy klik przez prawdziwą ścieżkę zdarzeń, pojawianie się krzyżyka, wyłączanie okienka krzyżykiem). Wygląd obwódki i okna ustawień na pierwszym planie do obejrzenia w Xcode.
+- **Problemy:** wysłanie zdarzenia myszy bezpośrednio do okna paska (`window.sendEvent`) blokuje wątek, dlatego testy idą przez `NSApp.sendEvent`.
+- **Następny krok:** Twoje oględziny, potem etap 11 (instalacja).
+
 ### 2026-10-28 Nowa funkcja: kolejny timer z paska
 - **Zrobione:** prawy klik (dwa palce na touchpadzie, także Ctrl + klik) w napis w pasku po zakończonym timerze startuje kolejny z tym samym czasem, ucisza alarm i chowa panel (`StatusItemController.handleSecondaryClick`). Zwykły klik działa jak wcześniej. Poza stanem "finished" prawy klik nic nie robi.
 - **Działa / sprawdzone:** test przechodzi przez cały cykl (start, koniec, prawy klik, kolejny start z tą samą długością). Samego gestu dwoma palcami nie da się zasymulować w teście, do sprawdzenia ręcznie.

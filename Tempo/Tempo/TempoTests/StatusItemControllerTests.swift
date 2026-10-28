@@ -4,6 +4,7 @@
 //
 
 import AppKit
+import AppKit
 import Testing
 @testable import Tempo
 
@@ -32,6 +33,33 @@ struct StatusItemControllerTests {
 
         engine.cancel()
         engine.select(minutes: 25)
+    }
+
+    @Test func realRightClickEventOnStatusButtonStartsNextTimer() async throws {
+        try await Task.sleep(for: .seconds(2))
+        let controller = try #require(StatusItemController.shared)
+        let engine = controller.engine
+        engine.onEvent = nil
+        engine.setMode(.timer)
+        engine.start(minutes: 0.01)
+        try await Task.sleep(for: .seconds(1))
+        engine.refresh()
+        #expect(engine.state == .finished)
+
+        let window = try #require(controller.statusWindow)
+        let event = try #require(NSEvent.mouseEvent(
+            with: .rightMouseDown, location: NSPoint(x: 10, y: 10), modifierFlags: [],
+            timestamp: ProcessInfo.processInfo.systemUptime,
+            windowNumber: window.windowNumber, context: nil,
+            eventNumber: 0, clickCount: 1, pressure: 1
+        ))
+        // Zdarzenie przechodzi przez NSApp.sendEvent, gdzie monitor je przechwytuje (okno paska nie dostaje go wcale).
+        NSApp.sendEvent(event)
+        try await Task.sleep(for: .milliseconds(500))
+        let state = engine.state
+        engine.cancel()
+        engine.select(minutes: 25)
+        #expect(state == .running)
     }
 
     @Test func panelOpensAndClosesProgrammatically() async throws {

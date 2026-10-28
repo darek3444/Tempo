@@ -21,11 +21,13 @@ final class StatusItemController: NSObject {
     private let panel: PanelWindow
     private let hostingView: NSHostingView<ContentView>
     private var clickMonitor: Any?
+    private var rightClickMonitor: Any?
     private var observers: [NSObjectProtocol] = []
     private var timer: Timer?
     private let contrastBorder = CALayer()
 
     var isPanelVisible: Bool { panel.isVisible }
+    var statusWindow: NSWindow? { statusItem.button?.window }
 
     init(engine: TimerEngine) {
         self.engine = engine
@@ -66,6 +68,13 @@ final class StatusItemController: NSObject {
         statusItem.button?.target = self
         statusItem.button?.action = #selector(buttonClicked)
         statusItem.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
+
+        // Przycisk paska nie zawsze dostaje prawy klik, więc łapiemy go monitorem zdarzeń naszej aplikacji.
+        rightClickMonitor = NSEvent.addLocalMonitorForEvents(matching: [.rightMouseDown, .rightMouseUp]) { [weak self] event in
+            guard let self, event.window === self.statusWindow else { return event }
+            MainActor.assumeIsolated { self.handleSecondaryClick() }
+            return nil
+        }
         updateTitle()
 
         observers.append(NotificationCenter.default.addObserver(
@@ -144,7 +153,9 @@ final class StatusItemController: NSObject {
     private func updateTitle() {
         let defaults = UserDefaults.standard
         let compact = defaults.string(forKey: "menuBarStyle") == "compact"
-        let text = engine.display(compact: compact)
+        let contrast = defaults.bool(forKey: "increaseContrast")
+        let padding = contrast ? "\u{2009}\u{2009}\u{2009}" : ""
+        let text = padding + engine.display(compact: compact) + padding
         let size = NSFont.menuBarFont(ofSize: 0).pointSize
         let font = NSFont.monospacedDigitSystemFont(ofSize: size, weight: .medium)
         statusItem.button?.attributedTitle = NSAttributedString(string: text, attributes: [.font: font])
@@ -152,11 +163,11 @@ final class StatusItemController: NSObject {
         if let button = statusItem.button {
             button.wantsLayer = true
             if contrastBorder.superlayer == nil { button.layer?.addSublayer(contrastBorder) }
-            contrastBorder.frame = button.bounds.insetBy(dx: 2, dy: 3)
+            contrastBorder.frame = button.bounds.insetBy(dx: 1, dy: 1)
             contrastBorder.cornerRadius = 7
-            contrastBorder.borderWidth = 1.5
+            contrastBorder.borderWidth = 1.25
             contrastBorder.borderColor = NSColor.labelColor.withAlphaComponent(0.85).cgColor
-            contrastBorder.isHidden = !defaults.bool(forKey: "increaseContrast")
+            contrastBorder.isHidden = !contrast
         }
     }
 }
