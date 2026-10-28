@@ -111,13 +111,13 @@ Wersja 1 jest gotowa, gdy:
 **Sprawdzenie:** zmiana presetu na 15 min jest widoczna w panelu także po wyłączeniu i włączeniu aplikacji.
 
 ### Etap 10: wygląd
-- [ ] Kolory, czcionki, odstępy i zaokrąglenia według design.md
-- [ ] Porównanie z makietami z docs/mockups/
+- [x] Kolory, czcionki, odstępy i zaokrąglenia według design.md
+- [x] Porównanie z makietami z docs/mockups/ (przez zrzuty prawdziwych okien z testów i zrzuty Onigiri, do potwierdzenia okiem w Xcode)
 
 **Sprawdzenie:** każdy ekran wygląda jak jego makieta.
 
 ### Etap 11: wdrożenie
-- [ ] Zbudowanie wersji Release
+- [x] Zbudowanie wersji Release
 - [ ] Skopiowanie Tempo.app do folderu Aplikacje
 - [ ] Włączenie startu przy logowaniu
 - [ ] Tag `v1.0` w repo

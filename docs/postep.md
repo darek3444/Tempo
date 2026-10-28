@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Etap 10 i początek 11: wygląd i Release
+- **Zrobione:** wymuszony ciemny wygląd całej aplikacji (`NSApp.appearance`), wyrównana wysokość panelu między trybami, sprawdzenie zgodności z `design.md` (kolory, czcionki, odstępy, zaokrąglenia, teksty). Build Release przechodzi, `LSUIElement = true`, podpisany. Reszta etapu 11 (kopia do Aplikacji, start przy logowaniu, tag `v1.0`, dzień używania) czeka na Ciebie.
+- **Badanie Onigiri (z dysku i z App Store):** wersja 1.5.0, `LSUIElement`, ustawienia jak u nas (presety, głośność, auto-mute, compact/expanded, increase contrast, launch at login). Pływające okienko od wersji 1.2, dłuższe timery od 1.3. W samym Onigiri nie ma trybu pomodoro ani tytułu zadania. Alarm gra kilka razy, aplikacja po końcu sama się otwiera i zostaje do kliknięcia. Brak dodatkowych funkcji wartych dopisania poza naszym zakresem.
+- **Działa / sprawdzone:** testy przechodzą, zrzuty prawdziwych okien (panel, ustawienia, okienko) obejrzane.
+- **Problemy / do sprawdzenia przez Ciebie w Xcode:** dźwięk i powiadomienie (zgoda systemowa), przeciąganie i pozycja okienka po restarcie, okienko nad pełnoekranową przeglądarką, `launch at login`, obwódka increase contrast, klik poza panelem zamyka go.
+- **Następny krok:** Twoje sprawdzenie w Xcode, potem instalacja (etap 11).
+
 ### 2026-10-28 Etap 9: okno ustawień
 - **Zrobione:** `Views/SettingsView.swift` (presety, pomodoro z podpisami focus/break/long break/cycles, głośność alarmu, autowyciszenie, compact/expanded, increase contrast, show floating window, launch at login), `Platform/SettingsWindowController.swift` (osobne ciemne okno, otwierane z menu `...` pozycją `settings...`), `Platform/LoginItem.swift` (`SMAppService.mainApp`). Wszystkie wartości w `@AppStorage`, zmiany działają od razu. Increase contrast rysuje obwódkę wokół napisu w pasku.
 - **Działa / sprawdzone:** test otwiera okno i robi zrzut prawdziwego okna, układ zgodny ze zrzutami Onigiri. Testy przechodzą.
