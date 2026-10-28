@@ -15,6 +15,12 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Wpis startu przy logowaniu: poprawka potwierdzona
+- **Zrobione:** po podmianie kopii i przełączeniu `launch at login` (wyłącz, włącz) w kopii z Aplikacji wpis w systemie wskazuje `/Applications/Tempo.app`. Uruchomiłem pełny zestaw testów (startuje kopia Debug jako host) i sprawdziłem wpis jeszcze raz: nadal `/Applications/Tempo.app`, jeden wpis, włączony.
+- **Wniosek:** hipoteza się potwierdziła (kopia Debug w testach przepisywała wpis), a zabezpieczenie w `LoginItem` działa. Zainstalowana kopia ma też reset tytułu zadania.
+- **Działa / sprawdzone:** 60 testów zielonych, kopia w Aplikacjach zgodna z buildem, jedna kopia Tempo działa.
+- **Następny krok:** restart Maca i test: start po zalogowaniu, okienko po restarcie, pełny ekran, powiadomienie, uśpienie, dzień używania.
+
 ### 2026-10-28 Wpis startu przy logowaniu wracał na kopię z Xcode
 - **Problem:** po podmianie kopii w Aplikacjach wpis `launch at login` znów wskazywał na `DerivedData/.../Debug/Tempo.app`, choć wcześniej był poprawny. Między sprawdzeniami uruchamiałem testy, które startują kopię Debug jako host, a okno ustawień w teście pytało system o stan wpisu. Wpis w systemie jest wspólny dla wszystkich kopii o tym samym identyfikatorze, więc kopia Debug mogła go przepisać. To hipoteza, potwierdzi ją dopiero kontrola po poprawce.
 - **Poprawka:** `LoginItem` rusza wpisem tylko z kopii w `/Applications`. Kopia z Xcode czyta zapisaną wartość i ignoruje przełączanie. Trzy nowe testy (60 testów zielonych).
