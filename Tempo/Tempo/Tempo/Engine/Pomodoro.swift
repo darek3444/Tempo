@@ -52,4 +52,12 @@ enum TimerEvent: Equatable {
     case focusEnded
     case breakEnded
     case timerFinished
+
+    var notificationTitle: String {
+        switch self {
+        case .focusEnded: "time for a break"
+        case .breakEnded: "back to work"
+        case .timerFinished: "time's up"
+        }
+    }
 }

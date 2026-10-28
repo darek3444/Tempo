@@ -51,6 +51,7 @@ struct ContentView: View {
         .frame(width: 320)
         .background(Theme.panel.opacity(0.85))
         .preferredColorScheme(.dark)
+        .simultaneousGesture(TapGesture().onEnded { AlarmPlayer.shared.stop() })
         .onAppear { engine.configure(pomodoroConfig) }
         .onChange(of: pomodoroConfig) { _, config in engine.configure(config) }
     }

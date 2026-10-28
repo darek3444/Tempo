@@ -15,6 +15,10 @@ struct TempoApp: App {
 
     init() {
         let engine = TimerEngine()
+        engine.onEvent = { event in
+            Task { @MainActor in EndOfCountdown.handle(event) }
+        }
+        Notifier.setUp()
         _engine = State(initialValue: engine)
         _floatingWindow = State(initialValue: FloatingWindowController(engine: engine))
     }

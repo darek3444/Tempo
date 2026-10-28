@@ -162,6 +162,12 @@ struct PomodoroTests {
         #expect(events.items == [.timerFinished])
     }
 
+    @Test func notificationTitlesMatchDesign() {
+        #expect(TimerEvent.focusEnded.notificationTitle == "time for a break")
+        #expect(TimerEvent.breakEnded.notificationTitle == "back to work")
+        #expect(TimerEvent.timerFinished.notificationTitle == "time's up")
+    }
+
     @Test func configFromMinutesClampsToAtLeastOne() {
         let config = PomodoroConfig(focusMinutes: 0, shortBreakMinutes: 5, longBreakMinutes: 15, cycles: 0)
         #expect(config.focus == 60)
