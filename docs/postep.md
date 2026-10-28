@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Etap 5: tryb pomodoro
+- **Zrobione:** `Engine/Pomodoro.swift` (tryb, faza, konfiguracja, zdarzenia), rozszerzony `TimerEngine` (setMode, startPomodoro, automatyczne przejścia z `endDate`, zdarzenia `onEvent` pod etap 8), menu `...` z przełącznikiem timer/pomodoro i `quit`, etykieta fazy (`focus 2/4`, `break 2/4`, `long break 4/4`), zielony znacznik w przerwie. Sesja kończy się po długiej przerwie.
+- **Działa / sprawdzone:** testy z czasami 10 s: pełny cykl focus-break x4 do long break, uśpienie przez kilka faz, pauza, cancel, restart. Wygląd sprawdzony przez render panelu do PNG (`PanelSnapshotTests`).
+- **Problemy:** ImageRenderer rysuje `Menu` jako ikonę zakazu, to tylko artefakt renderu.
+- **Nowe pomysły (przenieść do "NIE robimy teraz"):** brak.
+- **Następny krok:** etap 6, tytuł zadania.
+
 ### 2026-10-28 Etap 4: panel timera
 - **Zrobione:** `TimerEngine.select(minutes:)` (wybór czasu w idle/finished), `Engine/SliderScale.swift` (0 do 120 min), `Views/Theme.swift`, `Views/NotchedSlider.swift` (własny suwak z podziałką), `ContentView` jako panel: suwak, presety z `@AppStorage`, przyciski zależne od stanu, licznik 56 pt z wpisywaniem minut po kliknięciu. Usunięty tymczasowy start z `TempoApp`.
 - **Działa / sprawdzone:** `xcodebuild test` przechodzi (testy silnika, formatu i skali suwaka). Wygląd i działanie panelu do sprawdzenia w Xcode (Cmd+R).

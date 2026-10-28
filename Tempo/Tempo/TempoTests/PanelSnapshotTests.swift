@@ -1,0 +1,49 @@
+//
+//  PanelSnapshotTests.swift
+//  TempoTests
+//
+//  Renderuje panel do PNG, żeby dało się obejrzeć wygląd bez uruchamiania aplikacji.
+//  Obrazy są załącznikami testu, wyciąga się je z wyniku (xcresult).
+//
+
+import SwiftUI
+import Testing
+@testable import Tempo
+
+@MainActor
+struct PanelSnapshotTests {
+    private func render(_ name: String, engine: TimerEngine) throws {
+        let view = ContentView(engine: engine)
+            .padding(24)
+            .background(Color(white: 0.12))
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 2
+        guard let image = renderer.nsImage,
+              let tiff = image.tiffRepresentation,
+              let rep = NSBitmapImageRep(data: tiff),
+              let png = rep.representation(using: .png, properties: [:]) else {
+            Issue.record("render failed for \(name)")
+            return
+        }
+        Attachment.record(png, named: "\(name).png")
+    }
+
+    @Test func renderStates() throws {
+        let idle = TimerEngine()
+        idle.select(minutes: 25)
+        try render("01-idle", engine: idle)
+
+        let running = TimerEngine()
+        running.start(minutes: 25)
+        try render("02-running", engine: running)
+
+        let pomodoroIdle = TimerEngine()
+        pomodoroIdle.setMode(.pomodoro)
+        try render("03-pomodoro-idle", engine: pomodoroIdle)
+
+        let focus = TimerEngine()
+        focus.setMode(.pomodoro)
+        focus.startPomodoro()
+        try render("04-pomodoro-focus", engine: focus)
+    }
+}

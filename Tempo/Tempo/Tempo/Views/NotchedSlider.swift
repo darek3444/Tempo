@@ -7,7 +7,8 @@ import SwiftUI
 
 struct NotchedSlider: View {
     let fraction: Double
-    let isRunning: Bool
+    let markerColor: Color
+    let isInteractive: Bool
     let tickCount: Int
     var onChange: (Double) -> Void = { _ in }
 
@@ -25,14 +26,14 @@ struct NotchedSlider: View {
                     }
                 }
                 Rectangle()
-                    .fill(isRunning ? Theme.accent : Color.white)
+                    .fill(markerColor)
                     .frame(width: 2, height: geo.size.height)
                     .offset(x: width * min(max(fraction, 0), 1) - 1)
             }
             .contentShape(Rectangle())
             .gesture(
                 DragGesture(minimumDistance: 0).onChanged { value in
-                    guard !isRunning else { return }
+                    guard isInteractive else { return }
                     onChange(min(max(value.location.x / width, 0), 1))
                 }
             )

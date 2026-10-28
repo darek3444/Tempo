@@ -68,10 +68,10 @@ Wersja 1 jest gotowa, gdy:
 **Sprawdzenie:** kliknięcie presetu 5m od razu startuje odliczanie, pasek menu się aktualizuje.
 
 ### Etap 5: tryb pomodoro
-- [ ] Przełącznik timer / pomodoro w panelu
-- [ ] Cykl: focus 25, break 5, po 4. cyklu long break 15
-- [ ] Automatyczne przejście do kolejnej fazy
-- [ ] Widoczna faza i numer cyklu (np. `focus 2/4`)
+- [x] Przełącznik timer / pomodoro w panelu
+- [x] Cykl: focus 25, break 5, po 4. cyklu long break 15
+- [x] Automatyczne przejście do kolejnej fazy
+- [x] Widoczna faza i numer cyklu (np. `focus 2/4`)
 
 **Sprawdzenie:** z czasami testowymi po 10 sekund cały cykl przechodzi sam od pierwszej pracy do długiej przerwy.
 
