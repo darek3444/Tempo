@@ -67,7 +67,7 @@ final class StatusItemController: NSObject {
 
         statusItem.button?.target = self
         statusItem.button?.action = #selector(buttonClicked)
-        statusItem.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
+        statusItem.button?.sendAction(on: [.leftMouseUp, .rightMouseDown, .rightMouseUp])
 
         // Przycisk paska nie zawsze dostaje prawy klik, więc łapiemy go monitorem zdarzeń naszej aplikacji.
         rightClickMonitor = NSEvent.addLocalMonitorForEvents(matching: [.rightMouseDown, .rightMouseUp]) { [weak self] event in
@@ -125,7 +125,8 @@ final class StatusItemController: NSObject {
     }
 
     @objc private func buttonClicked() {
-        let isSecondaryClick = NSApp.currentEvent?.type == .rightMouseUp
+        let eventType = NSApp.currentEvent?.type
+        let isSecondaryClick = eventType == .rightMouseUp || eventType == .rightMouseDown
             || NSApp.currentEvent?.modifierFlags.contains(.control) == true
         if isSecondaryClick {
             handleSecondaryClick()
@@ -136,12 +137,21 @@ final class StatusItemController: NSObject {
         }
     }
 
-    /// Prawy klik (dwa palce) w napis po końcu timera od razu startuje kolejny, z tym samym czasem.
+    /// Prawy klik (dwa palce) w napis startuje odliczanie albo stoper, gdy nic nie biegnie:
+    /// po końcu timera (ten sam czas) i z bezczynności. Gdy coś już biegnie lub jest wstrzymane, nie robi nic.
     func handleSecondaryClick() {
-        guard engine.mode == .timer, engine.state == .finished else { return }
-        AlarmPlayer.shared.stop()
-        hidePanel()
-        engine.restart()
+        guard engine.state == .idle || engine.state == .finished else { return }
+        switch engine.mode {
+        case .timer:
+            guard engine.duration > 0 else { return }
+            AlarmPlayer.shared.stop()
+            hidePanel()
+            engine.start(minutes: engine.duration / 60)
+        case .stopwatch:
+            AlarmPlayer.shared.stop()
+            hidePanel()
+            engine.startStopwatch()
+        }
     }
 
     private func handleOutsideClick() {
@@ -154,8 +164,7 @@ final class StatusItemController: NSObject {
         let defaults = UserDefaults.standard
         let compact = defaults.string(forKey: "menuBarStyle") == "compact"
         let contrast = defaults.bool(forKey: "increaseContrast")
-        let padding = contrast ? "\u{2009}\u{2009}\u{2009}" : ""
-        let text = padding + engine.display(compact: compact) + padding
+        let text = engine.display(compact: compact)
         let size = NSFont.menuBarFont(ofSize: 0).pointSize
         let font = NSFont.monospacedDigitSystemFont(ofSize: size, weight: .medium)
         statusItem.button?.attributedTitle = NSAttributedString(string: text, attributes: [.font: font])
@@ -163,10 +172,15 @@ final class StatusItemController: NSObject {
         if let button = statusItem.button {
             button.wantsLayer = true
             if contrastBorder.superlayer == nil { button.layer?.addSublayer(contrastBorder) }
-            contrastBorder.frame = button.bounds.insetBy(dx: 1, dy: 1)
-            contrastBorder.cornerRadius = 7
-            contrastBorder.borderWidth = 1.25
-            contrastBorder.borderColor = NSColor.labelColor.withAlphaComponent(0.85).cgColor
+            let height: CGFloat = 15
+            let width = min(button.attributedTitle.size().width + 14, button.bounds.width - 2)
+            contrastBorder.frame = CGRect(
+                x: (button.bounds.width - width) / 2, y: (button.bounds.height - height) / 2,
+                width: width, height: height
+            )
+            contrastBorder.cornerRadius = 6
+            contrastBorder.borderWidth = 1
+            contrastBorder.borderColor = NSColor.labelColor.withAlphaComponent(0.75).cgColor
             contrastBorder.isHidden = !contrast
         }
     }

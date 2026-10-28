@@ -35,6 +35,50 @@ struct StatusItemControllerTests {
         engine.select(minutes: 25)
     }
 
+    @Test func contrastBorderSnapshot() async throws {
+        try await Task.sleep(for: .seconds(2))
+        let controller = try #require(StatusItemController.shared)
+        let defaults = UserDefaults.standard
+        let saved = defaults.object(forKey: "increaseContrast")
+        defaults.set(true, forKey: "increaseContrast")
+        defer {
+            if let saved { defaults.set(saved, forKey: "increaseContrast") } else { defaults.removeObject(forKey: "increaseContrast") }
+        }
+        try await Task.sleep(for: .seconds(1.5))
+        let view = try #require(controller.statusWindow?.contentView)
+        let rep = try #require(view.bitmapImageRepForCachingDisplay(in: view.bounds))
+        view.cacheDisplay(in: view.bounds, to: rep)
+        if let png = rep.representation(using: .png, properties: [:]) {
+            Attachment.record(png, named: "status-contrast.png")
+        }
+        Attachment.record("size=\(view.bounds.size)", named: "status-contrast.txt")
+    }
+
+    @Test func secondaryClickStartsFromIdleInBothModes() async throws {
+        try await Task.sleep(for: .seconds(2))
+        let controller = try #require(StatusItemController.shared)
+        let engine = controller.engine
+        engine.onEvent = nil
+
+        engine.setMode(.timer)
+        engine.select(minutes: 7)
+        controller.handleSecondaryClick()
+        #expect(engine.state == .running)
+        #expect(engine.duration == 420)
+
+        controller.handleSecondaryClick()
+        #expect(engine.state == .running)
+        engine.cancel()
+
+        engine.setMode(.stopwatch)
+        controller.handleSecondaryClick()
+        #expect(engine.state == .running)
+        engine.cancel()
+
+        engine.setMode(.timer)
+        engine.select(minutes: 25)
+    }
+
     @Test func realRightClickEventOnStatusButtonStartsNextTimer() async throws {
         try await Task.sleep(for: .seconds(2))
         let controller = try #require(StatusItemController.shared)

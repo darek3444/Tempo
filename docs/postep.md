@@ -15,6 +15,12 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Piąta runda poprawek
+- **Zmiany na prośbę:** prawy klik w napis w pasku startuje teraz timer albo stoper także z bezczynności (poprzednio tylko po końcu timera w trybie timer, więc w stoperze i przy świeżo ustawionym czasie nic nie robił). Gdy coś biegnie lub jest wstrzymane, prawy klik nic nie robi. Akcja przycisku reaguje też na samo wciśnięcie prawego przycisku. Obwódka increase contrast: szerokość napisu plus 14 pt (wzorzec Onigiri ma pudełko około 44 pt), wysokość 15 pt, zaokrąglenie 6 pt, grubość 1 pt, bez dodatkowych spacji (te robiły ją dwa razy za szeroką).
+- **Działa / sprawdzone:** testy przechodzą (start z bezczynności w obu trybach, start po końcu timera, ignorowanie przy biegnącym). Wyglądu obwódki nie da się sprawdzić z testów, zrzut elementu paska jest pusty poza ekranem.
+- **Problemy:** jeśli prawy klik nadal nie reaguje w prawdziwym użyciu, trzeba będzie sprawdzić, jakie zdarzenia dochodzą do elementu paska (logowanie).
+- **Następny krok:** Twoje oględziny, potem etap 11 (instalacja).
+
 ### 2026-10-28 Czwarta runda poprawek
 - **Zmiany na prośbę:** okno ustawień otwiera się na pierwszym planie (aktywacja aplikacji z `ignoringOtherApps`, `orderFrontRegardless`, poziom `.floating`), poprzednio chowało się za Xcode. Obwódka increase contrast wzorowana na Onigiri: prostokąt z zaokrągleniem 7 pt (nie tabletka), cienka (1,25 pt), z odstępem wokół napisu (cienkie spacje po bokach). Pływające okienko mniejsze (140x58 pt, licznik 33 pt), a krzyżyk pojawia się dopiero po najechaniu kursorem (`HoverContainerView`, animowane 0,15 s).
 - **Prawy klik w pasek:** poprzednia wersja liczyła na akcję przycisku paska, która nie dostaje prawego kliknięcia. Teraz lokalny monitor zdarzeń (`addLocalMonitorForEvents`) łapie prawy klik w oknie elementu paska i wywołuje `handleSecondaryClick`. Test wysyła prawdziwe zdarzenie przez `NSApp.sendEvent` i sprawdza, że po końcu timera startuje kolejny.
