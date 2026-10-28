@@ -26,6 +26,11 @@ final class StatusItemController: NSObject {
     private var observers: [NSObjectProtocol] = []
     private var timer: Timer?
     private let contrastBorder = CALayer()
+    let flashLayer: CALayer = {
+        let layer = CALayer()
+        layer.opacity = 0
+        return layer
+    }()
 
     var isPanelVisible: Bool { panel.isVisible }
     var statusWindow: NSWindow? { statusItem.button?.window }
@@ -173,11 +178,21 @@ final class StatusItemController: NSObject {
         flashButton()
     }
 
-    /// Ten sam błysk podświetlenia, który lewy klik daje przyciskowi automatycznie.
+    /// Błysk podświetlenia jak przy lewym kliknięciu. Systemowe highlight(true) na tym przycisku
+    /// nic nie pokazuje przy prawym kliknięciu, więc rysujemy własną półprzezroczystą warstwę.
     private func flashButton() {
-        statusItem.button?.highlight(true)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.18) { [weak self] in
-            self?.statusItem.button?.highlight(false)
+        guard let button = statusItem.button else { return }
+        button.wantsLayer = true
+        if flashLayer.superlayer == nil { button.layer?.addSublayer(flashLayer) }
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        flashLayer.frame = button.bounds
+        flashLayer.cornerRadius = 6
+        flashLayer.backgroundColor = NSColor.labelColor.withAlphaComponent(0.25).cgColor
+        flashLayer.opacity = 1
+        CATransaction.commit()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { [weak self] in
+            self?.flashLayer.opacity = 0
         }
     }
 

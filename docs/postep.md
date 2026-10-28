@@ -15,6 +15,12 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Siódma runda: błysk przy prawym kliknięciu
+- **Zmiana na prośbę:** systemowe `highlight(true)` na przycisku paska nie pokazywało nic przy prawym kliknięciu, więc błysk to teraz własna półprzezroczysta warstwa (`flashLayer`, zaokrąglenie 6 pt, `labelColor` 25%), która po 0,12 s gaśnie.
+- **Działa / sprawdzone:** test sprawdza, że warstwa po prawym kliknięciu świeci, a po pół sekundy jest przezroczysta. Testy przechodzą w kolejnych przebiegach. Jeden wcześniejszy przebieg zgłosił błąd w teście otwierania panelu (panel chowa się po utracie fokusu, przy używanym Macu zdarza się losowo), więc test sprawdza teraz widoczność od razu po otwarciu.
+- **Problemy:** wygląd błysku do obejrzenia w Xcode, siła i czas mogą wymagać dostrojenia.
+- **Następny krok:** Twoje oględziny, potem etap 11 (instalacja).
+
 ### 2026-10-28 Szósta runda poprawek
 - **Zmiany na prośbę:** prawy klik w napis w pasku jest teraz przełącznikiem: start (timer z ostatnim czasem lub stoper), pauza gdy biegnie, wznowienie gdy wstrzymany. Prawy klik daje przyciskowi ten sam błysk podświetlenia co lewy (`highlight(true)` na 0,18 s). Cyfry w pasku mniejsze o 1,5 pt, więc większy odstęp od górnej i dolnej krawędzi obwódki.
 - **Pułapka:** przełącznik zadziałałby dwa razy na jedno kliknięcie (wciśnięcie i puszczenie, monitor i akcja przycisku). Monitor reaguje tylko na wciśnięcie (puszczenie połyka), a kliknięcia w odstępie krótszym niż 0,3 s liczą się jako jedno. Test sprawdza, że para wciśnięcie plus puszczenie daje jedno przełączenie.

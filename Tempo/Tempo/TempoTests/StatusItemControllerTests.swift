@@ -39,6 +39,22 @@ struct StatusItemControllerTests {
         engine.select(minutes: 25)
     }
 
+    @Test func secondaryClickFlashesTheButtonAndFadesOut() async throws {
+        let (controller, engine) = try await prepared()
+        #expect(controller.flashLayer.opacity == 0)
+
+        controller.handleSecondaryClick()
+        #expect(controller.flashLayer.opacity == 1)
+        #expect(controller.flashLayer.superlayer != nil)
+        #expect(controller.flashLayer.frame.width > 0)
+
+        try await Task.sleep(for: .seconds(0.5))
+        #expect(controller.flashLayer.opacity == 0)
+
+        engine.cancel()
+        engine.select(minutes: 25)
+    }
+
     @Test func secondaryClickAfterFinishStartsNextTimerWithSameDuration() async throws {
         let (controller, engine) = try await prepared()
         engine.start(minutes: 0.01)
@@ -106,7 +122,7 @@ struct StatusItemControllerTests {
         #expect(!controller.isPanelVisible)
 
         controller.showPanel()
-        try await Task.sleep(for: .seconds(1))
+        // Bez czekania: panel chowa się po utracie fokusu, a przy używanym Macu system może go zabrać w każdej chwili.
         #expect(controller.isPanelVisible)
 
         let window = NSApp.windows.first { NSStringFromClass(type(of: $0)).contains("PanelWindow") }
