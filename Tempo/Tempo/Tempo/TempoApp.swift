@@ -14,7 +14,7 @@ struct TempoApp: App {
     @State private var floatingWindow: FloatingWindowController
 
     init() {
-        NSApp.appearance = NSAppearance(named: .darkAqua)
+        NSApplication.shared.appearance = NSAppearance(named: .darkAqua)
         let engine = TimerEngine()
         engine.select(minutes: 25)
         engine.onEvent = { event in
