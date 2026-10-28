@@ -19,6 +19,14 @@ final class TimerEngine {
         self.now = now
     }
 
+    func select(minutes: Double) {
+        guard state == .idle || state == .finished else { return }
+        duration = max(minutes, 0) * 60
+        endDate = nil
+        remainingWhenPaused = nil
+        state = .idle
+    }
+
     func start(minutes: Double) {
         duration = minutes * 60
         endDate = now().addingTimeInterval(duration)

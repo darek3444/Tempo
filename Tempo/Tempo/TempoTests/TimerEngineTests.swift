@@ -101,6 +101,28 @@ struct TimerEngineTests {
         #expect(engine.remaining() == 60)
     }
 
+    @Test func selectSetsDurationWhileIdle() {
+        engine.select(minutes: 25)
+        #expect(engine.state == .idle)
+        #expect(engine.remaining() == 1500)
+    }
+
+    @Test func selectIsIgnoredWhileRunning() {
+        engine.start(minutes: 5)
+        engine.select(minutes: 25)
+        #expect(engine.state == .running)
+        #expect(engine.remaining() == 300)
+    }
+
+    @Test func selectAfterFinishedGoesBackToIdle() {
+        engine.start(minutes: 1)
+        clock.advance(100)
+        engine.refresh()
+        engine.select(minutes: 10)
+        #expect(engine.state == .idle)
+        #expect(engine.remaining() == 600)
+    }
+
     @Test func invalidActionsAreIgnored() {
         engine.pause()
         engine.resume()

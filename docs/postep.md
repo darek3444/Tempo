@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Etap 4: panel timera
+- **Zrobione:** `TimerEngine.select(minutes:)` (wybór czasu w idle/finished), `Engine/SliderScale.swift` (0 do 120 min), `Views/Theme.swift`, `Views/NotchedSlider.swift` (własny suwak z podziałką), `ContentView` jako panel: suwak, presety z `@AppStorage`, przyciski zależne od stanu, licznik 56 pt z wpisywaniem minut po kliknięciu. Usunięty tymczasowy start z `TempoApp`.
+- **Działa / sprawdzone:** `xcodebuild test` przechodzi (testy silnika, formatu i skali suwaka). Wygląd i działanie panelu do sprawdzenia w Xcode (Cmd+R).
+- **Problemy:** Play z Xcode uruchamia dwie kopie aplikacji (bez Xcode jest jedna). Nie ustalono przyczyny, nie wpływa na kod.
+- **Nowe pomysły (przenieść do "NIE robimy teraz"):** brak.
+- **Następny krok:** etap 5, tryb pomodoro. Menu `...` dojdzie razem z pierwszą jego pozycją (przełącznik timer/pomodoro).
+
 ### 2026-10-28 Etap 3: odliczanie w pasku menu
 - **Zrobione:** `Engine/TimeFormat.swift` (expanded `24:59` / `1:05:00`, compact `24m` / `3h 42m`, zaokrąglanie w górę), `Views/MenuBarLabel.swift` (zegar co 1 s wywołuje `refresh()`, w stanie idle napis `tempo`), `TempoApp` trzyma jeden `TimerEngine` i czyta `menuBarStyle` z `@AppStorage`. Tymczasowy start 1 min pod `#if DEBUG` w `TempoApp.init`.
 - **Działa / sprawdzone:** `xcodebuild test` przechodzi (18 testów). Wygląd i odliczanie w pasku do sprawdzenia w Xcode (Cmd+R).

@@ -59,11 +59,11 @@ Wersja 1 jest gotowa, gdy:
 **Sprawdzenie:** timer 1 min uruchomiony z kodu odlicza w pasku menu do zera.
 
 ### Etap 4: panel timera
-- [ ] Suwak z podziałką i białym znacznikiem
-- [ ] Wpisanie liczby minut z klawiatury
-- [ ] 3 presety (domyślnie 5, 10, 25 min)
-- [ ] Przyciski start / pause / resume / cancel / restart zależnie od stanu
-- [ ] Duży licznik w prawym dolnym rogu panelu
+- [x] Suwak z podziałką i białym znacznikiem
+- [x] Wpisanie liczby minut z klawiatury
+- [x] 3 presety (domyślnie 5, 10, 25 min)
+- [x] Przyciski start / pause / resume / cancel / restart zależnie od stanu
+- [x] Duży licznik w prawym dolnym rogu panelu
 
 **Sprawdzenie:** kliknięcie presetu 5m od razu startuje odliczanie, pasek menu się aktualizuje.
 
