@@ -53,8 +53,8 @@ Wersja 1 jest gotowa, gdy:
 **Sprawdzenie:** wszystkie testy przechodzą.
 
 ### Etap 3: odliczanie w pasku menu
-- [ ] Pasek menu pokazuje pozostały czas na żywo
-- [ ] Dwa tryby ikony: compact (np. `24m`) i expanded (np. `24:59`)
+- [x] Pasek menu pokazuje pozostały czas na żywo
+- [x] Dwa tryby ikony: compact (np. `24m`) i expanded (np. `24:59`)
 
 **Sprawdzenie:** timer 1 min uruchomiony z kodu odlicza w pasku menu do zera.
 

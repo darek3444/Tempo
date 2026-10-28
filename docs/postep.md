@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Etap 3: odliczanie w pasku menu
+- **Zrobione:** `Engine/TimeFormat.swift` (expanded `24:59` / `1:05:00`, compact `24m` / `3h 42m`, zaokrąglanie w górę), `Views/MenuBarLabel.swift` (zegar co 1 s wywołuje `refresh()`, w stanie idle napis `tempo`), `TempoApp` trzyma jeden `TimerEngine` i czyta `menuBarStyle` z `@AppStorage`. Tymczasowy start 1 min pod `#if DEBUG` w `TempoApp.init`.
+- **Działa / sprawdzone:** `xcodebuild test` przechodzi (18 testów). Wygląd i odliczanie w pasku do sprawdzenia w Xcode (Cmd+R).
+- **Problemy:** brak.
+- **Nowe pomysły (przenieść do "NIE robimy teraz"):** brak.
+- **Następny krok:** etap 4, panel timera. Usunąć tymczasowy start z `TempoApp.init`.
+
 ### 2026-10-28 Etap 2: silnik timera
 - **Zrobione:** `Engine/TimerState.swift` i `Engine/TimerEngine.swift` (tylko Foundation i Observation). Odliczanie liczone z `endDate`, zegar wstrzykiwany (`now`), akcje start, pause, resume, cancel, restart, `remaining(at:)` i `refresh()`. 11 testów w `TimerEngineTests.swift`.
 - **Działa / sprawdzone:** `xcodebuild test -only-testing:TempoTests` przechodzi (12 testów razem z szablonowym), potwierdzone w 3 kolejnych przebiegach.
