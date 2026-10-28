@@ -32,7 +32,7 @@ Wersja 1 jest gotowa, gdy:
 - ustawienia zostają po restarcie aplikacji,
 - odliczanie pokazuje poprawny czas po uśpieniu i wybudzeniu Maca.
 
-**Termin:** niedziela, 1 listopada 2026.
+**Termin:** środa, 28 października 2026 (dziś). Zmieniony z 1 listopada.
 
 ## Etapy
 

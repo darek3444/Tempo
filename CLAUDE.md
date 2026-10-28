@@ -35,7 +35,7 @@ Uruchamiaj z głównego folderu Tempo/, bez cd.
 - Komentarze w kodzie tylko tam, gdzie są naprawdę potrzebne
 - Po każdym etapie: 3-4 zdania, co powstało i dlaczego tak
 - Po każdym etapie: dokładnie co kliknąć i co zobaczę po Cmd+R w Xcode
-- Nie commituj i nie pushuj sam. Commity robię ja, Ty podajesz treść
+- Git robisz Ty: po każdym działającym etapie commit z krótkim opisem po polsku, potem push na prywatne repo. Tylko po moim "ok" po sprawdzeniu w Xcode. Bez force push i bez zmiany historii
 - Odpowiadaj po polsku, bez emotek, prostym językiem. Uczę się
 
 ## Nie rób
