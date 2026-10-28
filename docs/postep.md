@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Etap 8: koniec odliczania
+- **Zrobione:** `Platform/AlarmPlayer.swift` (dźwięk Glass w pętli, głośność z `alarmVolume`, cichnie po 5 s gdy `autoMuteAfter5s`, kliknięcie w panelu też go ucisza), `Platform/Notifier.swift` (UserNotifications, tytuły z design.md plus tytuł zadania), `Platform/EndOfCountdown.swift`, zdarzenia `TimerEvent` z silnika. Aby panel otwierał się sam, zamiast `MenuBarExtra` jest teraz `Platform/StatusItemController.swift` (decyzja w decyzje.md). Przy okazji napis w pasku używa czcionki z cyframi o równej szerokości, a domyślny czas po starcie to 25 min. Pole tytułu nie przejmuje już fokusu przy otwarciu panelu.
+- **Działa / sprawdzone:** test otwiera i zamyka panel programowo, zrzut prawdziwego panelu obejrzany. Testy przechodzą.
+- **Problemy:** nie sprawdzono na żywo: dźwięk, powiadomienie (system poprosi o zgodę przy pierwszym uruchomieniu, trzeba kliknąć ręcznie), zachowanie przy kliknięciu poza panelem. Hack z syntetycznym kliknięciem w `MenuBarExtra` zawiesił jeden test, został usunięty.
+- **Nowe pomysły (przenieść do "NIE robimy teraz"):** brak.
+- **Następny krok:** etap 9, okno ustawień (w menu `...` pozycja `settings...`).
+
 ### 2026-10-28 Etap 7: pływające okienko
 - **Zrobione:** `Views/FloatingView.swift` (czarne okienko 200x88, róg 22 pt, licznik 44 pt, tytuł 13 pt ucinany kropkami), `Platform/FloatingWindowController.swift` (`NSPanel`, poziom `.floating`, `canJoinAllSpaces` + `fullScreenAuxiliary`, przeciąganie za tło, zapis pozycji w `floatingWindowX/Y`, domyślnie prawy górny róg, kontrola czy zapisana pozycja leży na istniejącym ekranie), przełącznik `show floating window` w menu `...` (`showFloatingWindow`).
 - **Działa / sprawdzone:** render widoku do PNG (z tytułem i z długim tytułem), a po uruchomieniu aplikacji lista okien systemu potwierdziła okno warstwy 3, 200x88, widoczne, w prawym górnym rogu.

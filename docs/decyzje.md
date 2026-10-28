@@ -12,7 +12,7 @@
 
 | Funkcja | Rozwiązanie |
 |---|---|
-| Ikona i panel w pasku menu | `MenuBarExtra` ze stylem `.window` |
+| Ikona i panel w pasku menu | `NSStatusItem` + własny `NSPanel` (zmiana z `MenuBarExtra`, patrz niżej) |
 | Brak ikony w Docku | `LSUIElement = YES` w Info.plist |
 | Pływające okienko | `NSPanel` z AppKit: poziom `.floating`, widoczne na wszystkich Spaces, przeciągane za tło |
 | Odliczanie | zapisujemy godzinę zakończenia (`endDate`), pozostały czas = `endDate - teraz`; dzięki temu uśpienie Maca nie psuje licznika |
@@ -22,6 +22,9 @@
 | Start przy logowaniu | `SMAppService.mainApp` |
 | Ustawienia | `@AppStorage` (UserDefaults) |
 | Testy | testy jednostkowe silnika timera w Xcode |
+
+### Zmiana: własny element paska zamiast MenuBarExtra (2026-10-28)
+`MenuBarExtra` nie ma API do programowego otwarcia panelu, a plan wymaga, żeby panel sam się otwierał na koniec odliczania (etap 8). Próby kliknięcia przycisku paska przez zdarzenia myszy nie działały, a jedna zawiesiła test. Dlatego `StatusItemController` tworzy `NSStatusItem` z napisem (cyfry o równej szerokości) i `NSPanel` pod nim, z tłem `NSVisualEffectView` i zaokrągleniem 16 pt. Przy okazji napis w pasku nie skacze.
 
 ## Model danych
 

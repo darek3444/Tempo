@@ -10,21 +10,24 @@ import SwiftUI
 @main
 struct TempoApp: App {
     @State private var engine: TimerEngine
+    @State private var statusItem: StatusItemController
     @State private var floatingWindow: FloatingWindowController
-    @AppStorage("menuBarStyle") private var menuBarStyle = "expanded"
 
     init() {
         let engine = TimerEngine()
+        engine.select(minutes: 25)
+        engine.onEvent = { event in
+            Task { @MainActor in EndOfCountdown.handle(event) }
+        }
+        Notifier.setUp()
         _engine = State(initialValue: engine)
+        _statusItem = State(initialValue: StatusItemController(engine: engine))
         _floatingWindow = State(initialValue: FloatingWindowController(engine: engine))
     }
 
     var body: some Scene {
-        MenuBarExtra {
-            ContentView(engine: engine)
-        } label: {
-            MenuBarLabel(engine: engine, style: menuBarStyle)
+        Settings {
+            EmptyView()
         }
-        .menuBarExtraStyle(.window)
     }
 }

@@ -92,10 +92,10 @@ Wersja 1 jest gotowa, gdy:
 **Sprawdzenie:** okienko zostaje nad pełnoekranową przeglądarką, a po restarcie aplikacji wraca w to samo miejsce.
 
 ### Etap 8: koniec odliczania
-- [ ] Dźwięk alarmu (systemowy)
-- [ ] Systemowe powiadomienie z tytułem zadania
-- [ ] Panel otwiera się sam
-- [ ] Opcja automatycznego wyciszenia po 5 sekundach
+- [x] Dźwięk alarmu (systemowy)
+- [x] Systemowe powiadomienie z tytułem zadania
+- [x] Panel otwiera się sam
+- [x] Opcja automatycznego wyciszenia po 5 sekundach
 
 **Sprawdzenie:** po końcu timera 10 s słychać dźwięk, pojawia się powiadomienie i otwiera się panel.
 
