@@ -37,11 +37,14 @@ final class StatusItemController: NSObject {
         )
         super.init()
         Self.shared = self
+        hostingView.rootView = ContentView(engine: engine, onSizeChange: { [weak self] size in
+            self?.resizePanel(to: size)
+        })
 
         panel.level = .statusBar
         panel.isOpaque = false
         panel.backgroundColor = .clear
-        panel.hasShadow = true
+        panel.hasShadow = false
         panel.hidesOnDeactivate = false
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         panel.appearance = NSAppearance(named: .darkAqua)
@@ -86,6 +89,15 @@ final class StatusItemController: NSObject {
         }
     }
 
+    /// Panel zmienia wysokość razem z zawartością (np. stoper nie ma suwaka), górna krawędź zostaje.
+    private func resizePanel(to size: CGSize) {
+        guard size.width > 0, size.height > 0 else { return }
+        let old = panel.frame
+        let frame = NSRect(x: old.minX, y: old.maxY - size.height, width: size.width, height: size.height)
+        guard frame != old else { return }
+        panel.setFrame(frame, display: true)
+    }
+
     func hidePanel() {
         guard panel.isVisible else { return }
         panel.orderOut(nil)
@@ -106,14 +118,14 @@ final class StatusItemController: NSObject {
     private func updateTitle() {
         let defaults = UserDefaults.standard
         let compact = defaults.string(forKey: "menuBarStyle") == "compact"
-        let text = engine.state == .idle ? "tempo" : engine.display(compact: compact)
+        let text = engine.display(compact: compact)
         let size = NSFont.menuBarFont(ofSize: 0).pointSize
         let font = NSFont.monospacedDigitSystemFont(ofSize: size, weight: .medium)
         statusItem.button?.attributedTitle = NSAttributedString(string: text, attributes: [.font: font])
 
         statusItem.button?.wantsLayer = true
-        statusItem.button?.layer?.cornerRadius = 5
-        statusItem.button?.layer?.borderWidth = defaults.bool(forKey: "increaseContrast") ? 0.5 : 0
-        statusItem.button?.layer?.borderColor = NSColor.labelColor.withAlphaComponent(0.7).cgColor
+        statusItem.button?.layer?.cornerRadius = 8
+        statusItem.button?.layer?.borderWidth = defaults.bool(forKey: "increaseContrast") ? 1 : 0
+        statusItem.button?.layer?.borderColor = NSColor.labelColor.withAlphaComponent(0.8).cgColor
     }
 }

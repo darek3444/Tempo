@@ -31,7 +31,7 @@ final class FloatingWindowController {
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         panel.isOpaque = false
         panel.backgroundColor = .clear
-        panel.hasShadow = true
+        panel.hasShadow = false
         panel.appearance = NSAppearance(named: .darkAqua)
 
         let glass = NSGlassEffectView()

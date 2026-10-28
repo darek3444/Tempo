@@ -15,6 +15,12 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Druga runda poprawek po oglądaniu
+- **Zmiany na prośbę:** usunięta czarna ramka wokół panelu i okienka (to był cień okna, `hasShadow = false`). W pasku menu zamiast `tempo` zawsze jest czas (ostatnio ustawiony na timerze, `0:00` w stoperze). Obwódka increase contrast grubsza (1 pt) i bardziej zaokrąglona (8 pt). Menu `...` ma własne wiersze (`Platform/OptionsMenu.swift`): bez pustej przestrzeni na górze (to był nagłówek pustego `Picker`) i z białym podświetleniem po najechaniu, bo systemowe menu podświetla kolorem akcentu. Panel stopera jest niższy (bez miejsca na suwak), a panel sam zmienia wysokość przy przełączeniu trybu, górna krawędź zostaje.
+- **Działa / sprawdzone:** testy przechodzą (budowa menu, wysokość panelu stopera mniejsza niż timera, tytuł w pasku). Wygląd menu i brak ramki do obejrzenia w Xcode.
+- **Problemy:** `hasShadow = false` oznacza brak cienia pod oknami, jeśli będzie za płasko, można wrócić do cienia i naprawić jego kształt.
+- **Następny krok:** Twoje oględziny, potem etap 11 (instalacja).
+
 ### 2026-10-28 Poprawki po pierwszym oglądaniu w Xcode
 - **Zmiany na prośbę:** usunięty tryb pomodoro (silnik, menu, ustawienia, testy), w jego miejsce stoper (`TimerMode.stopwatch`, liczy w górę bez końca, `startStopwatch`, bez suwaka i presetów). Dźwięk alarmu zamieniony na szybkie pikanie generowane w kodzie (`BeepSound`, trzy tony 1800 Hz co 60 ms w pętli). Mniejsze okna (panel 270 pt, ustawienia 300 pt, okienko 150x62 pt) i szklany materiał `NSGlassEffectView` w panelu, ustawieniach i okienku. Cieńsza obwódka increase contrast (0,5 pt).
 - **Przesuwanie okien:** okienko ma teraz `DraggableHostingView` plus `isMovableByWindowBackground`, panel i ustawienia mają `WindowDragGesture`. Poprzednio nie dało się ich przesunąć.

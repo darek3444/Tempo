@@ -11,12 +11,12 @@ struct ContentView: View {
     static let width: CGFloat = 270
 
     let engine: TimerEngine
+    var onSizeChange: (CGSize) -> Void = { _ in }
 
     @AppStorage("preset1Minutes") private var preset1 = 5
     @AppStorage("preset2Minutes") private var preset2 = 10
     @AppStorage("preset3Minutes") private var preset3 = 25
     @AppStorage("taskTitle") private var taskTitle = ""
-    @AppStorage("showFloatingWindow") private var showFloatingWindow = true
 
     @State private var isEditingMinutes = false
     @State private var typedMinutes = ""
@@ -34,6 +34,7 @@ struct ContentView: View {
         }
         .padding(14)
         .frame(width: Self.width)
+        .onGeometryChange(for: CGSize.self, of: { $0.size }) { onSizeChange($0) }
         .contentShape(Rectangle())
         .gesture(WindowDragGesture())
         .preferredColorScheme(.dark)
@@ -60,8 +61,6 @@ struct ContentView: View {
                     tickCount: scale.maxMinutes,
                     onChange: { engine.select(minutes: Double(scale.minutes(forFraction: $0))) }
                 )
-            } else {
-                Color.clear.frame(height: 26)
             }
 
             HStack(spacing: 14) {
@@ -92,25 +91,16 @@ struct ContentView: View {
     }
 
     private var optionsMenu: some View {
-        Menu {
-            Picker("", selection: Binding(get: { engine.mode }, set: { engine.setMode($0) })) {
-                Text("timer").tag(TimerMode.timer)
-                Text("stopwatch").tag(TimerMode.stopwatch)
-            }
-            .pickerStyle(.inline)
-            Divider()
-            Toggle("show floating window", isOn: $showFloatingWindow)
-            Button("settings...") { AppActions.openSettings() }
-            Divider()
-            Button("quit") { AppActions.quit() }
+        Button {
+            OptionsMenu.show(engine: engine)
         } label: {
             Text("...")
                 .font(.system(size: 15, weight: .regular))
                 .foregroundStyle(Theme.textSecondary)
+                .padding(.horizontal, 4)
+                .contentShape(Rectangle())
         }
-        .menuStyle(.borderlessButton)
-        .menuIndicator(.hidden)
-        .fixedSize()
+        .buttonStyle(.plain)
     }
 
     @ViewBuilder
