@@ -100,13 +100,13 @@ Wersja 1 jest gotowa, gdy:
 **Sprawdzenie:** po końcu timera 10 s słychać dźwięk, pojawia się powiadomienie i otwiera się panel.
 
 ### Etap 9: okno ustawień
-- [ ] Timer presets (3 pola z strzałkami)
-- [ ] Długości pomodoro: focus, break, long break, liczba cykli
-- [ ] Alarm volume, automatically mute after 5 seconds
-- [ ] Menu bar icon: compact / expanded, increase contrast
-- [ ] Show floating window
-- [ ] Launch at login
-- [ ] Wszystko zapisuje się automatycznie
+- [x] Timer presets (3 pola z strzałkami)
+- [x] Długości pomodoro: focus, break, long break, liczba cykli
+- [x] Alarm volume, automatically mute after 5 seconds
+- [x] Menu bar icon: compact / expanded, increase contrast
+- [x] Show floating window
+- [x] Launch at login
+- [x] Wszystko zapisuje się automatycznie
 
 **Sprawdzenie:** zmiana presetu na 15 min jest widoczna w panelu także po wyłączeniu i włączeniu aplikacji.
 

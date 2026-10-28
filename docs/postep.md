@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-28 Etap 9: okno ustawień
+- **Zrobione:** `Views/SettingsView.swift` (presety, pomodoro z podpisami focus/break/long break/cycles, głośność alarmu, autowyciszenie, compact/expanded, increase contrast, show floating window, launch at login), `Platform/SettingsWindowController.swift` (osobne ciemne okno, otwierane z menu `...` pozycją `settings...`), `Platform/LoginItem.swift` (`SMAppService.mainApp`). Wszystkie wartości w `@AppStorage`, zmiany działają od razu. Increase contrast rysuje obwódkę wokół napisu w pasku.
+- **Działa / sprawdzone:** test otwiera okno i robi zrzut prawdziwego okna, układ zgodny ze zrzutami Onigiri. Testy przechodzą.
+- **Problemy:** nie sprawdzono na żywo: `launch at login` (system może wymagać zgody w Ustawieniach systemowych, klikasz ręcznie) i wygląd obwódki increase contrast. Checkbox `show floating window` wyszedł w teście odznaczony, najpewniej to Twoja zapisana wartość.
+- **Nowe pomysły (przenieść do "NIE robimy teraz"):** brak.
+- **Następny krok:** etap 10, dopracowanie wyglądu, potem etap 11 (instalacja).
+
 ### 2026-10-28 Etap 8: koniec odliczania
 - **Zrobione:** `Platform/AlarmPlayer.swift` (dźwięk Glass w pętli, głośność z `alarmVolume`, cichnie po 5 s gdy `autoMuteAfter5s`, kliknięcie w panelu też go ucisza), `Platform/Notifier.swift` (UserNotifications, tytuły z design.md plus tytuł zadania), `Platform/EndOfCountdown.swift`, zdarzenia `TimerEvent` z silnika. Aby panel otwierał się sam, zamiast `MenuBarExtra` jest teraz `Platform/StatusItemController.swift` (decyzja w decyzje.md). Przy okazji napis w pasku używa czcionki z cyframi o równej szerokości, a domyślny czas po starcie to 25 min. Pole tytułu nie przejmuje już fokusu przy otwarciu panelu.
 - **Działa / sprawdzone:** test otwiera i zamyka panel programowo, zrzut prawdziwego panelu obejrzany. Testy przechodzą.

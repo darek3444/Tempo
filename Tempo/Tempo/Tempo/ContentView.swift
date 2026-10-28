@@ -129,6 +129,7 @@ struct ContentView: View {
             .pickerStyle(.inline)
             Divider()
             Toggle("show floating window", isOn: $showFloatingWindow)
+            Button("settings...") { AppActions.openSettings() }
             Divider()
             Button("quit") { AppActions.quit() }
         } label: {

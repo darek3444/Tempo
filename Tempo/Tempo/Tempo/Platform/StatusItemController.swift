@@ -127,5 +127,11 @@ final class StatusItemController: NSObject {
         let size = NSFont.menuBarFont(ofSize: 0).pointSize
         let font = NSFont.monospacedDigitSystemFont(ofSize: size, weight: .medium)
         statusItem.button?.attributedTitle = NSAttributedString(string: text, attributes: [.font: font])
+
+        let contrast = UserDefaults.standard.bool(forKey: "increaseContrast")
+        statusItem.button?.wantsLayer = true
+        statusItem.button?.layer?.cornerRadius = 6
+        statusItem.button?.layer?.borderWidth = contrast ? 1 : 0
+        statusItem.button?.layer?.borderColor = NSColor.labelColor.withAlphaComponent(0.8).cgColor
     }
 }
