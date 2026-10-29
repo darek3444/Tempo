@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-29 Poprawka 2: zmiana rozmiaru pływającego okienka
+- **Zmiana na prośbę:** okienko da się powiększać i zmniejszać od 60% do 300% rozmiaru bazowego (140 x 58 pt). Dwa sposoby: suwak `Floating Window Size` w ustawieniach (z podglądem w procentach) i szczypanie dwoma palcami na okienku. Skaluje się wszystko razem: licznik, tytuł, zaokrąglenie, krzyżyk i odstępy. Lewy górny róg zostaje na miejscu, a skala jest zapisana (`floatingWindowScale`, domyślnie 1,0) i wraca po restarcie.
+- **Jak:** `Views/FloatingMetrics.swift` (czysta funkcja: skala na wymiary, z ograniczeniem zakresu), `FloatingView` czyta skalę z `@AppStorage`, `FloatingWindowController` zmienia rozmiar okna i układ krzyżyka (`setScale`, `handleMagnify`). Nowy napis `Floating Window Size:` jest w `Strings.swift`.
+- **Działa / sprawdzone:** 72 testy zielone (wymiary, ograniczenia zakresu, zmiana rozmiaru okna z zachowaniem lewego górnego rogu, szczypanie liczone względem bieżącej skali, zmiana wartości jak przez suwak). Zrzuty okienka w skali 0,6 i 2,0 obejrzane.
+- **Nie potwierdzone:** samo szczypanie prawdziwymi palcami (gestu nie da się zasymulować w teście, sprawdzisz sam; jeśli nie zadziała, zostaje suwak).
+- **Następny krok:** Release, podmiana kopii w Aplikacjach (po zamknięciu), kontrola startu przy logowaniu, tag `v1.0.3`.
+
 ### 2026-10-29 Poprawka 1: wielkie litery na początku wyrazów
 - **Zmiana na prośbę:** wszystkie napisy w aplikacji mają każdy wyraz od wielkiej litery (`Show Floating Window`, `Start`, `What Are You Working On?`, `Time's Up`). Wyjątki: skrócone czasy (`5m`, `24m`) i tytuł zadania wpisany przez użytkownika. Napisy są zebrane w `Views/Strings.swift`, a test `StringsTests` pilnuje reguły (sprawdza każdy wyraz każdego napisu, a drugi test sprawdza, że sam sprawdzacz łapie małe litery).
 - **Dokumenty:** zasada w `CLAUDE.md`, tabela tekstów i opis w `docs/design.md`, nazwy w `docs/mockups/mockups.md` i `README.md`. Historyczne wpisy w tym dzienniku zostają ze starymi nazwami.

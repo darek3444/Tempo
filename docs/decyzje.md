@@ -46,6 +46,7 @@ Bazy danych nie ma. Są dwa rodzaje danych.
 | `showFloatingWindow` | Bool | false, zerowane przy każdym starcie (okienko nie startuje z aplikacją) |
 | `floatingWindowX` | Double | prawy górny róg ekranu |
 | `floatingWindowY` | Double | prawy górny róg ekranu |
+| `floatingWindowScale` | Double (0,6 do 3,0) | 1.0 |
 | `launchAtLogin` | Bool | false |
 | `taskTitle` | String | pusty, zerowany przy `quit` i przy każdym starcie aplikacji |
 

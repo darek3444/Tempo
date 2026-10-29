@@ -17,6 +17,7 @@ struct SettingsView: View {
     @AppStorage("increaseContrast") private var increaseContrast = false
     @AppStorage("showFloatingWindow") private var showFloatingWindow = true
     @AppStorage("launchAtLogin") private var launchAtLogin = false
+    @AppStorage("floatingWindowScale") private var floatingScale = 1.0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -63,6 +64,17 @@ struct SettingsView: View {
 
             VStack(alignment: .leading, spacing: 6) {
                 checkbox(Strings.showFloatingWindow, isOn: $showFloatingWindow)
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack {
+                        label(Strings.floatingWindowSize)
+                        Spacer()
+                        Text("\(Int((FloatingMetrics.clamp(floatingScale) * 100).rounded()))%")
+                            .font(.system(size: 13))
+                            .foregroundStyle(Theme.textSecondary)
+                            .monospacedDigit()
+                    }
+                    Slider(value: $floatingScale, in: FloatingMetrics.minScale...FloatingMetrics.maxScale)
+                }
                 checkbox(Strings.launchAtLogin, isOn: launchAtLoginBinding)
             }
         }

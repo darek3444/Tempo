@@ -7,6 +7,7 @@ Minimalistyczny timer i stoper w pasku menu Maca. Pokazuje czas w pasku, ma pane
 - Menu `...` w panelu: przełącznik `Timer` / `Stopwatch`, `Show Floating Window`, `Settings...`, `Quit`.
 - Prawy klik (dwa palce) w napis w pasku to przełącznik: start, pauza, wznowienie. Po końcu timera startuje kolejny z tym samym czasem.
 - Na koniec odliczania gra pikanie, przychodzi powiadomienie i panel otwiera się sam. Dźwięk cichnie po kliknięciu w panelu albo po 5 sekundach.
+- Rozmiar pływającego okienka zmienisz suwakiem `Floating Window Size` w `Settings...` albo szczypaniem dwoma palcami na okienku (od 60% do 300%).
 - Pływające okienko startuje schowane. Przeciągasz je za tło, krzyżyk w rogu (po najechaniu) je chowa.
 
 ## Zbudowanie i instalacja od nowa (np. po zmianie Maca)

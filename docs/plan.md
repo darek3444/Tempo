@@ -92,6 +92,7 @@ Punkt o pomodoro został usunięty na Twoją prośbę, w jego miejsce wszedł st
 - [x] Zawsze na wierzchu, widoczne na wszystkich biurkach (Spaces)
 - [x] Da się je przeciągnąć, pamięta pozycję
 - [x] Pokaż / ukryj z menu `...` w panelu
+- [x] Dodane na prośbę (29 października): zmiana rozmiaru okienka suwakiem w ustawieniach i szczypaniem dwoma palcami (60% do 300%)
 
 **Sprawdzenie:** okienko zostaje nad pełnoekranową przeglądarką, a po restarcie aplikacji wraca w to samo miejsce.
 

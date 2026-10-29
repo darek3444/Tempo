@@ -31,12 +31,13 @@ enum Strings {
     static let increaseContrast = "Increase Contrast"
     static let showFloatingWindow = "Show Floating Window"
     static let launchAtLogin = "Launch At Login"
+    static let floatingWindowSize = "Floating Window Size:"
 
     static let all: [String] = [
         start, pause, resume, cancel, restart, titlePlaceholder,
         menuTimer, menuStopwatch, menuShowFloatingWindow, menuSettings, menuQuit,
         timerPresets, alarmVolume, autoMute, menuBarIcon, compact, expanded,
-        increaseContrast, showFloatingWindow, launchAtLogin,
+        increaseContrast, showFloatingWindow, launchAtLogin, floatingWindowSize,
         TimerEvent.timerFinished.notificationTitle,
     ]
 }

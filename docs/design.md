@@ -52,7 +52,7 @@ Bez zewnętrznych bibliotek. Tylko natywne elementy SwiftUI, plus kilka własnyc
 - **Menu `...`**: w prawym górnym rogu panelu, chowa rzadsze opcje (przełącznik timer/stoper, pokaż okienko, ustawienia, quit).
 - **Pola z strzałkami** (Stepper) w ustawieniach.
 - **Checkboxy i radio** w ustawieniach: natywne, ciemne.
-- **Pływające okienko**: czarny zaokrąglony prostokąt z małym krzyżykiem w lewym górnym rogu, widocznym dopiero po najechaniu kursorem (chowa okienko, przywraca je menu `...`), nad licznikiem tytuł zadania w jednym wierszu (obcięty kropkami, gdy za długi).
+- **Pływające okienko**: czarny zaokrąglony prostokąt z małym krzyżykiem w lewym górnym rogu, widocznym dopiero po najechaniu kursorem (chowa okienko, przywraca je menu `...`), nad licznikiem tytuł zadania w jednym wierszu (obcięty kropkami, gdy za długi). Rozmiar zmienia się razem ze wszystkim (napis, licznik, zaokrąglenie, krzyżyk): suwakiem `Floating Window Size` w ustawieniach albo szczypaniem dwoma palcami na okienku, od 60% do 300% rozmiaru bazowego (140 x 58 pt), lewy górny róg zostaje na miejscu.
 
 ## Teksty w interfejsie
 

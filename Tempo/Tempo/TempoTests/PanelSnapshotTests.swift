@@ -45,6 +45,20 @@ struct PanelSnapshotTests {
         Attachment.record(png, named: "\(name).png")
     }
 
+    @Test func renderFloatingAtDifferentScales() throws {
+        let defaults = UserDefaults.standard
+        let saved = defaults.object(forKey: "floatingWindowScale")
+        defer {
+            if let saved { defaults.set(saved, forKey: "floatingWindowScale") } else { defaults.removeObject(forKey: "floatingWindowScale") }
+        }
+        let engine = TimerEngine()
+        engine.select(minutes: 25)
+        for scale in [0.6, 1.0, 2.0] {
+            defaults.set(scale, forKey: "floatingWindowScale")
+            try renderFloating("09-floating-scale-\(scale)", engine: engine, title: "pisanie raportu")
+        }
+    }
+
     @Test func renderStates() throws {
         let idle = TimerEngine()
         idle.select(minutes: 25)
