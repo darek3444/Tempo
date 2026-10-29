@@ -35,15 +35,15 @@ enum OptionsMenu {
         let defaults = UserDefaults.standard
         let floatingShown = defaults.object(forKey: "showFloatingWindow") as? Bool ?? true
         let menu = makeMenu([
-            .item(title: "timer", checked: engine.mode == .timer) { engine.setMode(.timer) },
-            .item(title: "stopwatch", checked: engine.mode == .stopwatch) { engine.setMode(.stopwatch) },
+            .item(title: Strings.menuTimer, checked: engine.mode == .timer) { engine.setMode(.timer) },
+            .item(title: Strings.menuStopwatch, checked: engine.mode == .stopwatch) { engine.setMode(.stopwatch) },
             .separator,
-            .item(title: "show floating window", checked: floatingShown) {
+            .item(title: Strings.menuShowFloatingWindow, checked: floatingShown) {
                 defaults.set(!floatingShown, forKey: "showFloatingWindow")
             },
-            .item(title: "settings...", checked: false) { AppActions.openSettings() },
+            .item(title: Strings.menuSettings, checked: false) { AppActions.openSettings() },
             .separator,
-            .item(title: "quit", checked: false) { AppActions.quit() },
+            .item(title: Strings.menuQuit, checked: false) { AppActions.quit() },
         ])
         menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
     }

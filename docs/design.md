@@ -1,6 +1,6 @@
 # Design: Tempo
 
-Nie ma osobnego systemu stylów. Kierunek: minimalizm w stylu Onigiri. Ciemne, półprzezroczyste panele, duże cienkie cyfry, mało tekstu, wszystkie etykiety małymi literami.
+Nie ma osobnego systemu stylów. Kierunek: minimalizm w stylu Onigiri. Ciemne, półprzezroczyste panele, duże cienkie cyfry, mało tekstu, wszystkie etykiety po angielsku, każdy wyraz od wielkiej litery.
 
 Tylko tryb ciemny. Panel i ustawienia są szklane, w stylu systemu Apple, lekko przezroczyste. Pływające okienko jest czarne. Wszystkie okna można przeciągać za tło.
 
@@ -56,15 +56,15 @@ Bez zewnętrznych bibliotek. Tylko natywne elementy SwiftUI, plus kilka własnyc
 
 ## Teksty w interfejsie
 
-Po angielsku, małymi literami, maksymalnie krótko. Bez wykrzykników.
+Po angielsku, każdy wyraz od wielkiej litery (jak w menu Onigiri: `Show Floating Display`), maksymalnie krótko. Bez wykrzykników. Wyjątki: skrócone czasy (`5m`, `24m`, `3h 42m`) i tytuł zadania wpisany przez użytkownika. Wszystkie napisy są w `Views/Strings.swift`, a test `StringsTests` pilnuje reguły.
 
 | Miejsce | Tekst |
 |---|---|
-| Przyciski | `start`, `pause`, `resume`, `cancel`, `restart` |
-| Pole tytułu | `what are you working on?` |
-| Powiadomienie na koniec timera | `time's up` + tytuł zadania |
-| Menu `...` | `timer`, `stopwatch`, `show floating window`, `settings...`, `quit` |
-| Ustawienia | `timer presets (min):`, `alarm volume:`, `automatically mute after 5 seconds`, `menu bar icon:`, `compact`, `expanded`, `increase contrast`, `show floating window`, `launch at login` |
+| Przyciski | `Start`, `Pause`, `Resume`, `Cancel`, `Restart` |
+| Pole tytułu | `What Are You Working On?` |
+| Powiadomienie na koniec timera | `Time's Up` + tytuł zadania |
+| Menu `...` | `Timer`, `Stopwatch`, `Show Floating Window`, `Settings...`, `Quit` |
+| Ustawienia | `Timer Presets (Min):`, `Alarm Volume:`, `Automatically Mute After 5 Seconds`, `Menu Bar Icon:`, `Compact`, `Expanded`, `Increase Contrast`, `Show Floating Window`, `Launch At Login` |
 
 ## Zasada przewodnia
 

@@ -15,7 +15,7 @@ enum TimerEvent: Equatable {
 
     var notificationTitle: String {
         switch self {
-        case .timerFinished: "time's up"
+        case .timerFinished: "Time's Up"
         }
     }
 }

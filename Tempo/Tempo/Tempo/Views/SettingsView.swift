@@ -21,7 +21,7 @@ struct SettingsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 6) {
-                label("timer presets (min):")
+                label(Strings.timerPresets)
                 HStack(spacing: 8) {
                     NumberField(value: $preset1)
                     NumberField(value: $preset2)
@@ -32,38 +32,38 @@ struct SettingsView: View {
             divider
 
             VStack(alignment: .leading, spacing: 6) {
-                label("alarm volume:")
+                label(Strings.alarmVolume)
                 HStack(spacing: 6) {
                     Image(systemName: "speaker.fill").foregroundStyle(Theme.textSecondary)
                     Slider(value: $alarmVolume, in: 0...1)
                     Image(systemName: "speaker.wave.3.fill").foregroundStyle(Theme.textSecondary)
                 }
                 .font(.system(size: 11))
-                checkbox("automatically mute after 5 seconds", isOn: $autoMute)
+                checkbox(Strings.autoMute, isOn: $autoMute)
             }
 
             divider
 
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 10) {
-                    label("menu bar icon:")
+                    label(Strings.menuBarIcon)
                     Picker("", selection: $menuBarStyle) {
-                        Text("compact").tag("compact")
-                        Text("expanded").tag("expanded")
+                        Text(Strings.compact).tag("compact")
+                        Text(Strings.expanded).tag("expanded")
                     }
                     .labelsHidden()
                     .pickerStyle(.radioGroup)
                     .horizontalRadioGroupLayout()
                     .font(.system(size: 13))
                 }
-                checkbox("increase contrast", isOn: $increaseContrast)
+                checkbox(Strings.increaseContrast, isOn: $increaseContrast)
             }
 
             divider
 
             VStack(alignment: .leading, spacing: 6) {
-                checkbox("show floating window", isOn: $showFloatingWindow)
-                checkbox("launch at login", isOn: launchAtLoginBinding)
+                checkbox(Strings.showFloatingWindow, isOn: $showFloatingWindow)
+                checkbox(Strings.launchAtLogin, isOn: launchAtLoginBinding)
             }
         }
         .foregroundStyle(.white)

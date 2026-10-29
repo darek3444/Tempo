@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-29 Poprawka 1: wielkie litery na początku wyrazów
+- **Zmiana na prośbę:** wszystkie napisy w aplikacji mają każdy wyraz od wielkiej litery (`Show Floating Window`, `Start`, `What Are You Working On?`, `Time's Up`). Wyjątki: skrócone czasy (`5m`, `24m`) i tytuł zadania wpisany przez użytkownika. Napisy są zebrane w `Views/Strings.swift`, a test `StringsTests` pilnuje reguły (sprawdza każdy wyraz każdego napisu, a drugi test sprawdza, że sam sprawdzacz łapie małe litery).
+- **Dokumenty:** zasada w `CLAUDE.md`, tabela tekstów i opis w `docs/design.md`, nazwy w `docs/mockups/mockups.md` i `README.md`. Historyczne wpisy w tym dzienniku zostają ze starymi nazwami.
+- **Działa / sprawdzone:** 63 testy zielone.
+- **Uwaga:** zmiana działa dopiero po podmianie kopii w `/Applications`. Prezentacja produktu ma jeszcze stare napisy małymi literami.
+- **Następny krok:** poprawka 2 (zmiana rozmiaru pływającego okienka), potem Release i podmiana kopii.
+
 ### 2026-10-28 Zamknięcie wersji 1 na ten moment
 - **Zrobione:** Ty sprawdziłeś sam wszystkie kroki testu po restarcie Maca i wszystko jest w porządku: start po zalogowaniu, pozycja okienka po restarcie i nad pełnym ekranem, powiadomienie systemowe, uśpienie Maca. Definicja ukończenia v1 jest w całości odhaczona. Wersja jest zainstalowana w `/Applications/Tempo.app` (kod z commita `cdb5674`), tag `v1.0.2`.
 - **Działa / sprawdzone:** 60 testów zielonych, wpis startu przy logowaniu wskazuje `/Applications/Tempo.app`, jedna kopia działa, repo zsynchronizowane z GitHubem.

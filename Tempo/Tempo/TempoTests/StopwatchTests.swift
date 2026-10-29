@@ -113,6 +113,6 @@ struct StopwatchTests {
     }
 
     @Test func timerEventTitle() {
-        #expect(TimerEvent.timerFinished.notificationTitle == "time's up")
+        #expect(TimerEvent.timerFinished.notificationTitle == "Time's Up")
     }
 }

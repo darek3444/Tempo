@@ -24,7 +24,7 @@ Uruchamiaj z głównego folderu Tempo/, bez cd.
 - Tempo/Tempo/TempoTests/ : testy jednostkowe silnika
 
 ## Zasady
-- Teksty w aplikacji po angielsku, małymi literami, dokładnie według tabeli w docs/design.md
+- Teksty w aplikacji po angielsku, każdy wyraz od wielkiej litery, dokładnie według tabeli w docs/design.md i pliku Views/Strings.swift (wyjątek: jednostki typu `5m` i tytuł zadania wpisany przez użytkownika). Nowy napis dopisuj do Strings.swift, test StringsTests pilnuje reguły
 - Styl wyłącznie według docs/design.md: kolory, czcionki, odstępy. Bez nowych kolorów
 - Ekrany według docs/mockups/mockups.md i zrzutów w docs/mockups/Inspiracje/, z sekcją "Referencje"
 - Logika timera w osobnych plikach (Engine/), niezależnych od AppKit i paska menu, pod przyszłą wersję na iPhone'a

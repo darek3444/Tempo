@@ -4,7 +4,7 @@ Minimalistyczny timer i stoper w pasku menu Maca. Pokazuje czas w pasku, ma pane
 
 ## Jak jej używać
 - Kliknij napis z czasem w pasku, żeby otworzyć panel. Preset (`5m`, `10m`, `25m`) od razu startuje odliczanie. Czas można też ustawić suwakiem albo kliknąć licznik i wpisać minuty.
-- Menu `...` w panelu: przełącznik `timer` / `stopwatch`, `show floating window`, `settings...`, `quit`.
+- Menu `...` w panelu: przełącznik `Timer` / `Stopwatch`, `Show Floating Window`, `Settings...`, `Quit`.
 - Prawy klik (dwa palce) w napis w pasku to przełącznik: start, pauza, wznowienie. Po końcu timera startuje kolejny z tym samym czasem.
 - Na koniec odliczania gra pikanie, przychodzi powiadomienie i panel otwiera się sam. Dźwięk cichnie po kliknięciu w panelu albo po 5 sekundach.
 - Pływające okienko startuje schowane. Przeciągasz je za tło, krzyżyk w rogu (po najechaniu) je chowa.
@@ -27,19 +27,19 @@ ditto "$(ls -d ~/Library/Developer/Xcode/DerivedData/Tempo-*/Build/Products/Rele
 ```
 
 5. Uruchom Tempo z Findera (Aplikacje), nie ze Spotlight. Spotlight bywa, że otwiera starą kopię z folderu DerivedData. Zatwierdź zgodę na powiadomienia.
-6. W `...` potem `settings...` zaznacz `launch at login` i zatwierdź zgodę w Ustawieniach systemowych. Przełącznik działa tylko w kopii z folderu Aplikacje (kopia z Xcode go nie rusza, żeby nie przepisać wpisu w systemie). Żeby sprawdzić, na którą kopię wskazuje wpis, wpisz w terminalu `sfltool dumpbtm | grep -B2 -A8 Tempo` i poszukaj linii `URL:`.
+6. W `...` potem `Settings...` zaznacz `Launch At Login` i zatwierdź zgodę w Ustawieniach systemowych. Przełącznik działa tylko w kopii z folderu Aplikacje (kopia z Xcode go nie rusza, żeby nie przepisać wpisu w systemie). Żeby sprawdzić, na którą kopię wskazuje wpis, wpisz w terminalu `sfltool dumpbtm | grep -B2 -A8 Tempo` i poszukaj linii `URL:`.
 
-Po każdej zmianie kodu trzeba zbudować Release i skopiować aplikację od nowa (kroki 3 i 4), po zamknięciu działającej kopii (`...` potem `quit`).
+Po każdej zmianie kodu trzeba zbudować Release i skopiować aplikację od nowa (kroki 3 i 4), po zamknięciu działającej kopii (`...` potem `Quit`).
 
 ## Gdzie zmienić ustawienia domyślne
-Wszystko, co da się zmienić myszą, jest w oknie `settings...`. Wartości domyślne są w kodzie:
+Wszystko, co da się zmienić myszą, jest w oknie `Settings...`. Wartości domyślne są w kodzie:
 
 | Co | Gdzie |
 |---|---|
 | Presety 5, 10, 25 min | `ContentView.swift` i `Views/SettingsView.swift` (`preset1Minutes`, `preset2Minutes`, `preset3Minutes`) |
 | Czas po starcie aplikacji (25 min) | `TempoApp.swift`, linia `engine.select(minutes: 25)` |
 | Głośność alarmu 0,8, autowyciszenie po 5 s | `Views/SettingsView.swift`, `Platform/AlarmPlayer.swift` |
-| Wygląd napisu w pasku (`expanded` / `compact`), kontrast | `Views/SettingsView.swift`, `Platform/StatusItemController.swift` |
+| Wygląd napisu w pasku (`Expanded` / `Compact`), kontrast | `Views/SettingsView.swift`, `Platform/StatusItemController.swift` |
 | Rozmiary i kolory okien | `docs/design.md` (opis) oraz `Views/Theme.swift`, `ContentView.swift`, `Views/FloatingView.swift` |
 | Zakres suwaka (120 min) | `Engine/SliderScale.swift` |
 

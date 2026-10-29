@@ -46,7 +46,7 @@ struct ContentView: View {
             TextField(
                 "",
                 text: $taskTitle,
-                prompt: Text("what are you working on?").foregroundStyle(Theme.textSecondary)
+                prompt: Text(Strings.titlePlaceholder).foregroundStyle(Theme.textSecondary)
             )
             .textFieldStyle(.plain)
             .font(.system(size: 13, weight: .regular))
@@ -81,8 +81,8 @@ struct ContentView: View {
     @ViewBuilder
     private var topRow: some View {
         if isRunning {
-            textButton("cancel") { engine.cancel() }
-            textButton("restart") { engine.restart() }
+            textButton(Strings.cancel) { engine.cancel() }
+            textButton(Strings.restart) { engine.restart() }
         } else if engine.mode == .timer {
             textButton("\(preset1)m") { engine.start(minutes: Double(preset1)) }
             textButton("\(preset2)m") { engine.start(minutes: Double(preset2)) }
@@ -107,7 +107,7 @@ struct ContentView: View {
     private var mainButton: some View {
         switch engine.state {
         case .idle:
-            textButton("start") {
+            textButton(Strings.start) {
                 if engine.mode == .stopwatch {
                     engine.startStopwatch()
                 } else {
@@ -116,11 +116,11 @@ struct ContentView: View {
             }
             .disabled(engine.mode == .timer && engine.duration <= 0)
         case .running:
-            textButton("pause") { engine.pause() }
+            textButton(Strings.pause) { engine.pause() }
         case .paused:
-            textButton("resume") { engine.resume() }
+            textButton(Strings.resume) { engine.resume() }
         case .finished:
-            textButton("restart") { engine.restart() }
+            textButton(Strings.restart) { engine.restart() }
         }
     }
 
