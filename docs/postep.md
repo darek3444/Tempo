@@ -15,6 +15,12 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-29 Wdrożenie poprawek (v1.0.3)
+- **Zrobione:** po zamknięciu działającej kopii podmieniłem `/Applications/Tempo.app` na Release z oboma poprawkami (wielkie litery, rozmiar okienka). Podpis poprawny, plik identyczny z buildem, uruchomiona jedna kopia z `/Applications`, wpis startu przy logowaniu nadal wskazuje `/Applications/Tempo.app` (jeden, włączony). Tag `v1.0.3`.
+- **Działa / sprawdzone:** 72 testy zielone, wdrożenie sprawdzone przez `ps`, `codesign` i `sfltool dumpbtm`.
+- **Nie potwierdzone:** szczypanie dwoma palcami do zmiany rozmiaru okienka i wygląd nowych napisów oraz suwaka (do obejrzenia przez Ciebie). Prezentacja ma jeszcze stare napisy małymi literami.
+- **Następny krok:** Twoje oględziny, ewentualne kolejne poprawki, aktualizacja prezentacji na życzenie.
+
 ### 2026-10-29 Poprawka 2: zmiana rozmiaru pływającego okienka
 - **Zmiana na prośbę:** okienko da się powiększać i zmniejszać od 60% do 300% rozmiaru bazowego (140 x 58 pt). Dwa sposoby: suwak `Floating Window Size` w ustawieniach (z podglądem w procentach) i szczypanie dwoma palcami na okienku. Skaluje się wszystko razem: licznik, tytuł, zaokrąglenie, krzyżyk i odstępy. Lewy górny róg zostaje na miejscu, a skala jest zapisana (`floatingWindowScale`, domyślnie 1,0) i wraca po restarcie.
 - **Jak:** `Views/FloatingMetrics.swift` (czysta funkcja: skala na wymiary, z ograniczeniem zakresu), `FloatingView` czyta skalę z `@AppStorage`, `FloatingWindowController` zmienia rozmiar okna i układ krzyżyka (`setScale`, `handleMagnify`). Nowy napis `Floating Window Size:` jest w `Strings.swift`.
