@@ -27,6 +27,12 @@ xcodebuild -project Tempo/Tempo/Tempo.xcodeproj -scheme Tempo -configuration Rel
 ditto "$(ls -d ~/Library/Developer/Xcode/DerivedData/Tempo-*/Build/Products/Release/Tempo.app | head -1)" /Applications/Tempo.app
 ```
 
+   Po budowie Release system rejestruje też świeżą kopię z folderu Xcode pod tym samym identyfikatorem co zainstalowana, a to psuje ikonę w powiadomieniach (zastępcza zamiast ikony Tempo). Wyrejestruj ją od razu po skopiowaniu:
+
+```bash
+/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister -u "$(ls -d ~/Library/Developer/Xcode/DerivedData/Tempo-*/Build/Products/Release/Tempo.app | head -1)"
+```
+
 5. Uruchom Tempo z Findera (Aplikacje), nie ze Spotlight. Spotlight bywa, że otwiera starą kopię z folderu DerivedData. Zatwierdź zgodę na powiadomienia.
 6. W `...` potem `Settings...` zaznacz `Launch At Login` i zatwierdź zgodę w Ustawieniach systemowych. Przełącznik działa tylko w kopii z folderu Aplikacje (kopia z Xcode go nie rusza, żeby nie przepisać wpisu w systemie). Żeby sprawdzić, na którą kopię wskazuje wpis, wpisz w terminalu `sfltool dumpbtm | grep -B2 -A8 Tempo` i poszukaj linii `URL:`.
 

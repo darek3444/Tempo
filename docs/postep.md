@@ -15,6 +15,11 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-30 Wdrożenie: identyfikator Debug, rozciąganie za róg
+- **Zrobione:** po zamknięciu działającej kopii podmieniłem `/Applications/Tempo.app` na Release z oboma zmianami (osobny identyfikator Debug, rozciąganie okienka za róg). Podpis poprawny, plik identyczny z buildem, uruchomiona jedna kopia, wpis startu przy logowaniu nadal wskazuje `/Applications/Tempo.app` (jeden, włączony).
+- **Wykryte przy okazji:** każda budowa Release rejestruje w systemie świeżą kopię z DerivedData pod głównym identyfikatorem (`RegisterWithLaunchServices`), czyli znów dwie rejestracje tej samej aplikacji, jak przed naprawą ikony. Wyrejestrowałem ją (`lsregister -u`), teraz są dwie rejestracje z różnymi identyfikatorami: Debug (`.debug`) i zainstalowana. Krok jest dopisany do README, trzeba go powtarzać po każdej budowie Release.
+- **Nie potwierdzone:** czy ikona pojawia się w nowych powiadomieniach (timer na 1 minutę po uruchomieniu), prawdziwe przeciąganie okienka za róg i wygląd kursora.
+- **Następny krok:** Twoje oględziny. Jeśli ikona w powiadomieniach nadal jest zastępcza, wyczyścić pamięć podręczną ikon (wymaga uprawnień administratora, zrobisz to sam).
 ### 2026-10-30 Rozciąganie okienka za róg
 - **Zmiana na prośbę:** okienko pływające można rozciągać, łapiąc za róg i przeciągając, bez wchodzenia do ustawień. Proporcje są stałe, skala to ten sam współczynnik co suwak i szczypanie (60% do 300%, zapis w `floatingWindowScale`). Róg przeciwległy do chwyconego zostaje na miejscu. Liczy się dłuższy ruch (poziomy albo pionowy), więc działa przeciąganie po przekątnej i w jedną stronę. Kursor nad rogiem zmienia się na strzałkę zmiany rozmiaru.
 - **Jak:** `FloatingResize` i `FloatingCorner` (czysta funkcja w `Views/FloatingMetrics.swift`), `ResizeHandleView` (niewidoczny uchwyt 16 x 16 pt w każdym rogu, czyta pozycję myszy z ekranu), `beginResize` i `resizeDrag` w `FloatingWindowController`. Uchwyty leżą pod krzyżykiem, więc w lewym górnym rogu łapie się skraj.
