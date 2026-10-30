@@ -15,6 +15,14 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-30 Ikona w powiadomieniach i osobny identyfikator Debug
+- **Problem:** powiadomienia Tempo miały zastępczą ikonę, choć paczka w `/Applications` ma poprawną (`AppIcon.icns`, `Assets.car`). System miał cztery rejestracje aplikacji o tym samym identyfikatorze (zainstalowana plus trzy kopie z folderów Xcode) i najpewniej brał ikonę ze starej.
+- **Zrobione (krok 1, system):** wyrejestrowane kopie z DerivedData (`lsregister -u`), `/Applications/Tempo.app` zarejestrowana od nowa, zrestartowane `usernoted` i `NotificationCenter`. W systemie została jedna rejestracja.
+- **Zrobione (krok 2, projekt):** konfiguracja Debug aplikacji ma identyfikator `com.dariuszstrzepek.Tempo.debug` (Release bez zmian). Dzięki temu kopia z Xcode i z testów nie miesza się z zainstalowaną: ani w powiadomieniach, ani w starcie przy logowaniu, ani w ustawieniach. Opis w `decyzje.md`.
+- **Działa / sprawdzone:** 73 testy zielone, identyfikatory Debug i zainstalowanej kopii różne.
+- **Nie potwierdzone:** czy ikona pojawia się teraz w powiadomieniach (trzeba nowego powiadomienia po wdrożeniu, np. timer 1 minuta). Pierwsze uruchomienie kopii Debug z Xcode zapyta o zgodę na powiadomienia.
+- **Następny krok:** rozciąganie okienka za róg, potem Release, podmiana kopii i sprawdzenie ikony.
+
 ### 2026-10-29 Wdrożenie poprawek (v1.0.3)
 - **Zrobione:** po zamknięciu działającej kopii podmieniłem `/Applications/Tempo.app` na Release z oboma poprawkami (wielkie litery, rozmiar okienka). Podpis poprawny, plik identyczny z buildem, uruchomiona jedna kopia z `/Applications`, wpis startu przy logowaniu nadal wskazuje `/Applications/Tempo.app` (jeden, włączony). Tag `v1.0.3`.
 - **Działa / sprawdzone:** 72 testy zielone, wdrożenie sprawdzone przez `ps`, `codesign` i `sfltool dumpbtm`.

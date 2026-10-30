@@ -28,6 +28,8 @@
 
 **Zmiana (2026-10-28): stoper zamiast pomodoro.** Po pierwszym oglądaniu w Xcode tryb pomodoro okazał się niepotrzebny, więc go usunęliśmy, a w jego miejsce wszedł stoper (liczy w górę bez końca).
 
+**Zmiana (2026-10-30): osobny identyfikator dla wersji Debug.** Kopia z Xcode i z testów ma identyfikator `com.dariuszstrzepek.Tempo.debug`, a zainstalowana (Release) `com.dariuszstrzepek.Tempo`. Wcześniej obie były jedną aplikacją dla systemu, przez co kopia Debug wpływała na ikonę w powiadomieniach (cztery rejestracje w LaunchServices), przepisywała wpis startu przy logowaniu i dzieliła z zainstalowaną kopią ustawienia. Zmiana to jedna linia w `project.pbxproj` (konfiguracja Debug aplikacji).
+
 ## Model danych
 
 Bazy danych nie ma. Są dwa rodzaje danych.
