@@ -43,6 +43,76 @@ struct FloatingMetricsTests {
     }
 }
 
+struct FloatingResizeTests {
+    private let start = CGRect(x: 100, y: 500, width: 140, height: 58)
+
+    private func result(_ corner: FloatingCorner, dx: CGFloat, dy: CGFloat = 0, scale: Double = 1) -> (scale: Double, frame: CGRect) {
+        FloatingResize.result(startFrame: start, startScale: scale, corner: corner, deltaX: dx, deltaY: dy)
+    }
+
+    @Test func bottomRightDragRightGrowsAndKeepsTopLeft() {
+        let r = result(.bottomRight, dx: 70)
+        #expect(r.scale == 1.5)
+        #expect(r.frame.size == CGSize(width: 210, height: 87))
+        #expect(r.frame.minX == 100 && r.frame.maxY == 558)
+    }
+
+    @Test func topLeftDragLeftGrowsAndKeepsBottomRight() {
+        let r = result(.topLeft, dx: -70)
+        #expect(r.scale == 1.5)
+        #expect(r.frame.maxX == 240 && r.frame.minY == 500)
+    }
+
+    @Test func topRightKeepsBottomLeft() {
+        let r = result(.topRight, dx: 70)
+        #expect(r.frame.minX == 100 && r.frame.minY == 500)
+    }
+
+    @Test func bottomLeftKeepsTopRight() {
+        let r = result(.bottomLeft, dx: -70)
+        #expect(r.frame.maxX == 240 && r.frame.maxY == 558)
+    }
+
+    @Test func draggingTowardsCenterShrinks() {
+        let r = result(.bottomRight, dx: -35)
+        #expect(abs(r.scale - 0.75) < 0.001)
+        #expect(r.frame.minX == 100 && r.frame.maxY == 558)
+    }
+
+    @Test func verticalDragAlsoScales() {
+        // Przeciągnięcie prawego dolnego rogu w dół o 29 pt to to samo co 70 pt w poziomie (proporcje 140 x 58).
+        let r = result(.bottomRight, dx: 0, dy: -29)
+        #expect(abs(r.scale - 1.5) < 0.01)
+    }
+
+    @Test func diagonalDragUsesTheLongerMove() {
+        let r = result(.bottomRight, dx: 70, dy: -10)
+        #expect(abs(r.scale - 1.5) < 0.001)
+    }
+
+    @Test func scaleIsClampedAndAnchorStillHolds() {
+        let big = result(.bottomRight, dx: 5000)
+        #expect(big.scale == 3)
+        #expect(big.frame.size.width == 420 && big.frame.minX == 100 && big.frame.maxY == 558)
+        let small = result(.bottomRight, dx: -5000)
+        #expect(small.scale == 0.6)
+        #expect(small.frame.size.width == 84 && small.frame.maxY == 558)
+    }
+
+    @Test func dragStartsFromTheScaleAtGrab() {
+        let r = FloatingResize.result(
+            startFrame: CGRect(x: 0, y: 0, width: 280, height: 116), startScale: 2,
+            corner: .bottomRight, deltaX: 140, deltaY: 0
+        )
+        #expect(r.scale == 3)
+        let half = FloatingResize.result(
+            startFrame: CGRect(x: 0, y: 0, width: 280, height: 116), startScale: 2,
+            corner: .bottomRight, deltaX: -140, deltaY: 0
+        )
+        #expect(half.scale == 1)
+    }
+}
+
 @MainActor
 @Suite(.serialized)
 struct FloatingScaleControllerTests {
@@ -105,6 +175,92 @@ struct FloatingScaleControllerTests {
         #expect(abs(controller.scale - 0.75) < 0.001)
         controller.handleMagnify(10)
         #expect(controller.scale == 3)
+        controller.setScale(1)
+    }
+
+    @Test func cornerDragResizesWindowAndKeepsOppositeCorner() async throws {
+        let controller = try await controller()
+        let defaults = UserDefaults.standard
+        let saved = defaults.object(forKey: "floatingWindowScale")
+        defer {
+            if let saved { defaults.set(saved, forKey: "floatingWindowScale") } else { defaults.removeObject(forKey: "floatingWindowScale") }
+        }
+        let window = try #require(NSApp.windows.first { $0.level == .floating && $0 is NSPanel })
+        controller.setScale(1)
+        let start = window.frame
+
+        // Chwyt prawego dolnego rogu i przeciągnięcie o 70 pt w prawo: lewy górny róg stoi.
+        controller.beginResize()
+        controller.resizeDrag(corner: .bottomRight, delta: CGSize(width: 70, height: 0))
+        #expect(controller.scale == 1.5)
+        #expect(window.frame.width == 210)
+        #expect(window.frame.minX == start.minX && window.frame.maxY == start.maxY)
+        #expect(defaults.double(forKey: "floatingWindowScale") == 1.5)
+
+        // Dalsze przeciąganie liczy się od chwili chwycenia, a nie od poprzedniego kroku.
+        controller.resizeDrag(corner: .bottomRight, delta: CGSize(width: 35, height: 0))
+        #expect(abs(controller.scale - 1.25) < 0.001)
+
+        // Chwyt lewego górnego rogu: prawy dolny róg stoi.
+        controller.setScale(1)
+        let before = window.frame
+        controller.beginResize()
+        controller.resizeDrag(corner: .topLeft, delta: CGSize(width: -70, height: 0))
+        #expect(window.frame.maxX == before.maxX && window.frame.minY == before.minY)
+
+        controller.setScale(1)
+    }
+
+    @Test func eachCornerHasANonDraggingHandleBelowTheCloseButton() async throws {
+        let controller = try await controller()
+        #expect(Set(controller.handleCorners) == Set(FloatingCorner.allCases))
+        let window = try #require(NSApp.windows.first { $0.level == .floating && $0 is NSPanel })
+        let container = try #require(window.contentView)
+        let handles = container.subviews.compactMap { $0 as? ResizeHandleView }
+        #expect(handles.count == 4)
+        #expect(handles.allSatisfy { !$0.mouseDownCanMoveWindow })
+        let closeIndex = try #require(container.subviews.firstIndex { $0 is NSButton })
+        let lastHandleIndex = try #require(container.subviews.lastIndex { $0 is ResizeHandleView })
+        #expect(closeIndex > lastHandleIndex)
+    }
+
+    @Test func clicksReachTheRightViewInCornersOverCloseButtonAndCenter() async throws {
+        _ = try await controller()
+        let window = try #require(NSApp.windows.first { $0.level == .floating && $0 is NSPanel })
+        let container = try #require(window.contentView)
+        let size = window.frame.size
+
+        let bottomRight = container.hitTest(NSPoint(x: size.width - 4, y: 4))
+        #expect((bottomRight as? ResizeHandleView)?.corner == .bottomRight)
+
+        let topLeftEdge = container.hitTest(NSPoint(x: 3, y: size.height - 3))
+        #expect((topLeftEdge as? ResizeHandleView)?.corner == .topLeft)
+
+        let closeCenter = container.hitTest(NSPoint(x: 15, y: size.height - 15))
+        #expect(closeCenter is NSButton)
+
+        let center = container.hitTest(NSPoint(x: size.width / 2, y: size.height / 2))
+        #expect(center != nil && !(center is ResizeHandleView) && !(center is NSButton))
+        #expect(center?.mouseDownCanMoveWindow == true)
+    }
+
+    @Test func handlesStayInCornersAfterResizing() async throws {
+        let controller = try await controller()
+        let defaults = UserDefaults.standard
+        let saved = defaults.object(forKey: "floatingWindowScale")
+        defer {
+            if let saved { defaults.set(saved, forKey: "floatingWindowScale") } else { defaults.removeObject(forKey: "floatingWindowScale") }
+        }
+        let window = try #require(NSApp.windows.first { $0.level == .floating && $0 is NSPanel })
+        let container = try #require(window.contentView)
+        controller.setScale(2)
+        let handles = container.subviews.compactMap { $0 as? ResizeHandleView }
+        let size = window.frame.size
+        for handle in handles {
+            let expectedX = handle.corner.isLeft ? 0 : size.width - ResizeHandleView.size
+            let expectedY = handle.corner.isTop ? size.height - ResizeHandleView.size : 0
+            #expect(handle.frame.origin == NSPoint(x: expectedX, y: expectedY))
+        }
         controller.setScale(1)
     }
 

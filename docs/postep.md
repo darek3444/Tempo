@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-30 Rozciąganie okienka za róg
+- **Zmiana na prośbę:** okienko pływające można rozciągać, łapiąc za róg i przeciągając, bez wchodzenia do ustawień. Proporcje są stałe, skala to ten sam współczynnik co suwak i szczypanie (60% do 300%, zapis w `floatingWindowScale`). Róg przeciwległy do chwyconego zostaje na miejscu. Liczy się dłuższy ruch (poziomy albo pionowy), więc działa przeciąganie po przekątnej i w jedną stronę. Kursor nad rogiem zmienia się na strzałkę zmiany rozmiaru.
+- **Jak:** `FloatingResize` i `FloatingCorner` (czysta funkcja w `Views/FloatingMetrics.swift`), `ResizeHandleView` (niewidoczny uchwyt 16 x 16 pt w każdym rogu, czyta pozycję myszy z ekranu), `beginResize` i `resizeDrag` w `FloatingWindowController`. Uchwyty leżą pod krzyżykiem, więc w lewym górnym rogu łapie się skraj.
+- **Działa / sprawdzone:** 86 testów zielonych: czysta funkcja dla czterech rogów (stały róg przeciwległy, skrajne wartości, kierunki), kontroler (rozmiar, zapis skali, liczenie od chwili chwycenia) i test, który element dostaje kliknięcie w rogu, nad krzyżykiem i na środku.
+- **Nie potwierdzone:** prawdziwe przeciąganie myszą i wygląd kursora (zdarzeń myszy nie wysyłam do okien, patrz zasady w `CLAUDE.md`). Do sprawdzenia przez Ciebie.
+- **Następny krok:** Release, podmiana kopii, sprawdzenie ikony w powiadomieniach (timer 1 minuta).
+
 ### 2026-10-30 Ikona w powiadomieniach i osobny identyfikator Debug
 - **Problem:** powiadomienia Tempo miały zastępczą ikonę, choć paczka w `/Applications` ma poprawną (`AppIcon.icns`, `Assets.car`). System miał cztery rejestracje aplikacji o tym samym identyfikatorze (zainstalowana plus trzy kopie z folderów Xcode) i najpewniej brał ikonę ze starej.
 - **Zrobione (krok 1, system):** wyrejestrowane kopie z DerivedData (`lsregister -u`), `/Applications/Tempo.app` zarejestrowana od nowa, zrestartowane `usernoted` i `NotificationCenter`. W systemie została jedna rejestracja.

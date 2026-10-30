@@ -32,6 +32,58 @@ final class HoverContainerView: NSView {
     override func magnify(with event: NSEvent) { onMagnify?(event.magnification) }
 }
 
+/// Niewidoczny uchwyt w rogu okienka: przeciągnięcie zmienia rozmiar. Pozycję myszy czyta z ekranu
+/// (a nie z okna), bo okno samo się przy tym przesuwa i zmienia rozmiar.
+final class ResizeHandleView: NSView {
+    static let size: CGFloat = 16
+
+    let corner: FloatingCorner
+    var onBegan: (() -> Void)?
+    var onDrag: ((CGSize) -> Void)?
+    private var startMouse = NSPoint.zero
+
+    init(corner: FloatingCorner) {
+        self.corner = corner
+        super.init(frame: .zero)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    override var mouseDownCanMoveWindow: Bool { false }
+
+    private var cursor: NSCursor {
+        let position: NSCursor.FrameResizePosition = switch corner {
+        case .topLeft: .topLeft
+        case .topRight: .topRight
+        case .bottomLeft: .bottomLeft
+        case .bottomRight: .bottomRight
+        }
+        return NSCursor.frameResize(position: position, directions: .all)
+    }
+
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        trackingAreas.forEach(removeTrackingArea)
+        addTrackingArea(NSTrackingArea(
+            rect: bounds,
+            options: [.cursorUpdate, .activeAlways, .inVisibleRect],
+            owner: self
+        ))
+    }
+
+    override func cursorUpdate(with event: NSEvent) { cursor.set() }
+
+    override func mouseDown(with event: NSEvent) {
+        startMouse = NSEvent.mouseLocation
+        onBegan?()
+    }
+
+    override func mouseDragged(with event: NSEvent) {
+        let now = NSEvent.mouseLocation
+        onDrag?(CGSize(width: now.x - startMouse.x, height: now.y - startMouse.y))
+    }
+}
+
 @MainActor
 final class FloatingWindowController: NSObject {
     private(set) static var shared: FloatingWindowController?
@@ -41,6 +93,9 @@ final class FloatingWindowController: NSObject {
     private let closeButton: NSButton
     private let defaults = UserDefaults.standard
     private var observers: [NSObjectProtocol] = []
+    private var handles: [ResizeHandleView] = []
+    private var dragStartFrame = NSRect.zero
+    private var dragStartScale = 1.0
     private(set) var scale: Double
 
     var windowSize: CGSize { panel.frame.size }
@@ -95,6 +150,7 @@ final class FloatingWindowController: NSObject {
         hosting.frame = container.bounds
         hosting.autoresizingMask = [.width, .height]
         container.addSubview(hosting)
+        makeHandles()
 
         closeButton.target = self
         closeButton.action = #selector(closeWindow)
@@ -149,15 +205,66 @@ final class FloatingWindowController: NSObject {
     private func applyScale() {
         let newScale = Self.storedScale(defaults)
         guard abs(newScale - scale) > 0.001 else { return }
-        scale = newScale
         let size = FloatingMetrics.size(scale: newScale)
         let old = panel.frame
-        panel.setFrame(
-            NSRect(x: old.minX, y: old.maxY - size.height, width: size.width, height: size.height),
-            display: true
+        apply(
+            scale: newScale,
+            frame: NSRect(x: old.minX, y: old.maxY - size.height, width: size.width, height: size.height)
         )
+    }
+
+    private func apply(scale newScale: Double, frame: NSRect) {
+        scale = newScale
+        panel.setFrame(frame, display: true)
         container.layer?.cornerRadius = FloatingMetrics.cornerRadius(scale: newScale)
         applyCloseButtonLayout()
+        layoutHandles()
+    }
+
+    /// Zapamiętuje stan okienka w chwili chwycenia rogu. Cała zmiana rozmiaru liczy się od niego.
+    func beginResize() {
+        dragStartFrame = panel.frame
+        dragStartScale = scale
+    }
+
+    /// Zmiana rozmiaru przeciągnięciem rogu: przeciwległy róg zostaje na miejscu, skala trafia do ustawień.
+    func resizeDrag(corner: FloatingCorner, delta: CGSize) {
+        let result = FloatingResize.result(
+            startFrame: dragStartFrame,
+            startScale: dragStartScale,
+            corner: corner,
+            deltaX: delta.width,
+            deltaY: delta.height
+        )
+        defaults.set(result.scale, forKey: "floatingWindowScale")
+        apply(scale: result.scale, frame: result.frame)
+    }
+
+    var handleCorners: [FloatingCorner] { handles.map(\.corner) }
+
+    private func makeHandles() {
+        for corner in FloatingCorner.allCases {
+            let handle = ResizeHandleView(corner: corner)
+            handle.onBegan = { [weak self] in
+                MainActor.assumeIsolated { self?.beginResize() }
+            }
+            handle.onDrag = { [weak self] delta in
+                MainActor.assumeIsolated { self?.resizeDrag(corner: corner, delta: delta) }
+            }
+            container.addSubview(handle)
+            handles.append(handle)
+        }
+        layoutHandles()
+    }
+
+    private func layoutHandles() {
+        let size = panel.frame.size
+        let edge = ResizeHandleView.size
+        for handle in handles {
+            let x = handle.corner.isLeft ? 0 : size.width - edge
+            let y = handle.corner.isTop ? size.height - edge : 0
+            handle.frame = NSRect(x: x, y: y, width: edge, height: edge)
+        }
     }
 
     private func applyCloseButtonLayout() {

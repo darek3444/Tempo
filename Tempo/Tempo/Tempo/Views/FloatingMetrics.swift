@@ -5,6 +5,38 @@
 
 import CoreGraphics
 
+enum FloatingCorner: CaseIterable {
+    case topLeft, topRight, bottomLeft, bottomRight
+
+    var isLeft: Bool { self == .topLeft || self == .bottomLeft }
+    var isTop: Bool { self == .topLeft || self == .topRight }
+}
+
+/// Rozciąganie okienka za róg: z długości przeciągnięcia liczy nową skalę i położenie.
+/// Okienko zachowuje proporcje, a róg przeciwległy do chwyconego zostaje na miejscu.
+/// Współrzędne jak w AppKit: początek w lewym dolnym rogu, oś Y rośnie w górę.
+enum FloatingResize {
+    static func result(
+        startFrame: CGRect,
+        startScale: Double,
+        corner: FloatingCorner,
+        deltaX: CGFloat,
+        deltaY: CGFloat
+    ) -> (scale: Double, frame: CGRect) {
+        let aspect = FloatingMetrics.baseSize.width / FloatingMetrics.baseSize.height
+        let widthChange = corner.isLeft ? -deltaX : deltaX
+        let heightChange = (corner.isTop ? deltaY : -deltaY) * aspect
+        // Liczy się dłuższy ruch, więc działa i przeciąganie po przekątnej, i w poziomie, i w pionie.
+        let effective = abs(widthChange) >= abs(heightChange) ? widthChange : heightChange
+        let newWidth = max(startFrame.width + effective, 1)
+        let scale = FloatingMetrics.clamp(startScale * Double(newWidth / startFrame.width))
+        let size = FloatingMetrics.size(scale: scale)
+        let x = corner.isLeft ? startFrame.maxX - size.width : startFrame.minX
+        let y = corner.isTop ? startFrame.minY : startFrame.maxY - size.height
+        return (scale, CGRect(origin: CGPoint(x: x, y: y), size: size))
+    }
+}
+
 /// Wymiary pływającego okienka policzone z jednego współczynnika skali (1,0 to rozmiar bazowy).
 enum FloatingMetrics {
     static let minScale = 0.6

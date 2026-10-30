@@ -93,6 +93,7 @@ Punkt o pomodoro został usunięty na Twoją prośbę, w jego miejsce wszedł st
 - [x] Da się je przeciągnąć, pamięta pozycję
 - [x] Pokaż / ukryj z menu `...` w panelu
 - [x] Dodane na prośbę (29 października): zmiana rozmiaru okienka suwakiem w ustawieniach i szczypaniem dwoma palcami (60% do 300%)
+- [x] Dodane na prośbę (30 października): zmiana rozmiaru okienka przeciągnięciem za róg, bez wchodzenia do ustawień
 
 **Sprawdzenie:** okienko zostaje nad pełnoekranową przeglądarką, a po restarcie aplikacji wraca w to samo miejsce.
 
