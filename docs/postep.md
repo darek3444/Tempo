@@ -15,6 +15,12 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-10-30 Ikona w powiadomieniach: naprawione
+- **Zrobione:** zastępcza ikona w powiadomieniach znikała przez pamięć ikon systemu, nie przez aplikację. Ikona w paczce była poprawna (system rysował ją prawidłowo, 32 warianty rozmiarów). Kolejne kroki: wyczyszczenie rejestracji (jedna zamiast czterech), restart `usernoted` i `NotificationCenter`, dotknięcie i ponowna rejestracja paczki. Nie pomogły. Pomogło dopiero wyczyszczenie systemowej pamięci ikon komendami `sudo` (wykonał Użytkownik) i restart Maca, czego procesów ikon (`iconservicesd`, działa z uprawnieniami administratora) nie dało się odświeżyć bez uprawnień. Użytkownik potwierdził, że wszystko działa.
+- **Przy restarcie Maca:** Tempo wstało samo z `/Applications` (niski numer procesu, wpis startu przy logowaniu zadziałał po restarcie).
+- **Lekcja:** zastępcza ikona w powiadomieniach przy poprawnej ikonie w Finderze to pamięć ikon, a nie plik. Procedura naprawy jest w README (sekcja Ikona).
+- **Nie zrobione:** jedyny otwarty punkt planu to "dzień normalnego używania i zapisanie błędów" (zwykłe używanie). Plik `Tempo prezentacja produktu.pdf` leży w folderze nieśledzony.
+- **Następny krok:** zwykłe używanie, błędy wpisywać tutaj, potem wnioski z `docs/podsumowanie.md` do systemu stylów i planowanie wersji na iPhone'a (`docs/iphone-lista.md`).
 ### 2026-10-30 Wdrożenie: identyfikator Debug, rozciąganie za róg
 - **Zrobione:** po zamknięciu działającej kopii podmieniłem `/Applications/Tempo.app` na Release z oboma zmianami (osobny identyfikator Debug, rozciąganie okienka za róg). Podpis poprawny, plik identyczny z buildem, uruchomiona jedna kopia, wpis startu przy logowaniu nadal wskazuje `/Applications/Tempo.app` (jeden, włączony).
 - **Wykryte przy okazji:** każda budowa Release rejestruje w systemie świeżą kopię z DerivedData pod głównym identyfikatorem (`RegisterWithLaunchServices`), czyli znów dwie rejestracje tej samej aplikacji, jak przed naprawą ikony. Wyrejestrowałem ją (`lsregister -u`), teraz są dwie rejestracje z różnymi identyfikatorami: Debug (`.debug`) i zainstalowana. Krok jest dopisany do README, trzeba go powtarzać po każdej budowie Release.

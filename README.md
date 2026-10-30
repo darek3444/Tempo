@@ -69,6 +69,23 @@ Generuje ją skrypt `tools/make-icon.swift` (styl logo Kaizen). Po zmianie kolor
 swift tools/make-icon.swift Tempo/Tempo/Tempo/Assets.xcassets/AppIcon.appiconset
 ```
 
+### Zastępcza ikona w powiadomieniach
+Jeśli powiadomienia pokazują jasny kwadrat z siatką zamiast ikony Tempo, a Finder pokazuje ikonę poprawnie, system trzyma starą pamięć ikon. Naprawa (z hasłem administratora, w terminalu, po kolei), a potem restart Maca:
+
+```bash
+sudo rm -rf /Library/Caches/com.apple.iconservices.store
+```
+
+```bash
+sudo find /private/var/folders -name com.apple.dock.iconcache -delete 2>/dev/null
+```
+
+```bash
+sudo find /private/var/folders -name com.apple.iconservices -type d -exec rm -rf {} + 2>/dev/null
+```
+
+Wcześniej sprawdź, czy w systemie nie ma kilku rejestracji aplikacji o tym samym identyfikatorze (po budowie Release wyrejestruj kopię z folderu Xcode, patrz kroki instalacji wyżej).
+
 ## Struktura
 - `Tempo/Tempo/Tempo/Engine/` logika timera i stopera, tylko Foundation (do przejęcia w wersji na iPhone'a)
 - `Tempo/Tempo/Tempo/Views/` widoki SwiftUI
