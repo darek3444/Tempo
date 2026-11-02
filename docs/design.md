@@ -28,7 +28,7 @@ Wszystkie cyfry z równą szerokością (monospaced digits), żeby licznik nie s
 |---|---|---|
 | Licznik w panelu | 44 pt | light |
 | Licznik w pływającym okienku | 33 pt | light |
-| Tytuł zadania w panelu | 20 pt | regular (większy niż przyciski) |
+| Tytuł zadania w panelu | 17 pt | regular (większy niż przyciski) |
 | Tytuł zadania w okienku | 13 pt bazowo, skaluje się z okienkiem | regular, 60% |
 | Przyciski i presety w panelu | 15 pt | regular |
 | Etykiety w ustawieniach | 13 pt | regular |

@@ -11,7 +11,7 @@ import Testing
 struct PanelMetricsTests {
     @Test func titleIsLargerThanButtons() {
         #expect(PanelMetrics.titleFont > PanelMetrics.buttonFont)
-        #expect(PanelMetrics.titleFont == 20)
+        #expect(PanelMetrics.titleFont == 17)
         #expect(PanelMetrics.buttonFont == 15)
     }
 
