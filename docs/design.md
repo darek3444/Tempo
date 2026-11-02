@@ -65,7 +65,7 @@ Po angielsku, każdy wyraz od wielkiej litery (jak w menu Onigiri: `Show Floatin
 | Pole tytułu | `What Are You Working On?` |
 | Powiadomienie na koniec timera | `Time's Up` + tytuł zadania |
 | Menu `...` | `Timer`, `Stopwatch`, `Show Floating Window`, `Settings...`, `Quit` |
-| Ustawienia | `Timer Presets (Min):`, `Alarm Volume:`, `Automatically Mute After 5 Seconds`, `Menu Bar Icon:`, `Compact`, `Expanded`, `Increase Contrast`, `Show Floating Window`, `Launch At Login` |
+| Ustawienia | `Timer Presets (Min):`, `Alarm Volume:`, `Alarm Sound:` (`Beep`, `Tink`, `Glass`, `Hero`), `Automatically Mute After 5 Seconds`, `Menu Bar Icon:`, `Compact`, `Expanded`, `Increase Contrast`, `Show Floating Window`, `Launch At Login` |
 
 ## Zasada przewodnia
 

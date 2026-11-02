@@ -11,18 +11,44 @@ final class AlarmPlayer {
 
     private var sound: NSSound?
     private var muteTask: Task<Void, Never>?
+    private var repeatTask: Task<Void, Never>?
 
+    var isPlaying: Bool { sound != nil }
+
+    /// Alarm na koniec odliczania: wybrany dźwięk, powtarzany do kliknięcia albo do 5 sekund (autowyciszenie).
     func play() {
+        start(AlarmSound.stored(), isAlarm: true)
+    }
+
+    /// Jednorazowy podgląd dźwięku w ustawieniach, bez powtarzania i bez autowyciszenia.
+    func preview(_ choice: AlarmSound) {
+        start(choice, isAlarm: false)
+    }
+
+    private func start(_ choice: AlarmSound, isAlarm: Bool) {
         stop()
         let defaults = UserDefaults.standard
         let volume = defaults.object(forKey: "alarmVolume") as? Double ?? 0.8
         let autoMute = defaults.object(forKey: "autoMuteAfter5s") as? Bool ?? true
-        guard let sound = NSSound(data: BeepSound.wavData()) else { return }
+        guard let sound = choice.makeSound() ?? AlarmSound.beep.makeSound() else { return }
         sound.volume = Float(volume)
-        sound.loops = true
+        // Pikanie ma ciszę w pliku i gra w pętli, dźwięki Apple powtarzamy sami, z przerwą.
+        sound.loops = isAlarm && choice == .beep
         sound.play()
         self.sound = sound
-        if autoMute {
+
+        if isAlarm && choice != .beep {
+            let period = AlarmSound.repeatPeriod(forDuration: sound.duration)
+            repeatTask = Task { [weak self] in
+                while !Task.isCancelled {
+                    try? await Task.sleep(for: .seconds(period))
+                    if Task.isCancelled { break }
+                    self?.sound?.stop()
+                    self?.sound?.play()
+                }
+            }
+        }
+        if isAlarm && autoMute {
             muteTask = Task { [weak self] in
                 try? await Task.sleep(for: .seconds(5))
                 if !Task.isCancelled { self?.stop() }
@@ -33,6 +59,8 @@ final class AlarmPlayer {
     func stop() {
         muteTask?.cancel()
         muteTask = nil
+        repeatTask?.cancel()
+        repeatTask = nil
         sound?.stop()
         sound = nil
     }

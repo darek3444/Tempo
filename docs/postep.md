@@ -15,6 +15,13 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-11-02 Punkty 2 i 3: tytuł w panelu, wybór dźwięku alarmu
+- **Punkt 2 (tytuł):** tytuł zadania w panelu ma 20 pt (przyciski 15 pt), stałe w `Views/PanelMetrics.swift`. Dłuższe tytuły obcina się kropkami. Tytuł w pływającym okienku bez zmian.
+- **Punkt 3 (dźwięk):** w ustawieniach jest `Alarm Sound:` z czterema opcjami: Beep (nasze generowane pikanie, domyślny) oraz Tink, Glass i Hero z biblioteki Apple (`/System/Library/Sounds`, dostępnych jest 14). Po wybraniu gra jednorazowy podgląd. Dźwięki Apple są krótkie, więc na koniec odliczania powtarzam je z przerwą 0,5 s do kliknięcia albo do 5 sekund (autowyciszenie), a Beep gra w pętli, bo ma ciszę w samym pliku. Zapis w `alarmSound`, nieznana wartość wraca do Beep. Kod: `Platform/AlarmSound.swift`, `Platform/AlarmPlayer.swift`.
+- **Działa / sprawdzone:** 95 testów zielonych dwa razy z rzędu (katalog dźwięków, wczytywanie każdego, zapis i powrót do Beep, odtwarzanie i zatrzymanie przy wyciszonej głośności testu). Jeden test padał przez wspólny odtwarzacz używany równolegle z innym testem, naprawiony własnym egzemplarzem odtwarzacza w teście.
+- **Nie potwierdzone:** jak dźwięki brzmią i jak wygląda lista wyboru w ustawieniach (na słuch i na oko).
+- **Następny krok:** punkt 1 (pełny ekran), potem Release i podmiana kopii.
+
 ### 2026-10-30 Ikona w powiadomieniach: naprawione
 - **Zrobione:** zastępcza ikona w powiadomieniach znikała przez pamięć ikon systemu, nie przez aplikację. Ikona w paczce była poprawna (system rysował ją prawidłowo, 32 warianty rozmiarów). Kolejne kroki: wyczyszczenie rejestracji (jedna zamiast czterech), restart `usernoted` i `NotificationCenter`, dotknięcie i ponowna rejestracja paczki. Nie pomogły. Pomogło dopiero wyczyszczenie systemowej pamięci ikon komendami `sudo` (wykonał Użytkownik) i restart Maca, czego procesów ikon (`iconservicesd`, działa z uprawnieniami administratora) nie dało się odświeżyć bez uprawnień. Użytkownik potwierdził, że wszystko działa.
 - **Przy restarcie Maca:** Tempo wstało samo z `/Applications` (niski numer procesu, wpis startu przy logowaniu zadziałał po restarcie).

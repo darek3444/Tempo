@@ -13,6 +13,7 @@ struct SettingsView: View {
     @AppStorage("preset3Minutes") private var preset3 = 25
     @AppStorage("alarmVolume") private var alarmVolume = 0.8
     @AppStorage("autoMuteAfter5s") private var autoMute = true
+    @AppStorage(AlarmSound.storageKey) private var alarmSoundID = AlarmSound.beep.rawValue
     @AppStorage("menuBarStyle") private var menuBarStyle = "expanded"
     @AppStorage("increaseContrast") private var increaseContrast = false
     @AppStorage("showFloatingWindow") private var showFloatingWindow = true
@@ -41,6 +42,21 @@ struct SettingsView: View {
                 }
                 .font(.system(size: 11))
                 checkbox(Strings.autoMute, isOn: $autoMute)
+                VStack(alignment: .leading, spacing: 6) {
+                    label(Strings.alarmSound)
+                    Picker("", selection: $alarmSoundID) {
+                        ForEach(AlarmSound.allCases) { sound in
+                            Text(sound.title).tag(sound.rawValue)
+                        }
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.radioGroup)
+                    .horizontalRadioGroupLayout()
+                    .font(.system(size: 13))
+                    .onChange(of: alarmSoundID) { _, new in
+                        AlarmPlayer.shared.preview(AlarmSound(rawValue: new) ?? .beep)
+                    }
+                }
             }
 
             divider

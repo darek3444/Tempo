@@ -43,6 +43,7 @@ Bazy danych nie ma. Są dwa rodzaje danych.
 | `preset3Minutes` | Int | 25 |
 | `alarmVolume` | Double (0–1) | 0.8 |
 | `autoMuteAfter5s` | Bool | true |
+| `alarmSound` | String (`beep` / `tink` / `glass` / `hero`) | `beep` |
 | `menuBarStyle` | String (`compact` / `expanded`) | `expanded` |
 | `increaseContrast` | Bool | false |
 | `showFloatingWindow` | Bool | false, zerowane przy każdym starcie (okienko nie startuje z aplikacją) |

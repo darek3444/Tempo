@@ -13,7 +13,7 @@
 - lista zadań, historia, statystyki
 - kilka timerów naraz
 - tryb jasny
-- własne dźwięki alarmu (w v1 dźwięk systemowy)
+- własne pliki dźwiękowe alarmu (wybór spośród dźwięków systemowych jest zrobiony od 2 listopada)
 - globalne skróty klawiszowe
 - zachowanie trwającego odliczania po zamknięciu aplikacji
 - ~~własna ikona aplikacji~~ (zrobiona na prośbę 28 października, styl logo Kaizen, patrz `tools/make-icon.swift`)
@@ -102,6 +102,7 @@ Punkt o pomodoro został usunięty na Twoją prośbę, w jego miejsce wszedł st
 - [x] Systemowe powiadomienie z tytułem zadania
 - [x] Panel otwiera się sam
 - [x] Opcja automatycznego wyciszenia po 5 sekundach
+- [x] Dodane na prośbę (2 listopada): wybór dźwięku alarmu w ustawieniach (Beep oraz Tink, Glass, Hero z biblioteki Apple, z podglądem)
 - [x] Dodane na prośbę: prawy klik (dwa palce) w napis w pasku jest przełącznikiem: startuje timer (ostatni czas, także po końcu) albo stoper, gdy biegnie zatrzymuje, gdy wstrzymany wznawia
 
 **Sprawdzenie:** po końcu timera 10 s słychać dźwięk, pojawia się powiadomienie i otwiera się panel.

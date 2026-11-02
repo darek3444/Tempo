@@ -6,7 +6,7 @@ Minimalistyczny timer i stoper w pasku menu Maca. Pokazuje czas w pasku, ma pane
 - Kliknij napis z czasem w pasku, żeby otworzyć panel. Preset (`5m`, `10m`, `25m`) od razu startuje odliczanie. Czas można też ustawić suwakiem albo kliknąć licznik i wpisać minuty.
 - Menu `...` w panelu: przełącznik `Timer` / `Stopwatch`, `Show Floating Window`, `Settings...`, `Quit`.
 - Prawy klik (dwa palce) w napis w pasku to przełącznik: start, pauza, wznowienie. Po końcu timera startuje kolejny z tym samym czasem.
-- Na koniec odliczania gra pikanie, przychodzi powiadomienie i panel otwiera się sam. Dźwięk cichnie po kliknięciu w panelu albo po 5 sekundach.
+- Na koniec odliczania gra wybrany dźwięk (domyślnie szybkie pikanie, do wyboru Tink, Glass i Hero z biblioteki Apple w `Settings...`, po wybraniu odtwarza się podgląd), przychodzi powiadomienie i panel otwiera się sam. Dźwięk cichnie po kliknięciu w panelu albo po 5 sekundach.
 - Rozmiar pływającego okienka zmienisz suwakiem `Floating Window Size` w `Settings...` , szczypaniem dwoma palcami na okienku albo przeciągnięciem za dowolny róg okienka (od 60% do 300%, przeciwległy róg zostaje na miejscu).
 - Pływające okienko startuje schowane. Przeciągasz je za tło, krzyżyk w rogu (po najechaniu) je chowa.
 
