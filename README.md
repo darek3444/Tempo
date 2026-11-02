@@ -18,19 +18,19 @@ Potrzebne: Xcode (z App Store), zalogowany w nim Apple ID (darmowe konto wystarc
 3. Zbuduj wersję Release z terminala, z głównego folderu repozytorium:
 
 ```bash
-xcodebuild -project Tempo/Tempo/Tempo.xcodeproj -scheme Tempo -configuration Release -destination 'platform=macOS' build
+xcodebuild -project Tempo/Tempo/Tempo.xcodeproj -scheme Tempo -configuration Release -destination 'platform=macOS' -derivedDataPath build-release build
 ```
 
-4. Skopiuj aplikację do folderu Aplikacje (komenda znajduje świeżo zbudowaną kopię):
+4. Skopiuj aplikację do folderu Aplikacje (stały folder `build-release`, więc nie ma ryzyka starej kopii):
 
 ```bash
-ditto "$(ls -d ~/Library/Developer/Xcode/DerivedData/Tempo-*/Build/Products/Release/Tempo.app | head -1)" /Applications/Tempo.app
+ditto build-release/Build/Products/Release/Tempo.app /Applications/Tempo.app
 ```
 
    Po budowie Release system rejestruje też świeżą kopię z folderu Xcode pod tym samym identyfikatorem co zainstalowana, a to psuje ikonę w powiadomieniach (zastępcza zamiast ikony Tempo). Wyrejestruj ją od razu po skopiowaniu:
 
 ```bash
-/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister -u "$(ls -d ~/Library/Developer/Xcode/DerivedData/Tempo-*/Build/Products/Release/Tempo.app | head -1)"
+/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister -u build-release/Build/Products/Release/Tempo.app
 ```
 
 5. Uruchom Tempo z Findera (Aplikacje), nie ze Spotlight. Spotlight bywa, że otwiera starą kopię z folderu DerivedData. Zatwierdź zgodę na powiadomienia.
