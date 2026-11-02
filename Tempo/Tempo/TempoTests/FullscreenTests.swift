@@ -163,9 +163,11 @@ struct FullscreenControllerTests {
 
     @Test func fullscreenButtonSitsInTopRightCorner() {
         let frame = FloatingMetrics.fullscreenButtonFrame(scale: 1, windowSize: CGSize(width: 140, height: 58))
-        #expect(frame.maxX == 132 && frame.maxY == 50 && frame.width == 14)
+        #expect(frame.maxX == 116 && frame.maxY == 50 && frame.width == 14)
         let big = FloatingMetrics.fullscreenButtonFrame(scale: 2, windowSize: CGSize(width: 280, height: 116))
-        #expect(big.maxX == 264 && big.maxY == 100)
+        #expect(big.maxX == 248 && big.maxY == 100)
+        // Nie wchodzi w uchwyt rozciągania w prawym górnym rogu.
+        #expect(frame.maxX <= 140 - ResizeHandleView.size)
     }
 
     @Test func viewRendersInEveryThemeAndState() throws {

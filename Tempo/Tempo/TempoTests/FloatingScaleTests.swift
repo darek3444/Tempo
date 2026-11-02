@@ -239,6 +239,9 @@ struct FloatingScaleControllerTests {
         let closeCenter = container.hitTest(NSPoint(x: 15, y: size.height - 15))
         #expect(closeCenter is NSButton)
 
+        let topRight = container.hitTest(NSPoint(x: size.width - 10, y: size.height - 10))
+        #expect((topRight as? ResizeHandleView)?.corner == .topRight)
+
         let center = container.hitTest(NSPoint(x: size.width / 2, y: size.height / 2))
         #expect(center != nil && !(center is ResizeHandleView) && !(center is NSButton))
         #expect(center?.mouseDownCanMoveWindow == true)

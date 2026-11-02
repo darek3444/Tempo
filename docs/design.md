@@ -65,11 +65,11 @@ Po angielsku, każdy wyraz od wielkiej litery (jak w menu Onigiri: `Show Floatin
 | Pole tytułu | `What Are You Working On?` |
 | Powiadomienie na koniec timera | `Time's Up` + tytuł zadania |
 | Menu `...` | `Timer`, `Stopwatch`, `Show Floating Window`, `Full Screen`, `Settings...`, `Quit` |
-| Pełny ekran | `Onyx`, `Gold`, `Midnight`, `Exit Full Screen`, podpowiedź `Space: Pause Or Resume  ·  Esc: Exit` |
+| Pełny ekran | `Onyx`, `Gold`, `Midnight`, `Exit Full Screen`, oraz `Full Screen Style:` w Ustawieniach |
 | Ustawienia | `Timer Presets (Min):`, `Alarm Volume:`, `Alarm Sound:` (`Beep`, `Tink`, `Glass`, `Hero`), `Automatically Mute After 5 Seconds`, `Menu Bar Icon:`, `Compact`, `Expanded`, `Increase Contrast`, `Show Floating Window`, `Launch At Login` |
 
 ## Pełny ekran
-Okno bez ramki na cały ekran, nad paskiem menu. Licznik ma wysokość ok. 42% ekranu (lub 20% szerokości, co mniejsze), czcionka Light, cyfry o stałej szerokości. Nad licznikiem tytuł zadania, pod nim przyciski w kształcie kapsuły (Start; Cancel, Restart, Pause/Resume; po końcu Restart). Spacja przełącza start/pauza/wznów, Esc zamyka. Trzy kropki w prawym dolnym rogu zmieniają styl, krzyżyk w prawym górnym zamyka.
+Okno bez ramki na cały ekran, nad paskiem menu. Licznik ma wysokość ok. 42% ekranu (lub 20% szerokości, co mniejsze), czcionka Light, cyfry o stałej szerokości. Nad licznikiem tytuł zadania, pod nim przyciski w kształcie kapsuły (Start; Cancel, Restart, Pause/Resume; po końcu Restart). Spacja przełącza start/pauza/wznów, Esc zamyka. Styl wybierasz w Ustawieniach (`Full Screen Style:`), krzyżyk w prawym górnym zamyka.
 
 | Styl | Tło | Cyfry | Tekst pomocniczy |
 |---|---|---|---|

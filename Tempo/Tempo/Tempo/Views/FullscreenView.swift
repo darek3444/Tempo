@@ -60,15 +60,6 @@ struct FullscreenView: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(Strings.exitFullScreen)
             }
-            .overlay(alignment: .bottomLeading) {
-                Text(Strings.fullscreenHint)
-                    .font(.system(size: 14))
-                    .foregroundStyle(theme.secondary.opacity(0.8))
-                    .padding(28)
-            }
-            .overlay(alignment: .bottomTrailing) {
-                themePicker.padding(28)
-            }
             .simultaneousGesture(TapGesture().onEnded { AlarmPlayer.shared.stop() })
         }
         .preferredColorScheme(.dark)
@@ -108,29 +99,5 @@ struct FullscreenView: View {
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-    }
-
-    private var themePicker: some View {
-        HStack(spacing: 14) {
-            ForEach(FullscreenTheme.allCases) { option in
-                Button {
-                    themeID = option.rawValue
-                } label: {
-                    Circle()
-                        .fill(option.background)
-                        .overlay(Circle().stroke(option.digits, lineWidth: 2))
-                        .frame(width: 22, height: 22)
-                        .overlay {
-                            if option == theme {
-                                Circle().stroke(Color.white, lineWidth: 2).padding(-5)
-                            }
-                        }
-                        .padding(6)
-                        .contentShape(Circle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(option.title)
-            }
-        }
     }
 }

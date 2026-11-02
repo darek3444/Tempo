@@ -14,6 +14,7 @@ struct SettingsView: View {
     @AppStorage("alarmVolume") private var alarmVolume = 0.8
     @AppStorage("autoMuteAfter5s") private var autoMute = true
     @AppStorage(AlarmSound.storageKey) private var alarmSoundID = AlarmSound.beep.rawValue
+    @AppStorage(FullscreenTheme.storageKey) private var fullscreenThemeID = FullscreenTheme.onyx.rawValue
     @AppStorage("menuBarStyle") private var menuBarStyle = "expanded"
     @AppStorage("increaseContrast") private var increaseContrast = false
     @AppStorage("showFloatingWindow") private var showFloatingWindow = true
@@ -56,6 +57,18 @@ struct SettingsView: View {
                     .onChange(of: alarmSoundID) { _, new in
                         AlarmPlayer.shared.preview(AlarmSound(rawValue: new) ?? .beep)
                     }
+                }
+                VStack(alignment: .leading, spacing: 6) {
+                    label(Strings.fullscreenStyle)
+                    Picker("", selection: $fullscreenThemeID) {
+                        ForEach(FullscreenTheme.allCases) { theme in
+                            Text(theme.title).tag(theme.rawValue)
+                        }
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.radioGroup)
+                    .horizontalRadioGroupLayout()
+                    .font(.system(size: 13))
                 }
             }
 
