@@ -49,7 +49,7 @@ struct ContentView: View {
                 prompt: Text(Strings.titlePlaceholder).foregroundStyle(Theme.textSecondary)
             )
             .textFieldStyle(.plain)
-            .font(.system(size: 13, weight: .regular))
+            .font(.system(size: PanelMetrics.titleFont, weight: .regular))
             .foregroundStyle(.white)
             .lineLimit(1)
 
@@ -95,7 +95,7 @@ struct ContentView: View {
             OptionsMenu.show(engine: engine)
         } label: {
             Text("...")
-                .font(.system(size: 15, weight: .regular))
+                .font(.system(size: PanelMetrics.buttonFont, weight: .regular))
                 .foregroundStyle(Theme.textSecondary)
                 .padding(.horizontal, 4)
                 .contentShape(Rectangle())
@@ -162,7 +162,7 @@ struct ContentView: View {
     private func textButton(_ title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 15, weight: .regular))
+                .font(.system(size: PanelMetrics.buttonFont, weight: .regular))
                 .foregroundStyle(.white)
                 .contentShape(Rectangle())
         }
