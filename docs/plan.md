@@ -103,6 +103,7 @@ Punkt o pomodoro został usunięty na Twoją prośbę, w jego miejsce wszedł st
 - [x] Panel otwiera się sam
 - [x] Opcja automatycznego wyciszenia po 5 sekundach
 - [x] Dodane na prośbę (2 listopada): wybór dźwięku alarmu w ustawieniach (Beep oraz Tink, Glass, Hero z biblioteki Apple, z podglądem)
+- [x] Dodane na prośbę (2 listopada): tryb pełnoekranowy (przycisk w okienku i pozycja w menu `...`), trzy style kolorów, Spacja start/pauza/wznów, Esc zamyka; na koniec odliczania panel z paska się nie otwiera
 - [x] Dodane na prośbę: prawy klik (dwa palce) w napis w pasku jest przełącznikiem: startuje timer (ostatni czas, także po końcu) albo stoper, gdy biegnie zatrzymuje, gdy wstrzymany wznawia
 
 **Sprawdzenie:** po końcu timera 10 s słychać dźwięk, pojawia się powiadomienie i otwiera się panel.

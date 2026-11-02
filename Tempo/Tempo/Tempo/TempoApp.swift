@@ -12,6 +12,7 @@ struct TempoApp: App {
     @State private var engine: TimerEngine
     @State private var statusItem: StatusItemController
     @State private var floatingWindow: FloatingWindowController
+    @State private var fullscreen: FullscreenWindowController
 
     init() {
         NSApplication.shared.appearance = NSAppearance(named: .darkAqua)
@@ -25,6 +26,7 @@ struct TempoApp: App {
         _engine = State(initialValue: engine)
         _statusItem = State(initialValue: StatusItemController(engine: engine))
         _floatingWindow = State(initialValue: FloatingWindowController(engine: engine))
+        _fullscreen = State(initialValue: FullscreenWindowController(engine: engine))
     }
 
     var body: some Scene {

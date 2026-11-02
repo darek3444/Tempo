@@ -91,6 +91,7 @@ final class FloatingWindowController: NSObject {
     private let panel: NSPanel
     private let container: HoverContainerView
     private let closeButton: NSButton
+    private let fullscreenButton: NSButton
     private let defaults = UserDefaults.standard
     private var observers: [NSObjectProtocol] = []
     private var handles: [ResizeHandleView] = []
@@ -124,6 +125,11 @@ final class FloatingWindowController: NSObject {
         container = HoverContainerView(frame: NSRect(origin: .zero, size: nsSize))
         closeButton = NSButton(
             image: NSImage(systemSymbolName: "xmark", accessibilityDescription: "close") ?? NSImage(),
+            target: nil,
+            action: nil
+        )
+        fullscreenButton = NSButton(
+            image: NSImage(systemSymbolName: "arrow.up.left.and.arrow.down.right", accessibilityDescription: Strings.menuFullScreen) ?? NSImage(),
             target: nil,
             action: nil
         )
@@ -162,10 +168,21 @@ final class FloatingWindowController: NSObject {
         applyCloseButtonLayout()
         container.addSubview(closeButton)
 
-        container.onHoverChange = { [weak closeButton] hovering in
+        fullscreenButton.target = self
+        fullscreenButton.action = #selector(openFullscreen)
+        fullscreenButton.isBordered = false
+        fullscreenButton.imagePosition = .imageOnly
+        fullscreenButton.contentTintColor = NSColor.white.withAlphaComponent(0.7)
+        fullscreenButton.autoresizingMask = [.minYMargin, .minXMargin]
+        fullscreenButton.alphaValue = 0
+        applyCloseButtonLayout()
+        container.addSubview(fullscreenButton)
+
+        container.onHoverChange = { [weak closeButton, weak fullscreenButton] hovering in
             NSAnimationContext.runAnimationGroup { context in
                 context.duration = 0.15
                 closeButton?.animator().alphaValue = hovering ? 1 : 0
+                fullscreenButton?.animator().alphaValue = hovering ? 1 : 0
             }
         }
         container.onMagnify = { [weak self] magnification in
@@ -271,7 +288,16 @@ final class FloatingWindowController: NSObject {
         let height = FloatingMetrics.size(scale: scale).height
         closeButton.frame = FloatingMetrics.closeFrame(scale: scale, windowHeight: height)
         closeButton.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 8 * scale, weight: .bold)
+        fullscreenButton.frame = FloatingMetrics.fullscreenButtonFrame(scale: scale, windowSize: CGSize(width: panel.frame.width, height: height))
+        fullscreenButton.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 8 * scale, weight: .bold)
     }
+
+    @objc private func openFullscreen() {
+        FullscreenWindowController.shared?.show()
+    }
+
+    /// Ekran, na którym leży okienko (pełny ekran otwiera się tam, gdzie pracujesz).
+    var currentScreen: NSScreen? { panel.screen }
 
     @objc private func closeWindow() {
         defaults.set(false, forKey: "showFloatingWindow")

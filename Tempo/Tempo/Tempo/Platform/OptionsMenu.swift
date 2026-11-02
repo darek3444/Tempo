@@ -41,6 +41,7 @@ enum OptionsMenu {
             .item(title: Strings.menuShowFloatingWindow, checked: floatingShown) {
                 defaults.set(!floatingShown, forKey: "showFloatingWindow")
             },
+            .item(title: Strings.menuFullScreen, checked: false) { FullscreenWindowController.shared?.show() },
             .item(title: Strings.menuSettings, checked: false) { AppActions.openSettings() },
             .separator,
             .item(title: Strings.menuQuit, checked: false) { AppActions.quit() },

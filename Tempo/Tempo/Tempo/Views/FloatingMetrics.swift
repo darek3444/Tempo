@@ -62,6 +62,12 @@ enum FloatingMetrics {
     static func titleFont(scale: Double) -> CGFloat { baseTitleFont * clamp(scale) }
     static func padding(scale: Double) -> CGFloat { basePadding * clamp(scale) }
 
+    /// Przycisk pełnego ekranu w prawym górnym rogu (współrzędne AppKit jak wyżej).
+    static func fullscreenButtonFrame(scale: Double, windowSize: CGSize) -> CGRect {
+        let s = clamp(scale)
+        return CGRect(x: windowSize.width - 22 * s, y: windowSize.height - 22 * s, width: 14 * s, height: 14 * s)
+    }
+
     /// Krzyżyk w lewym górnym rogu (współrzędne AppKit: początek w lewym dolnym rogu okna).
     static func closeFrame(scale: Double, windowHeight: CGFloat) -> CGRect {
         let s = clamp(scale)

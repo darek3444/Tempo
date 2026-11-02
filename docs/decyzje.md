@@ -44,6 +44,7 @@ Bazy danych nie ma. Są dwa rodzaje danych.
 | `alarmVolume` | Double (0–1) | 0.8 |
 | `autoMuteAfter5s` | Bool | true |
 | `alarmSound` | String (`beep` / `tink` / `glass` / `hero`) | `beep` |
+| `fullscreenTheme` | String (`onyx` / `gold` / `midnight`) | `onyx` |
 | `menuBarStyle` | String (`compact` / `expanded`) | `expanded` |
 | `increaseContrast` | Bool | false |
 | `showFloatingWindow` | Bool | false, zerowane przy każdym starcie (okienko nie startuje z aplikacją) |

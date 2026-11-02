@@ -15,6 +15,12 @@ Po każdej sesji dopisz wpis na górze listy.
 
 ## Wpisy
 
+### 2026-11-02 Punkt 1: tryb pełnoekranowy
+- **Zrobione:** `Platform/FullscreenWindowController.swift` (okno borderless nad paskiem menu, Spacja i Esc przez lokalny monitor klawiszy), `Views/FullscreenView.swift` i `Views/FullscreenTheme.swift` (Onyx, Gold, Midnight, wybór kropkami, zapis w `fullscreenTheme`), `TimerEngine.togglePlayPause()`. Wejście: przycisk w prawym górnym rogu okienka (po najechaniu) albo `Full Screen` w menu `...`. Na koniec odliczania w pełnym ekranie panel z paska się nie otwiera.
+- **Działa / sprawdzone:** `xcodebuild test` przechodzi (112 przebiegów testowych), w tym kontrast stylów, klawisze, okno na cały ekran, render widoku w każdym stylu. Wygląd i klawisze do sprawdzenia w Xcode (Cmd+R).
+- **Problemy:** brak.
+- **Następny krok:** wdrożenie v1.0.5 do /Applications.
+
 ### 2026-11-02 Punkty 2 i 3: tytuł w panelu, wybór dźwięku alarmu
 - **Punkt 2 (tytuł):** tytuł zadania w panelu ma 20 pt (przyciski 15 pt), stałe w `Views/PanelMetrics.swift`. Dłuższe tytuły obcina się kropkami. Tytuł w pływającym okienku bez zmian.
 - **Punkt 3 (dźwięk):** w ustawieniach jest `Alarm Sound:` z czterema opcjami: Beep (nasze generowane pikanie, domyślny) oraz Tink, Glass i Hero z biblioteki Apple (`/System/Library/Sounds`, dostępnych jest 14). Po wybraniu gra jednorazowy podgląd. Dźwięki Apple są krótkie, więc na koniec odliczania powtarzam je z przerwą 0,5 s do kliknięcia albo do 5 sekund (autowyciszenie), a Beep gra w pętli, bo ma ciszę w samym pliku. Zapis w `alarmSound`, nieznana wartość wraca do Beep. Kod: `Platform/AlarmSound.swift`, `Platform/AlarmPlayer.swift`.

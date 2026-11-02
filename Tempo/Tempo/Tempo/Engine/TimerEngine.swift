@@ -88,6 +88,25 @@ final class TimerEngine {
         }
     }
 
+    /// Jeden przycisk start / pauza / wznów: z bezczynności i po końcu timera startuje (timer z ostatnim czasem
+    /// albo stoper), gdy biegnie, wstrzymuje, gdy jest wstrzymany, wznawia.
+    func togglePlayPause() {
+        switch state {
+        case .running:
+            pause()
+        case .paused:
+            resume()
+        case .idle, .finished:
+            switch mode {
+            case .timer:
+                guard duration > 0 else { return }
+                start(minutes: duration / 60)
+            case .stopwatch:
+                startStopwatch()
+            }
+        }
+    }
+
     func remaining(at date: Date? = nil) -> TimeInterval {
         switch state {
         case .idle:

@@ -38,12 +38,21 @@ enum Strings {
     static let soundGlass = "Glass"
     static let soundHero = "Hero"
 
+    // Pełny ekran
+    static let menuFullScreen = "Full Screen"
+    static let exitFullScreen = "Exit Full Screen"
+    static let themeOnyx = "Onyx"
+    static let themeGold = "Gold"
+    static let themeMidnight = "Midnight"
+    static let fullscreenHint = "Space: Pause Or Resume  ·  Esc: Exit"
+
     static let all: [String] = [
         start, pause, resume, cancel, restart, titlePlaceholder,
         menuTimer, menuStopwatch, menuShowFloatingWindow, menuSettings, menuQuit,
         timerPresets, alarmVolume, autoMute, menuBarIcon, compact, expanded,
         increaseContrast, showFloatingWindow, launchAtLogin, floatingWindowSize,
         alarmSound, soundBeep, soundTink, soundGlass, soundHero,
+        menuFullScreen, exitFullScreen, themeOnyx, themeGold, themeMidnight, fullscreenHint,
         TimerEvent.timerFinished.notificationTitle,
     ]
 }

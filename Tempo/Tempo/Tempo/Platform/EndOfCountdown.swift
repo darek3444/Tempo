@@ -11,6 +11,11 @@ enum EndOfCountdown {
         let taskTitle = UserDefaults.standard.string(forKey: "taskTitle") ?? ""
         AlarmPlayer.shared.play()
         Notifier.send(title: event.notificationTitle, body: taskTitle)
-        StatusItemController.shared?.showPanel()
+        if shouldOpenPanel(fullscreenVisible: FullscreenWindowController.shared?.isVisible ?? false) {
+            StatusItemController.shared?.showPanel()
+        }
     }
+
+    /// W pełnym ekranie licznik i tak widać, więc panel z paska menu się nie otwiera.
+    static func shouldOpenPanel(fullscreenVisible: Bool) -> Bool { !fullscreenVisible }
 }
